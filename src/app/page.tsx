@@ -22,7 +22,7 @@ export default function BerandaPage() {
   return (
     <div className="mx-auto w-full max-w-[1200px] px-3 sm:px-6">
       {/* Hero terpusat hampir satu layar penuh di atas foto background fixed */}
-      <section className="flex min-h-[88svh] flex-col items-center justify-between pt-10 pb-8 text-center sm:pt-16 sm:pb-10">
+      <section className="flex min-h-[82svh] flex-col items-center justify-between pt-6 pb-24 text-center sm:min-h-[88svh] sm:pt-16 sm:pb-10">
         <div className="my-auto flex w-full max-w-3xl flex-col items-center">
           <p className="glass-pill inline-flex items-center px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cream uppercase">
             Direktori &amp; Data Akses SLB Indonesia
@@ -54,7 +54,7 @@ export default function BerandaPage() {
                 id="beranda-cari"
                 name="q"
                 type="search"
-                placeholder="Cari nama SLB, NPSN, atau kabupaten/kota..."
+                placeholder="Cari nama SLB, NPSN, atau kota..."
                 className="min-h-12 w-full flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-cream placeholder:text-cream/70 focus:outline-none sm:px-5"
               />
               <button
@@ -82,7 +82,7 @@ export default function BerandaPage() {
         </div>
 
         {/* Chip kaca kecil di dasar hero */}
-        <div className="mt-10">
+        <div className="mt-5 sm:mt-10">
           <span className="glass-pill inline-flex items-center px-4 py-1.5 text-xs text-cream-muted">
             Ilustrasi dibuat dengan AI
           </span>

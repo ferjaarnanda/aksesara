@@ -87,7 +87,6 @@ html[data-a11y-spacing="relaxed"] {
 }
 
 html {
-  background-color: var(--bg-base);
   color: var(--text-primary);
 }
 
@@ -131,142 +130,144 @@ h3 {
   line-height: 1.18;
 }
 
-/* Scrim vertikal di atas foto background fixed */
-.hero-scrim {
-  background: linear-gradient(
-    to bottom,
-    var(--scrim-edge) 0%,
-    var(--scrim-mid) 45%,
-    var(--scrim-mid) 62%,
-    var(--scrim-edge) 100%
-  );
-}
-
-/* Komponen kaca buram (glass) konsisten */
-.glass {
-  background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  box-shadow: var(--glass-shadow);
-}
-
-.glass-pill {
-  background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--glass-border);
-  border-radius: 9999px;
-  box-shadow: var(--glass-shadow);
-}
-
-.glass-lite {
-  background-color: var(--glass-lite-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 22px;
-  box-shadow: 0 6px 20px rgba(10, 14, 18, 0.16);
-}
-
-/* Fallback bila backdrop-filter tidak didukung browser */
-@supports not (
-  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-) {
-  .glass,
-  .glass-pill {
-    background-color: var(--glass-bg-fallback);
+@layer components {
+  /* Scrim vertikal di atas foto background fixed */
+  .hero-scrim {
+    background: linear-gradient(
+      to bottom,
+      var(--scrim-edge) 0%,
+      var(--scrim-mid) 45%,
+      var(--scrim-mid) 62%,
+      var(--scrim-edge) 100%
+    );
   }
-}
 
-html[data-a11y-contrast="high"] .glass,
-html[data-a11y-contrast="high"] .glass-pill,
-html[data-a11y-contrast="high"] .glass-lite {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-width: 1.5px;
-}
+  /* Komponen kaca buram (glass) konsisten */
+  .glass {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+  }
 
-/* Tombol utama pill krem dengan ikon panah bulat gelap di kanan */
-.btn-primary-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 44px;
-  padding: 0.5rem 0.55rem 0.5rem 1.25rem;
-  border-radius: 9999px;
-  background-color: var(--btn-bg);
-  color: var(--btn-ink);
-  font-weight: 600;
-  border: 1px solid transparent;
-  transition: background-color 180ms ease, transform 180ms ease;
-}
+  .glass-pill {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 9999px;
+    box-shadow: var(--glass-shadow);
+  }
 
-.btn-primary-pill:hover {
-  background-color: var(--btn-bg-hover);
-}
+  .glass-lite {
+    background-color: var(--glass-lite-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    box-shadow: 0 6px 20px rgba(10, 14, 18, 0.16);
+  }
 
-.btn-primary-pill-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 9999px;
-  background-color: var(--btn-ink);
-  color: var(--btn-bg);
-  flex-shrink: 0;
-}
+  /* Fallback bila backdrop-filter tidak didukung browser */
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .glass,
+    .glass-pill {
+      background-color: var(--glass-bg-fallback);
+    }
+  }
 
-/* Tombol / chip sekunder pill kaca */
-.btn-glass-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 1.125rem;
-  border-radius: 9999px;
-  background-color: rgba(43, 50, 56, 0.64);
-  color: var(--text-primary);
-  border: 1px solid var(--glass-border-strong);
-  font-weight: 600;
-  transition: background-color 180ms ease, border-color 180ms ease;
-}
+  html[data-a11y-contrast="high"] .glass,
+  html[data-a11y-contrast="high"] .glass-pill,
+  html[data-a11y-contrast="high"] .glass-lite {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-width: 1.5px;
+  }
 
-.btn-glass-pill:hover {
-  background-color: var(--glass-hover-bg);
-  border-color: var(--accent-sand);
-}
+  /* Tombol utama pill krem dengan ikon panah bulat gelap di kanan */
+  .btn-primary-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0.5rem 0.55rem 0.5rem 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--btn-bg);
+    color: var(--btn-ink);
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
 
-html[data-a11y-contrast="high"] .btn-glass-pill {
-  background-color: #0f1417;
-  border-color: #ffffff;
-  color: #ffffff;
-}
+  .btn-primary-pill:hover {
+    background-color: var(--btn-bg-hover);
+  }
 
-/* Input & select dalam tema kaca */
-.glass-input {
-  min-height: 44px;
-  background-color: rgba(27, 32, 36, 0.65);
-  color: var(--text-primary);
-  border: 1px solid var(--glass-border-strong);
-  border-radius: 9999px;
-}
+  .btn-primary-pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background-color: var(--btn-ink);
+    color: var(--btn-bg);
+    flex-shrink: 0;
+  }
 
-.glass-input::placeholder {
-  color: rgba(244, 237, 224, 0.72);
-}
+  /* Tombol / chip sekunder pill kaca */
+  .btn-glass-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.125rem;
+    border-radius: 9999px;
+    background-color: rgba(43, 50, 56, 0.64);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border-strong);
+    font-weight: 600;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
 
-.glass-input option {
-  background-color: #1b2024;
-  color: #f4ede0;
-}
+  .btn-glass-pill:hover {
+    background-color: var(--glass-hover-bg);
+    border-color: var(--accent-sand);
+  }
 
-html[data-a11y-contrast="high"] .glass-input {
-  background-color: #0f1417;
-  color: #ffffff;
-  border-color: #ffffff;
+  html[data-a11y-contrast="high"] .btn-glass-pill {
+    background-color: #0f1417;
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  /* Input & select dalam tema kaca */
+  .glass-input {
+    min-height: 44px;
+    background-color: rgba(27, 32, 36, 0.65);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: 9999px;
+  }
+
+  .glass-input::placeholder {
+    color: rgba(244, 237, 224, 0.72);
+  }
+
+  .glass-input option {
+    background-color: #1b2024;
+    color: #f4ede0;
+  }
+
+  html[data-a11y-contrast="high"] .glass-input {
+    background-color: #0f1417;
+    color: #ffffff;
+    border-color: #ffffff;
+  }
 }
 
 /* Skip link */

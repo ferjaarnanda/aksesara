@@ -208,7 +208,7 @@ export default function TentangPage() {
                     href="https://github.com/ferjaarnanda/aksesara"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                    className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
                   >
                     github.com/ferjaarnanda/aksesara
                   </a>

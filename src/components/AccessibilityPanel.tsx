@@ -207,7 +207,10 @@ export function AccessibilityPanel() {
             {/* Kontras tinggi */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-cream">
+                <p
+                  id="label-a11y-contrast"
+                  className="text-sm font-semibold text-cream"
+                >
                   Kontras tinggi
                 </p>
                 <p className="text-xs text-cream-muted">
@@ -217,6 +220,7 @@ export function AccessibilityPanel() {
               <button
                 type="button"
                 role="switch"
+                aria-labelledby="label-a11y-contrast"
                 aria-checked={prefs.contrast === "high"}
                 onClick={() =>
                   updatePref(
@@ -237,7 +241,10 @@ export function AccessibilityPanel() {
             {/* Font ramah disleksia */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-cream">
+                <p
+                  id="label-a11y-font"
+                  className="text-sm font-semibold text-cream"
+                >
                   Font ramah disleksia
                 </p>
                 <p className="text-xs text-cream-muted">
@@ -247,6 +254,7 @@ export function AccessibilityPanel() {
               <button
                 type="button"
                 role="switch"
+                aria-labelledby="label-a11y-font"
                 aria-checked={prefs.font === "dyslexia"}
                 onClick={() =>
                   updatePref(
@@ -267,7 +275,10 @@ export function AccessibilityPanel() {
             {/* Jarak baris lebih longgar */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-cream">
+                <p
+                  id="label-a11y-spacing"
+                  className="text-sm font-semibold text-cream"
+                >
                   Jarak baris longgar
                 </p>
                 <p className="text-xs text-cream-muted">
@@ -277,6 +288,7 @@ export function AccessibilityPanel() {
               <button
                 type="button"
                 role="switch"
+                aria-labelledby="label-a11y-spacing"
                 aria-checked={prefs.spacing === "relaxed"}
                 onClick={() =>
                   updatePref(

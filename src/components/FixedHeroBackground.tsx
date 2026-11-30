@@ -4,7 +4,7 @@ export function FixedHeroBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg-base"
+      className="pointer-events-none fixed inset-0 -z-1 overflow-hidden bg-bg-base"
     >
       <Image
         src="/images/hero.jpg"
