@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 type TextSize = "normal" | "large" | "xlarge";
 type ContrastMode = "default" | "high";
@@ -15,6 +21,7 @@ interface A11yPrefs {
 }
 
 const STORAGE_KEY = "aksesara_a11y";
+const CHANGE_EVENT = "aksesara-a11y-change";
 
 const DEFAULT_PREFS: A11yPrefs = {
   text: "normal",
@@ -22,6 +29,9 @@ const DEFAULT_PREFS: A11yPrefs = {
   font: "default",
   spacing: "default",
 };
+
+let cachedRaw: string | null = null;
+let cachedPrefs: A11yPrefs = DEFAULT_PREFS;
 
 function applyPrefsToDocument(prefs: A11yPrefs) {
   const root = document.documentElement;
@@ -31,12 +41,17 @@ function applyPrefsToDocument(prefs: A11yPrefs) {
   root.setAttribute("data-a11y-spacing", prefs.spacing);
 }
 
-function readStoredPrefs(): A11yPrefs {
+function getClientSnapshot(): A11yPrefs {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PREFS;
+    if (raw === cachedRaw) return cachedPrefs;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedPrefs = DEFAULT_PREFS;
+      return cachedPrefs;
+    }
     const parsed = JSON.parse(raw) as Partial<A11yPrefs>;
-    return {
+    cachedPrefs = {
       text:
         parsed.text === "large" || parsed.text === "xlarge"
           ? parsed.text
@@ -45,46 +60,61 @@ function readStoredPrefs(): A11yPrefs {
       font: parsed.font === "dyslexia" ? "dyslexia" : "default",
       spacing: parsed.spacing === "relaxed" ? "relaxed" : "default",
     };
+    return cachedPrefs;
   } catch {
     return DEFAULT_PREFS;
   }
 }
 
+function getServerSnapshot(): A11yPrefs {
+  return DEFAULT_PREFS;
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener(CHANGE_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
 function saveStoredPrefs(prefs: A11yPrefs) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    const serialized = JSON.stringify(prefs);
+    window.localStorage.setItem(STORAGE_KEY, serialized);
+    cachedRaw = serialized;
+    cachedPrefs = prefs;
   } catch {
-    // Abaikan bila localStorage tidak tersedia (mode privat / diblokir)
+    cachedPrefs = prefs;
   }
+  applyPrefsToDocument(prefs);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function AccessibilityPanel() {
   const [open, setOpen] = useState(false);
-  const [prefs, setPrefs] = useState<A11yPrefs>(DEFAULT_PREFS);
+  const prefs = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const stored = readStoredPrefs();
-    setPrefs(stored);
-    applyPrefsToDocument(stored);
-  }, []);
+    applyPrefsToDocument(prefs);
+  }, [prefs]);
 
   const updatePref = useCallback(
     <K extends keyof A11yPrefs>(key: K, value: A11yPrefs[K]) => {
-      setPrefs((prev) => {
-        const next = { ...prev, [key]: value };
-        applyPrefsToDocument(next);
-        saveStoredPrefs(next);
-        return next;
-      });
+      const current = getClientSnapshot();
+      saveStoredPrefs({ ...current, [key]: value });
     },
     []
   );
 
   const resetPrefs = useCallback(() => {
-    setPrefs(DEFAULT_PREFS);
-    applyPrefsToDocument(DEFAULT_PREFS);
     saveStoredPrefs(DEFAULT_PREFS);
   }, []);
 

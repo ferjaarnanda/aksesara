@@ -27,7 +27,7 @@ export function SiteHeader() {
         >
           {/* Logo final dari pemilik, dipakai apa adanya tanpa diubah */}
           <img
-            src="/logo/aksesara-lockup-hd-alt.svg"
+            src="/logo/aksesara-lockup-hd.svg"
             alt="Aksesara, pendidikan inklusif untuk semua"
             width={2232}
             height={680}

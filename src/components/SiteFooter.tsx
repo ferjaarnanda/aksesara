@@ -12,7 +12,7 @@ export function SiteFooter() {
               aria-label="Aksesara, pendidikan inklusif untuk semua — beranda"
             >
               <img
-                src="/logo/aksesara-lockup-hd-alt.svg"
+                src="/logo/aksesara-lockup-hd.svg"
                 alt="Aksesara, pendidikan inklusif untuk semua"
                 width={2232}
                 height={680}

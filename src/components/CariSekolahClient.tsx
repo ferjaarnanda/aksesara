@@ -22,6 +22,28 @@ export function CariSekolahClient({
   const initialQ = searchParams.get("q") ?? "";
   const initialProv = searchParams.get("provinsi") ?? "";
 
+  return (
+    <CariSekolahInner
+      key={`${initialQ}|${initialProv}`}
+      provinsiList={provinsiList}
+      totalNasional={totalNasional}
+      initialQ={initialQ}
+      initialProv={initialProv}
+    />
+  );
+}
+
+interface CariSekolahInnerProps extends CariSekolahClientProps {
+  initialQ: string;
+  initialProv: string;
+}
+
+function CariSekolahInner({
+  provinsiList,
+  totalNasional,
+  initialQ,
+  initialProv,
+}: CariSekolahInnerProps) {
   const [sekolah, setSekolah] = useState<SekolahItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,11 +52,6 @@ export function CariSekolahClient({
   const [jenjang, setJenjang] = useState<string>("");
   const [status, setStatus] = useState<string>("");
   const [page, setPage] = useState(1);
-
-  useEffect(() => {
-    setQuery(initialQ);
-    setPage(1);
-  }, [initialQ]);
 
   useEffect(() => {
     let active = true;
