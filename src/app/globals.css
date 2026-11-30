@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4ede0;
+  --surface: #fbf6ea;
+  --surface-muted: #ebe1d0;
+  --ink: #2b3238;
+  --ink-muted: #4b535a;
+  --accent: #6b4a3a;
+  --accent-hover: #53382b;
+  --accent-ink: #fbf6ea;
+  --secondary: #4a5d70;
+  --secondary-hover: #394959;
+  --secondary-ink: #fbf6ea;
+  --border: #c7b29d;
+  --border-soft: #daccb7;
+  --focus: #2b3238;
+  --leading-body: 1.65;
+  --tracking-body: 0em;
+  --word-spacing-body: 0em;
+}
+
+/* Mode kontras tinggi */
+html[data-a11y-contrast="high"] {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --surface-muted: #e6e6e6;
+  --ink: #111111;
+  --ink-muted: #1f1f1f;
+  --accent: #111111;
+  --accent-hover: #000000;
+  --accent-ink: #ffffff;
+  --secondary: #0f2b46;
+  --secondary-hover: #07192b;
+  --secondary-ink: #ffffff;
+  --border: #111111;
+  --border-soft: #333333;
+  --focus: #005fcc;
+}
+
+/* Ukuran huruf (3 tingkat) */
+html[data-a11y-text="normal"] {
+  font-size: 100%;
+}
+
+html[data-a11y-text="large"] {
+  font-size: 115%;
+}
+
+html[data-a11y-text="xlarge"] {
+  font-size: 130%;
+}
+
+/* Jarak baris lebih longgar */
+html[data-a11y-spacing="relaxed"] {
+  --leading-body: 1.95;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --font-serif: var(--font-young-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-atkinson), system-ui, -apple-system, sans-serif;
+  --font-dyslexia: var(--font-lexend), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  word-spacing: var(--word-spacing-body);
+  overflow-x: clip;
+}
+
+/* Font ramah disleksia (Lexend) */
+html[data-a11y-font="dyslexia"] body,
+html[data-a11y-font="dyslexia"] h1,
+html[data-a11y-font="dyslexia"] h2,
+html[data-a11y-font="dyslexia"] h3,
+html[data-a11y-font="dyslexia"] h4,
+html[data-a11y-font="dyslexia"] button,
+html[data-a11y-font="dyslexia"] input,
+html[data-a11y-font="dyslexia"] select,
+html[data-a11y-font="dyslexia"] textarea {
+  font-family: var(--font-dyslexia);
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--ink);
+  color: var(--surface);
+  padding: 0.75rem 1.25rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: underline;
+  border: 2px solid var(--surface);
+  border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Fokus keyboard terlihat jelas */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+html[data-a11y-contrast="high"] a {
+  text-decoration: underline;
+}
+
+/* Hormati prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
