@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { KabkotaItem } from "@/lib/data";
 
 interface DaerahExplorerProps {
@@ -54,12 +55,12 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
   };
 
   return (
-    <div className="border border-border bg-surface p-5 sm:p-6">
+    <div className="glass p-5 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label
             htmlFor="pilih-provinsi-daerah"
-            className="block text-sm font-semibold text-ink"
+            className="block text-sm font-semibold text-cream"
           >
             Pilih Provinsi
           </label>
@@ -67,7 +68,7 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
             id="pilih-provinsi-daerah"
             value={selectedProv}
             onChange={(e) => handleProvChange(e.target.value)}
-            className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink"
+            className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
           >
             {provinsiOptions.map((prov) => (
               <option key={prov.kode} value={prov.kode}>
@@ -80,7 +81,7 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
         <div>
           <label
             htmlFor="pilih-kabkota-daerah"
-            className="block text-sm font-semibold text-ink"
+            className="block text-sm font-semibold text-cream"
           >
             Pilih Kabupaten / Kota
           </label>
@@ -88,7 +89,7 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
             id="pilih-kabkota-daerah"
             value={activeKab?.kode ?? ""}
             onChange={(e) => setSelectedKabKode(e.target.value)}
-            className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink"
+            className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
           >
             {kabkotaInProv.map((kab) => (
               <option key={kab.kode} value={kab.kode}>
@@ -102,50 +103,53 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
 
       {activeKab && (
         <div
-          className="mt-6 border-t border-border-soft pt-5"
+          className="mt-6 border-t border-glass-border pt-6"
           aria-live="polite"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="text-xl text-ink">{activeKab.nama}</h3>
-              <p className="text-sm text-ink-muted">{activeKab.provinsi}</p>
+              <h3 className="text-2xl text-cream">{activeKab.nama}</h3>
+              <p className="text-sm text-cream-muted">{activeKab.provinsi}</p>
             </div>
 
             {activeKab.jumlah_sekolah > 0 && (
               <Link
                 href={`/cari?q=${encodeURIComponent(activeKab.nama)}`}
-                className="inline-flex min-h-11 items-center rounded-sm border border-accent px-4 py-2 text-sm font-semibold text-accent hover:bg-surface-muted"
+                className="btn-primary-pill text-sm"
               >
-                Lihat {idNumber.format(activeKab.jumlah_sekolah)} SLB di wilayah
-                ini
+                <span>
+                  Lihat {idNumber.format(activeKab.jumlah_sekolah)} SLB di
+                  wilayah ini
+                </span>
+                <ArrowCircleIcon />
               </Link>
             )}
           </div>
 
-          <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="border-l-2 border-accent pl-3">
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="glass-lite p-4">
+              <dt className="text-xs font-semibold text-cream-muted uppercase">
                 SLB Tercatat
               </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
+              <dd className="mt-1 font-serif text-3xl text-cream">
                 {idNumber.format(activeKab.jumlah_sekolah)}
               </dd>
             </div>
 
-            <div className="border-l-2 border-secondary pl-3">
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
+            <div className="glass-lite p-4">
+              <dt className="text-xs font-semibold text-cream-muted uppercase">
                 Total Kecamatan
               </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
+              <dd className="mt-1 font-serif text-3xl text-cream">
                 {idNumber.format(activeKab.jumlah_kecamatan)}
               </dd>
             </div>
 
-            <div className="border-l-2 border-ink pl-3">
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
+            <div className="glass-lite p-4">
+              <dt className="text-xs font-semibold text-cream-muted uppercase">
                 Kecamatan Tanpa SLB Tercatat
               </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
+              <dd className="mt-1 font-serif text-3xl text-cream">
                 {idNumber.format(activeKab.kecamatan_tanpa_slb)}
               </dd>
             </div>
@@ -153,23 +157,23 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
 
           <div className="mt-6">
             {activeKab.daftar_kecamatan_tanpa_slb.length === 0 ? (
-              <p className="border-l-4 border-secondary bg-bg p-4 text-sm text-ink">
+              <p className="glass-lite border-l-4 border-sand p-4 text-sm text-cream">
                 Seluruh kecamatan di {activeKab.nama} memiliki minimal satu SLB
                 yang tercatat di data Kemendikdasmen.
               </p>
             ) : (
               <>
-                <h4 className="font-sans text-sm font-bold text-ink">
+                <h4 className="font-sans text-sm font-bold text-cream">
                   Daftar kecamatan yang tidak ada SLB yang tercatat di data
                   Kemendikdasmen (
                   {idNumber.format(activeKab.daftar_kecamatan_tanpa_slb.length)}{" "}
                   kecamatan)
                 </h4>
-                <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm text-ink sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-cream sm:grid-cols-2 lg:grid-cols-3">
                   {activeKab.daftar_kecamatan_tanpa_slb.map((kecNama) => (
                     <li
                       key={kecNama}
-                      className="border-b border-border-soft py-1.5"
+                      className="glass-lite rounded-2xl px-4 py-2.5"
                     >
                       {kecNama}
                     </li>

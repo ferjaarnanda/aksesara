@@ -24,30 +24,32 @@ export default function CariPage() {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="max-w-3xl border-b border-border pb-6">
-        <p className="text-xs font-bold tracking-widest text-accent uppercase">
-          Direktori Sekolah
-        </p>
-        <h1 className="mt-2 text-3xl text-ink sm:text-4xl">
-          Cari Sekolah Luar Biasa (SLB)
-        </h1>
-        <p className="mt-3 text-base text-ink-muted">
-          Telusuri {formatAngka(ringkasan.total_sekolah)} SLB tercatat di{" "}
-          {formatAngka(ringkasan.total_provinsi)} provinsi berdasarkan nama
-          sekolah, NPSN, wilayah, jenjang, maupun status.
-        </p>
-        <p className="mt-2 text-xs text-ink-muted">
-          Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}. Tautan rute
-          Google Maps hanya tersedia bagi sekolah dengan koordinat valid di
-          data.
-        </p>
+    <div className="mx-auto w-full max-w-[1200px] px-3 pt-8 pb-4 sm:px-6 sm:pt-12">
+      <header className="glass p-6 sm:p-9">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
+            Direktori Sekolah
+          </span>
+          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
+            Cari Sekolah Luar Biasa (SLB)
+          </h1>
+          <p className="mt-3 max-w-[60ch] text-base text-cream-muted">
+            Telusuri {formatAngka(ringkasan.total_sekolah)} SLB tercatat di{" "}
+            {formatAngka(ringkasan.total_provinsi)} provinsi berdasarkan nama
+            sekolah, NPSN, wilayah, jenjang, maupun status.
+          </p>
+          <p className="mt-3 text-xs text-cream-muted">
+            Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}. Tautan rute
+            Google Maps hanya tersedia bagi sekolah dengan koordinat valid di
+            data.
+          </p>
+        </div>
       </header>
 
       <div className="mt-8">
         <Suspense
           fallback={
-            <div className="border border-border bg-surface p-6 text-sm text-ink-muted">
+            <div className="glass-lite p-6 text-sm text-cream-muted">
               Menyiapkan formulir pencarian SLB...
             </div>
           }

@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { SekolahItem } from "@/lib/data";
 
 interface CariSekolahClientProps {
@@ -9,8 +10,20 @@ interface CariSekolahClientProps {
   totalNasional: number;
 }
 
-const JENJANG_OPTIONS = ["TKLB", "SDLB", "SMPLB", "SMLB"] as const;
-const STATUS_OPTIONS = ["", "NEGERI", "SWASTA"] as const;
+const JENJANG_OPTIONS = [
+  { value: "", label: "Semua jenjang" },
+  { value: "TKLB", label: "TKLB" },
+  { value: "SDLB", label: "SDLB" },
+  { value: "SMPLB", label: "SMPLB" },
+  { value: "SMLB", label: "SMLB" },
+] as const;
+
+const STATUS_OPTIONS = [
+  { value: "", label: "Semua status" },
+  { value: "NEGERI", label: "Negeri" },
+  { value: "SWASTA", label: "Swasta" },
+] as const;
+
 const PAGE_SIZE = 24;
 const idNumber = new Intl.NumberFormat("id-ID");
 
@@ -116,16 +129,16 @@ function CariSekolahInner({
 
   return (
     <div>
-      {/* Form filter & pencarian */}
+      {/* Panel kontrol pencarian & filter pill kaca */}
       <section
         aria-label="Filter pencarian sekolah"
-        className="border border-border bg-surface p-4 sm:p-6"
+        className="glass p-5 sm:p-7"
       >
-        <div className="grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <label
               htmlFor="cari-kata-kunci"
-              className="block text-sm font-semibold text-ink"
+              className="block text-sm font-semibold text-cream"
             >
               Nama sekolah, NPSN, atau kabupaten/kota
             </label>
@@ -138,14 +151,14 @@ function CariSekolahInner({
                 setPage(1);
               }}
               placeholder="Contoh: SLBN 1, 20109970, Bandung..."
-              className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-muted"
+              className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
             />
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-5">
             <label
               htmlFor="filter-provinsi"
-              className="block text-sm font-semibold text-ink"
+              className="block text-sm font-semibold text-cream"
             >
               Provinsi
             </label>
@@ -156,7 +169,7 @@ function CariSekolahInner({
                 setProvinsi(e.target.value);
                 setPage(1);
               }}
-              className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink"
+              className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
             >
               <option value="">Semua provinsi</option>
               {provinsiList.map((prov) => (
@@ -166,65 +179,75 @@ function CariSekolahInner({
               ))}
             </select>
           </div>
-
-          <div className="md:col-span-2">
-            <label
-              htmlFor="filter-jenjang"
-              className="block text-sm font-semibold text-ink"
-            >
-              Jenjang
-            </label>
-            <select
-              id="filter-jenjang"
-              value={jenjang}
-              onChange={(e) => {
-                setJenjang(e.target.value);
-                setPage(1);
-              }}
-              className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink"
-            >
-              <option value="">Semua jenjang</option>
-              {JENJANG_OPTIONS.map((j) => (
-                <option key={j} value={j}>
-                  {j}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="md:col-span-2">
-            <label
-              htmlFor="filter-status"
-              className="block text-sm font-semibold text-ink"
-            >
-              Status
-            </label>
-            <select
-              id="filter-status"
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-              className="mt-1.5 min-h-11 w-full rounded-sm border border-ink bg-bg px-3 py-2 text-sm text-ink"
-            >
-              {STATUS_OPTIONS.map((st) => (
-                <option key={st || "all"} value={st}>
-                  {st === ""
-                    ? "Semua status"
-                    : st === "NEGERI"
-                      ? "Negeri"
-                      : "Swasta"}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-soft pt-4">
-          <p className="text-sm text-ink-muted" aria-live="polite">
+        {/* Chip pill filter jenjang & status */}
+        <div className="mt-5 grid gap-5 border-t border-glass-border pt-5 lg:grid-cols-12">
+          <fieldset className="lg:col-span-7">
+            <legend className="text-sm font-semibold text-cream">
+              Filter jenjang
+            </legend>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {JENJANG_OPTIONS.map((opt) => {
+                const active = jenjang === opt.value;
+                return (
+                  <button
+                    key={opt.value || "all-jenjang"}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setJenjang(opt.value);
+                      setPage(1);
+                    }}
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-btn-bg bg-btn-bg text-btn-ink"
+                        : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
+                    }`}
+                  >
+                    {active && <span aria-hidden="true">✓</span>}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset className="lg:col-span-5">
+            <legend className="text-sm font-semibold text-cream">
+              Filter status
+            </legend>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {STATUS_OPTIONS.map((opt) => {
+                const active = status === opt.value;
+                return (
+                  <button
+                    key={opt.value || "all-status"}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setStatus(opt.value);
+                      setPage(1);
+                    }}
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "border-btn-bg bg-btn-bg text-btn-ink"
+                        : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
+                    }`}
+                  >
+                    {active && <span aria-hidden="true">✓</span>}
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-glass-border pt-4">
+          <p className="text-sm text-cream-muted" aria-live="polite">
             {error ? (
-              <span className="font-semibold text-accent">{error}</span>
+              <span className="font-semibold text-cream">{error}</span>
             ) : sekolah === null ? (
               <span>
                 Memuat data {idNumber.format(totalNasional)} SLB...
@@ -232,7 +255,7 @@ function CariSekolahInner({
             ) : (
               <span>
                 Menampilkan{" "}
-                <strong className="text-ink">
+                <strong className="text-cream">
                   {idNumber.format(filtered.length)}
                 </strong>{" "}
                 dari {idNumber.format(sekolah.length)} SLB tercatat.
@@ -244,7 +267,7 @@ function CariSekolahInner({
             <button
               type="button"
               onClick={resetFilters}
-              className="min-h-11 rounded-sm border border-ink bg-bg px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-muted"
+              className="btn-glass-pill text-xs"
             >
               Hapus semua filter
             </button>
@@ -252,10 +275,10 @@ function CariSekolahInner({
         </div>
       </section>
 
-      {/* Hasil pencarian */}
+      {/* Hasil pencarian memakai .glass-lite (ringan di HP, tanpa backdrop-filter) */}
       <section aria-label="Daftar sekolah hasil pencarian" className="mt-8">
         {error ? (
-          <div className="border-l-4 border-accent bg-surface p-5 text-sm text-ink">
+          <div className="glass-lite border-l-4 border-sand p-6 text-sm text-cream">
             Terjadi kendala saat memuat data sekolah: {error}. Muat ulang
             halaman untuk mencoba lagi.
           </div>
@@ -264,22 +287,36 @@ function CariSekolahInner({
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-44 border border-border-soft bg-surface p-5"
+                className="glass-lite h-48 p-6"
                 aria-hidden="true"
               >
-                <div className="h-5 w-2/3 bg-surface-muted" />
-                <div className="mt-3 h-4 w-1/2 bg-surface-muted" />
-                <div className="mt-4 h-4 w-full bg-surface-muted" />
+                <div className="h-5 w-2/3 rounded-full bg-cream/15" />
+                <div className="mt-3 h-4 w-1/3 rounded-full bg-cream/10" />
+                <div className="mt-5 h-4 w-full rounded-full bg-cream/10" />
+                <div className="mt-2 h-4 w-4/5 rounded-full bg-cream/10" />
               </div>
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="border border-border bg-surface p-6">
-            <h2 className="text-xl text-ink">Tidak ada sekolah yang cocok</h2>
-            <p className="mt-2 text-sm text-ink-muted">
+          <div className="glass p-7 text-center sm:p-10">
+            <h2 className="text-2xl text-cream">
+              Tidak ada sekolah yang cocok
+            </h2>
+            <p className="mx-auto mt-2 max-w-[48ch] text-sm text-cream-muted">
               Coba ubah kata kunci pencarian atau longgarkan filter provinsi,
               jenjang, dan status.
             </p>
+            {hasActiveFilter && (
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="btn-glass-pill text-sm"
+                >
+                  Tampilkan semua sekolah
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <>
@@ -297,19 +334,19 @@ function CariSekolahInner({
                 return (
                   <li
                     key={item.id}
-                    className="flex flex-col justify-between border border-border bg-surface p-5"
+                    className="glass-lite flex flex-col justify-between p-5 sm:p-6"
                   >
                     <div>
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h2 className="font-serif text-lg text-ink">
+                        <h2 className="font-serif text-xl text-cream">
                           {item.nama}
                         </h2>
-                        <span className="shrink-0 rounded-sm border border-ink px-2 py-0.5 text-xs font-semibold text-ink">
+                        <span className="shrink-0 rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream">
                           {item.status === "NEGERI" ? "Negeri" : "Swasta"}
                         </span>
                       </div>
 
-                      <p className="mt-1 text-xs text-ink-muted">
+                      <p className="mt-1.5 text-xs text-cream-muted">
                         NPSN: <span className="tabular-nums">{item.id}</span>
                       </p>
 
@@ -322,7 +359,7 @@ function CariSekolahInner({
                           {item.jenjang.map((j) => (
                             <span
                               key={j}
-                              className="rounded-sm bg-surface-muted px-2 py-0.5 text-xs font-semibold text-ink"
+                              className="rounded-full border border-glass-border-strong bg-bg-base/55 px-2.5 py-0.5 text-xs font-semibold text-cream"
                             >
                               {j}
                             </span>
@@ -331,9 +368,9 @@ function CariSekolahInner({
                       )}
 
                       {/* Alamat & wilayah */}
-                      <div className="mt-3 space-y-1 text-sm text-ink-muted">
+                      <div className="mt-4 space-y-1 text-sm text-cream-muted">
                         {item.alamat && (
-                          <p className="text-ink">{item.alamat}</p>
+                          <p className="text-cream">{item.alamat}</p>
                         )}
                         {wilayahParts.length > 0 && (
                           <p>{wilayahParts.join(", ")}</p>
@@ -342,18 +379,19 @@ function CariSekolahInner({
                     </div>
 
                     {/* Aksi: rute Google Maps & telepon */}
-                    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border-soft pt-3 text-sm">
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-glass-border pt-4 text-sm">
                       {hasCoord ? (
                         <a
                           href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center rounded-sm border border-accent bg-accent px-3.5 py-2 text-xs font-semibold text-accent-ink hover:bg-accent-hover"
+                          className="btn-primary-pill text-xs"
                         >
-                          Buka rute di Google Maps
+                          <span>Buka rute di Google Maps</span>
+                          <ArrowCircleIcon />
                         </a>
                       ) : (
-                        <span className="inline-flex min-h-11 items-center text-xs text-ink-muted">
+                        <span className="inline-flex min-h-11 items-center rounded-full border border-glass-border px-3.5 text-xs text-cream-muted">
                           Lokasi belum tersedia di data
                         </span>
                       )}
@@ -361,7 +399,7 @@ function CariSekolahInner({
                       {item.telepon && (
                         <a
                           href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
-                          className="inline-flex min-h-11 items-center rounded-sm border border-ink bg-bg px-3.5 py-2 text-xs font-semibold text-ink hover:bg-surface-muted"
+                          className="btn-glass-pill text-xs"
                         >
                           Telp: {item.telepon}
                         </a>
@@ -376,11 +414,11 @@ function CariSekolahInner({
             {totalPages > 1 && (
               <nav
                 aria-label="Navigasi halaman hasil pencarian"
-                className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6"
+                className="glass-lite mt-8 flex flex-wrap items-center justify-between gap-4 px-5 py-4"
               >
-                <p className="text-sm text-ink-muted">
+                <p className="text-sm text-cream-muted">
                   Halaman{" "}
-                  <strong className="text-ink">
+                  <strong className="text-cream">
                     {idNumber.format(currentPage)}
                   </strong>{" "}
                   dari {idNumber.format(totalPages)}
@@ -394,7 +432,7 @@ function CariSekolahInner({
                       setPage((p) => Math.max(1, p - 1));
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="min-h-11 rounded-sm border border-ink bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-glass-pill text-sm disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Sebelumnya
                   </button>
@@ -405,7 +443,7 @@ function CariSekolahInner({
                       setPage((p) => Math.min(totalPages, p + 1));
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="min-h-11 rounded-sm border border-ink bg-surface px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-glass-pill text-sm disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     Berikutnya
                   </button>

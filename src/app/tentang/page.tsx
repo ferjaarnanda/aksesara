@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
+import { Reveal } from "@/components/Reveal";
 import {
   formatAngka,
   formatPersen,
@@ -18,78 +20,48 @@ export default function TentangPage() {
   const meta = getMeta();
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="border-b border-border pb-8">
-        <p className="text-xs font-bold tracking-widest text-accent uppercase">
-          Transparansi &amp; Metodologi
-        </p>
-        <h1 className="mt-2 text-3xl text-ink sm:text-4xl">
-          Tentang data dan metode
-        </h1>
-        <p className="mt-4 text-base text-ink-muted">
-          Seluruh angka pada Aksesara dihitung langsung dari data resmi saat
-          proses build, tanpa data rekaan. Halaman ini menjelaskan sumber, cara
-          hitung, batasan data, dan kredit aset yang digunakan.
-        </p>
+    <div className="mx-auto w-full max-w-[1200px] space-y-8 px-3 pt-8 pb-4 sm:space-y-10 sm:px-6 sm:pt-12">
+      {/* Header halaman dalam panel kaca */}
+      <header className="glass p-6 sm:p-9">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
+            Transparansi &amp; Metodologi
+          </span>
+          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
+            Tentang data dan metode
+          </h1>
+          <p className="mt-4 max-w-[60ch] text-base text-cream-muted">
+            Seluruh angka pada Aksesara dihitung langsung dari data resmi saat
+            proses build, tanpa data rekaan. Halaman ini menjelaskan sumber,
+            cara hitung, batasan data, dan kredit aset yang digunakan.
+          </p>
+        </div>
       </header>
 
-      <div className="divide-y divide-border">
-        {/* Sumber data */}
-        <section aria-labelledby="sumber-data" className="py-8">
-          <h2 id="sumber-data" className="text-2xl text-ink">
+      {/* Sumber data + 3 angka kunci (asimetris) */}
+      <section
+        aria-labelledby="sumber-data"
+        className="grid gap-6 lg:grid-cols-12"
+      >
+        <div className="glass p-6 sm:p-8 lg:col-span-7">
+          <h2 id="sumber-data" className="text-2xl text-cream sm:text-3xl">
             Sumber dan waktu pengambilan data
           </h2>
-          <p className="mt-3 text-base text-ink-muted">
+          <p className="mt-4 max-w-[58ch] text-base text-cream-muted">
             Data sekolah, alamat, jenjang, nomor telepon, dan koordinat lokasi
-            diambil dari <strong className="text-ink">{meta.sumber}</strong>{" "}
-            pada <strong className="text-ink">{meta.waktu_pengambilan}</strong>.
-            Seluruh data diproses menjadi berkas statis pada waktu build.
+            diambil dari <strong className="text-cream">{meta.sumber}</strong>{" "}
+            pada <strong className="text-cream">{meta.waktu_pengambilan}</strong>
+            . Seluruh data diproses menjadi berkas statis pada waktu build.
           </p>
-          <dl className="mt-5 grid grid-cols-1 gap-4 border border-border bg-surface p-5 sm:grid-cols-3">
-            <div>
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
-                SLB Tercatat (NPSN Unik)
-              </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
-                {formatAngka(ringkasan.total_sekolah)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
-                Total Program Jenjang
-              </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
-                {formatAngka(ringkasan.total_program)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold text-ink-muted uppercase">
-                Koordinat Layak Peta
-              </dt>
-              <dd className="mt-1 font-serif text-2xl text-ink">
-                {formatPersen(ringkasan.persen_koordinat)}
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        {/* Cara hitung */}
-        <section aria-labelledby="cara-hitung" className="py-8">
-          <h2 id="cara-hitung" className="text-2xl text-ink">
-            Cara hitung: NPSN unik vs total program
-          </h2>
-          <p className="mt-3 text-base text-ink-muted">
+          <p className="mt-4 max-w-[58ch] text-base text-cream-muted">
             Dalam rekap wilayah Kemendikdasmen, angka{" "}
-            <code className="rounded-sm bg-surface-muted px-1.5 py-0.5 text-sm text-ink">
+            <code className="rounded-md bg-bg-base/75 px-2 py-0.5 text-sm text-cream">
               total_program
             </code>{" "}
             ({formatAngka(ringkasan.total_program)}) adalah jumlah program atau
-            layanan jenjang (TKLB + SDLB + SMPLB + SMLB). Satu SLB dapat
-            menyelenggarakan hingga empat jenjang sekaligus.
-          </p>
-          <p className="mt-3 text-base text-ink-muted">
-            Karena itu, Aksesara menghitung{" "}
-            <strong className="text-ink">
+            layanan jenjang (TKLB + SDLB + SMPLB + SMLB). Karena satu SLB dapat
+            menyelenggarakan beberapa jenjang sekaligus, Aksesara menghitung{" "}
+            <strong className="text-cream">
               jumlah sekolah berdasarkan NPSN unik
             </strong>{" "}
             ({formatAngka(ringkasan.total_sekolah)} sekolah: terdiri dari{" "}
@@ -97,16 +69,45 @@ export default function TentangPage() {
             {formatAngka(ringkasan.sekolah_swasta)} sekolah swasta di{" "}
             {formatAngka(ringkasan.total_provinsi)} provinsi).
           </p>
-        </section>
+        </div>
 
-        {/* Batas data & koordinat */}
-        <section aria-labelledby="batas-data" className="py-8">
-          <h2 id="batas-data" className="text-2xl text-ink">
+        <dl className="flex flex-col gap-4 lg:col-span-5">
+          <div className="glass flex-1 p-6">
+            <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
+              SLB Tercatat (NPSN Unik)
+            </dt>
+            <dd className="mt-1.5 font-serif text-4xl text-cream">
+              {formatAngka(ringkasan.total_sekolah)}
+            </dd>
+          </div>
+          <div className="glass flex-1 p-6">
+            <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
+              Total Program Jenjang
+            </dt>
+            <dd className="mt-1.5 font-serif text-4xl text-cream">
+              {formatAngka(ringkasan.total_program)}
+            </dd>
+          </div>
+          <div className="glass flex-1 p-6">
+            <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
+              Koordinat Layak Peta
+            </dt>
+            <dd className="mt-1.5 font-serif text-4xl text-cream">
+              {formatPersen(ringkasan.persen_koordinat)}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* Batas data dan kelengkapan koordinat */}
+      <Reveal>
+        <section aria-labelledby="batas-data" className="glass p-6 sm:p-9">
+          <h2 id="batas-data" className="text-2xl text-cream sm:text-3xl">
             Batas data dan kelengkapan koordinat
           </h2>
-          <ul className="mt-3 list-disc space-y-3 pl-5 text-base text-ink-muted">
+          <ul className="mt-5 list-disc space-y-3.5 pl-5 text-base text-cream-muted">
             <li>
-              <strong className="text-ink">
+              <strong className="text-cream">
                 Sekolah inklusi reguler tidak termasuk:
               </strong>{" "}
               Himpunan data ini hanya mencakup Sekolah Luar Biasa (SLB) yang
@@ -115,7 +116,7 @@ export default function TentangPage() {
               sekolah reguler menerima anak berkebutuhan khusus.
             </li>
             <li>
-              <strong className="text-ink">Wilayah Luar Negeri:</strong> Entri
+              <strong className="text-cream">Wilayah Luar Negeri:</strong> Entri
               wilayah &ldquo;Luar Negeri&rdquo; dikeluarkan dari seluruh
               statistik, daftar, dan tampilan agar fokus pada wilayah Indonesia
               ({formatAngka(ringkasan.total_provinsi)} provinsi,{" "}
@@ -123,7 +124,7 @@ export default function TentangPage() {
               {formatAngka(ringkasan.total_kecamatan)} kecamatan).
             </li>
             <li>
-              <strong className="text-ink">Koordinat tidak lengkap:</strong>{" "}
+              <strong className="text-cream">Koordinat tidak lengkap:</strong>{" "}
               Lokasi titik peta berasal dari data Kemendikdasmen dan hanya
               ditampilkan bila memenuhi syarat valid (tidak kosong, bukan 0, dan
               berada di dalam rentang lintang -11,5 hingga 6,5 serta bujur 94,5
@@ -136,82 +137,97 @@ export default function TentangPage() {
               dengan keterangan &ldquo;Lokasi belum tersedia di data&rdquo;.
             </li>
             <li>
-              <strong className="text-ink">Tanpa peta choropleth:</strong>{" "}
+              <strong className="text-cream">Tanpa peta choropleth:</strong>{" "}
               Belum tersedia berkas batas poligon wilayah (GeoJSON) resmi pada
               tahap ini, sehingga Aksesara tidak membuat peta choropleth maupun
               mengarang batas wilayah.
             </li>
           </ul>
         </section>
+      </Reveal>
 
-        {/* Dasar proyek */}
-        <section aria-labelledby="dasar-proyek" className="py-8">
-          <h2 id="dasar-proyek" className="text-2xl text-ink">
-            Dasar proyek
-          </h2>
-          <p className="mt-3 text-base text-ink-muted">
-            Aksesara dikembangkan dalam rangka mendukung{" "}
-            <strong className="text-ink">
-              Tujuan Pembangunan Berkelanjutan 4 (SDG 4: Pendidikan Berkualitas)
-            </strong>
-            , dengan fokus pada minimnya akses informasi dan ketersediaan
-            pendidikan inklusif bagi anak berkebutuhan khusus (ABK) di
-            Indonesia.
-          </p>
-        </section>
+      {/* Dasar proyek & Kredit (asimetris 5 + 7) */}
+      <Reveal>
+        <div className="grid gap-6 lg:grid-cols-12">
+          <section
+            aria-labelledby="dasar-proyek"
+            className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-5"
+          >
+            <div>
+              <span className="inline-flex items-center rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream uppercase">
+                SDG 4
+              </span>
+              <h2 id="dasar-proyek" className="mt-4 text-2xl text-cream sm:text-3xl">
+                Dasar proyek
+              </h2>
+              <p className="mt-3 text-base text-cream-muted">
+                Aksesara dikembangkan dalam rangka mendukung{" "}
+                <strong className="text-cream">
+                  Tujuan Pembangunan Berkelanjutan 4 (SDG 4: Pendidikan
+                  Berkualitas)
+                </strong>
+                , dengan fokus pada minimnya akses informasi dan ketersediaan
+                pendidikan inklusif bagi anak berkebutuhan khusus (ABK) di
+                Indonesia.
+              </p>
+            </div>
+          </section>
 
-        {/* Kredit dan tautan repo */}
-        <section aria-labelledby="kredit-aset" className="py-8">
-          <h2 id="kredit-aset" className="text-2xl text-ink">
-            Kredit dan kode sumber
-          </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-base text-ink-muted">
-            <li>
-              <strong className="text-ink">Data sekolah &amp; wilayah:</strong>{" "}
-              {meta.sumber} ({meta.waktu_pengambilan}).
-            </li>
-            <li>
-              <strong className="text-ink">Peta dasar:</strong> OpenStreetMap
-              contributors melalui tile vektor OpenFreeMap dan MapLibre GL JS.
-            </li>
-            <li>
-              <strong className="text-ink">Tipografi:</strong> Young Serif
-              (judul), Atkinson Hyperlegible Next (teks isi), dan Lexend (mode
-              ramah disleksia) melalui Google Fonts.
-            </li>
-            <li>
-              <strong className="text-ink">Ilustrasi beranda:</strong> Ilustrasi
-              dibuat dengan AI.
-            </li>
-            <li>
-              <strong className="text-ink">Repositori kode sumber:</strong>{" "}
-              <a
-                href="https://github.com/ferjaarnanda/aksesara"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
-              >
-                github.com/ferjaarnanda/aksesara
-              </a>
-            </li>
-          </ul>
+          <section
+            aria-labelledby="kredit-aset"
+            className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-7"
+          >
+            <div>
+              <h2 id="kredit-aset" className="text-2xl text-cream sm:text-3xl">
+                Kredit dan kode sumber
+              </h2>
+              <ul className="mt-4 list-disc space-y-2.5 pl-5 text-base text-cream-muted">
+                <li>
+                  <strong className="text-cream">
+                    Data sekolah &amp; wilayah:
+                  </strong>{" "}
+                  {meta.sumber} ({meta.waktu_pengambilan}).
+                </li>
+                <li>
+                  <strong className="text-cream">Peta dasar:</strong>{" "}
+                  OpenStreetMap contributors melalui tile vektor OpenFreeMap dan
+                  MapLibre GL JS.
+                </li>
+                <li>
+                  <strong className="text-cream">Tipografi:</strong> Young Serif
+                  (judul), Atkinson Hyperlegible Next (teks isi), dan Lexend
+                  (mode ramah disleksia) melalui Google Fonts.
+                </li>
+                <li>
+                  <strong className="text-cream">Ilustrasi latar:</strong>{" "}
+                  Ilustrasi dibuat dengan AI.
+                </li>
+                <li>
+                  <strong className="text-cream">Repositori kode sumber:</strong>{" "}
+                  <a
+                    href="https://github.com/ferjaarnanda/aksesara"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                  >
+                    github.com/ferjaarnanda/aksesara
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/cari"
-              className="inline-flex min-h-11 items-center rounded-sm border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-ink hover:bg-accent-hover"
-            >
-              Mulai cari SLB
-            </Link>
-            <Link
-              href="/daerah"
-              className="inline-flex min-h-11 items-center rounded-sm border border-ink bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface-muted"
-            >
-              Lihat daerah belum terjangkau
-            </Link>
-          </div>
-        </section>
-      </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/cari" className="btn-primary-pill text-sm">
+                <span>Mulai cari SLB</span>
+                <ArrowCircleIcon />
+              </Link>
+              <Link href="/daerah" className="btn-glass-pill text-sm">
+                <span>Lihat daerah belum terjangkau</span>
+              </Link>
+            </div>
+          </section>
+        </div>
+      </Reveal>
     </div>
   );
 }
