@@ -5,6 +5,7 @@ import {
   Young_Serif,
 } from "next/font/google";
 import { AccessibilityPanel } from "@/components/AccessibilityPanel";
+import { FixedHeroBackground } from "@/components/FixedHeroBackground";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
@@ -49,7 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col bg-bg text-ink">
+      <body className="relative flex min-h-full flex-col bg-bg-base text-cream">
+        <FixedHeroBackground />
         <a href="#konten-utama" className="skip-link">
           Langsung ke konten utama
         </a>
