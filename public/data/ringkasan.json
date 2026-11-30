@@ -1,0 +1,106 @@
+{
+  "total_sekolah": 2449,
+  "total_program": 7334,
+  "total_provinsi": 38,
+  "total_kabkota": 514,
+  "kabkota_tanpa_slb": 39,
+  "total_kecamatan": 7259,
+  "kecamatan_tanpa_slb": 5530,
+  "sekolah_dengan_koordinat": 2001,
+  "sekolah_tanpa_koordinat": 448,
+  "persen_koordinat": 81.7,
+  "sekolah_negeri": 674,
+  "sekolah_swasta": 1775,
+  "provinsi_dengan_kabkota_tanpa_slb": [
+    {
+      "kode": "380000",
+      "provinsi": "Prov. Papua Pegunungan",
+      "total_kabkota": 8,
+      "kabkota_tanpa_slb": 8,
+      "total_kecamatan": 243,
+      "kecamatan_tanpa_slb": 243,
+      "total_sekolah": 0
+    },
+    {
+      "kode": "320000",
+      "provinsi": "Prov. Papua Barat",
+      "total_kabkota": 7,
+      "kabkota_tanpa_slb": 6,
+      "total_kecamatan": 90,
+      "kecamatan_tanpa_slb": 89,
+      "total_sekolah": 1
+    },
+    {
+      "kode": "070000",
+      "provinsi": "Prov. Sumatera Utara",
+      "total_kabkota": 33,
+      "kabkota_tanpa_slb": 6,
+      "total_kecamatan": 455,
+      "kecamatan_tanpa_slb": 405,
+      "total_sekolah": 64
+    },
+    {
+      "kode": "250000",
+      "provinsi": "Prov. Papua",
+      "total_kabkota": 9,
+      "kabkota_tanpa_slb": 5,
+      "total_kecamatan": 105,
+      "kecamatan_tanpa_slb": 99,
+      "total_sekolah": 7
+    },
+    {
+      "kode": "390000",
+      "provinsi": "Prov. Papua Barat Daya",
+      "total_kabkota": 6,
+      "kabkota_tanpa_slb": 3,
+      "total_kecamatan": 126,
+      "kecamatan_tanpa_slb": 123,
+      "total_sekolah": 5
+    },
+    {
+      "kode": "370000",
+      "provinsi": "Prov. Papua Selatan",
+      "total_kabkota": 4,
+      "kabkota_tanpa_slb": 3,
+      "total_kecamatan": 82,
+      "kecamatan_tanpa_slb": 81,
+      "total_sekolah": 2
+    },
+    {
+      "kode": "360000",
+      "provinsi": "Prov. Papua Tengah",
+      "total_kabkota": 8,
+      "kabkota_tanpa_slb": 3,
+      "total_kecamatan": 120,
+      "kecamatan_tanpa_slb": 114,
+      "total_sekolah": 8
+    },
+    {
+      "kode": "210000",
+      "provinsi": "Prov. Maluku",
+      "total_kabkota": 11,
+      "kabkota_tanpa_slb": 2,
+      "total_kecamatan": 120,
+      "kecamatan_tanpa_slb": 106,
+      "total_sekolah": 16
+    },
+    {
+      "kode": "170000",
+      "provinsi": "Prov. Sulawesi Utara",
+      "total_kabkota": 15,
+      "kabkota_tanpa_slb": 2,
+      "total_kecamatan": 171,
+      "kecamatan_tanpa_slb": 132,
+      "total_sekolah": 46
+    },
+    {
+      "kode": "010000",
+      "provinsi": "Prov. D.K.I. Jakarta",
+      "total_kabkota": 6,
+      "kabkota_tanpa_slb": 1,
+      "total_kecamatan": 44,
+      "kecamatan_tanpa_slb": 11,
+      "total_sekolah": 87
+    }
+  ]
+}
