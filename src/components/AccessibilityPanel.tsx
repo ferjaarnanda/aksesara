@@ -154,26 +154,26 @@ export function AccessibilityPanel() {
           id="panel-mode-aksesibel"
           role="region"
           aria-label="Pengaturan mode aksesibel"
-          className="mb-3 w-[min(22rem,calc(100vw-2rem))] rounded-sm border-2 border-ink bg-surface p-4 text-ink shadow-md"
+          className="glass mb-3 w-[min(22.5rem,calc(100vw-2rem))] p-5 text-cream"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
-            <h2 className="font-sans text-base font-bold text-ink">
+          <div className="flex items-center justify-between gap-2 border-b border-glass-border pb-3">
+            <h2 className="font-sans text-base font-bold text-cream">
               Mode Aksesibel
             </h2>
             <button
               type="button"
               onClick={closePanel}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-ink px-3 text-sm font-semibold text-ink hover:bg-surface-muted"
+              className="btn-glass-pill min-h-11 px-3.5 text-xs"
               aria-label="Tutup panel mode aksesibel"
             >
-              Tutup
+              Tutup ✕
             </button>
           </div>
 
           <div className="mt-4 space-y-4">
             {/* Ukuran huruf (3 tingkat) */}
             <fieldset>
-              <legend className="text-sm font-semibold text-ink">
+              <legend className="text-sm font-semibold text-cream">
                 Ukuran huruf
               </legend>
               <div className="mt-2 grid grid-cols-3 gap-2">
@@ -191,13 +191,13 @@ export function AccessibilityPanel() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => updatePref("text", option.value)}
-                      className={`min-h-11 rounded-sm border px-2 py-2 text-xs font-semibold transition-colors ${
+                      className={`min-h-11 rounded-full border px-2 py-2 text-xs font-semibold transition-colors ${
                         active
-                          ? "border-accent bg-accent text-accent-ink"
-                          : "border-ink bg-bg text-ink hover:bg-surface-muted"
+                          ? "border-btn-bg bg-btn-bg text-btn-ink"
+                          : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
                       }`}
                     >
-                      {option.label}
+                      {active ? `✓ ${option.label}` : option.label}
                     </button>
                   );
                 })}
@@ -207,9 +207,11 @@ export function AccessibilityPanel() {
             {/* Kontras tinggi */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-ink">Kontras tinggi</p>
-                <p className="text-xs text-ink-muted">
-                  Latar putih pekat dan teks hitam
+                <p className="text-sm font-semibold text-cream">
+                  Kontras tinggi
+                </p>
+                <p className="text-xs text-cream-muted">
+                  Panel hampir pekat dan teks putih murni
                 </p>
               </div>
               <button
@@ -222,24 +224,24 @@ export function AccessibilityPanel() {
                     prefs.contrast === "high" ? "default" : "high"
                   )
                 }
-                className={`min-h-11 min-w-20 rounded-sm border px-3 py-2 text-xs font-semibold ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.contrast === "high"
-                    ? "border-accent bg-accent text-accent-ink"
-                    : "border-ink bg-bg text-ink hover:bg-surface-muted"
+                    ? "border-btn-bg bg-btn-bg text-btn-ink"
+                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
                 }`}
               >
-                {prefs.contrast === "high" ? "Aktif" : "Mati"}
+                {prefs.contrast === "high" ? "✓ Aktif" : "Mati"}
               </button>
             </div>
 
             {/* Font ramah disleksia */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-ink">
+                <p className="text-sm font-semibold text-cream">
                   Font ramah disleksia
                 </p>
-                <p className="text-xs text-ink-muted">
-                  Gunakan huruf Lexend dan spasi lebih lega
+                <p className="text-xs text-cream-muted">
+                  Huruf Lexend dengan spasi lebih lega
                 </p>
               </div>
               <button
@@ -252,23 +254,23 @@ export function AccessibilityPanel() {
                     prefs.font === "dyslexia" ? "default" : "dyslexia"
                   )
                 }
-                className={`min-h-11 min-w-20 rounded-sm border px-3 py-2 text-xs font-semibold ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.font === "dyslexia"
-                    ? "border-accent bg-accent text-accent-ink"
-                    : "border-ink bg-bg text-ink hover:bg-surface-muted"
+                    ? "border-btn-bg bg-btn-bg text-btn-ink"
+                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
                 }`}
               >
-                {prefs.font === "dyslexia" ? "Aktif" : "Mati"}
+                {prefs.font === "dyslexia" ? "✓ Aktif" : "Mati"}
               </button>
             </div>
 
             {/* Jarak baris lebih longgar */}
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-ink">
+                <p className="text-sm font-semibold text-cream">
                   Jarak baris longgar
                 </p>
-                <p className="text-xs text-ink-muted">
+                <p className="text-xs text-cream-muted">
                   Memudahkan pelacakan baris saat membaca
                 </p>
               </div>
@@ -282,23 +284,23 @@ export function AccessibilityPanel() {
                     prefs.spacing === "relaxed" ? "default" : "relaxed"
                   )
                 }
-                className={`min-h-11 min-w-20 rounded-sm border px-3 py-2 text-xs font-semibold ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.spacing === "relaxed"
-                    ? "border-accent bg-accent text-accent-ink"
-                    : "border-ink bg-bg text-ink hover:bg-surface-muted"
+                    ? "border-btn-bg bg-btn-bg text-btn-ink"
+                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
                 }`}
               >
-                {prefs.spacing === "relaxed" ? "Aktif" : "Mati"}
+                {prefs.spacing === "relaxed" ? "✓ Aktif" : "Mati"}
               </button>
             </div>
 
             {/* Reset */}
-            <div className="border-t border-border-soft pt-3">
+            <div className="border-t border-glass-border pt-3">
               <button
                 type="button"
                 onClick={resetPrefs}
                 disabled={!isModified}
-                className="min-h-11 w-full rounded-sm border border-ink px-3 py-2 text-sm font-semibold text-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-glass-pill w-full text-sm disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Atur ulang ke bawaan
               </button>
@@ -313,11 +315,17 @@ export function AccessibilityPanel() {
         aria-expanded={open}
         aria-controls="panel-mode-aksesibel"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-12 items-center gap-2 rounded-sm border-2 border-accent bg-accent px-4 py-2 text-sm font-semibold text-accent-ink shadow-sm hover:bg-accent-hover"
+        className="glass-pill inline-flex min-h-12 items-center gap-2.5 px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-sand"
       >
+        <span
+          aria-hidden="true"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-btn-bg text-xs font-bold text-btn-ink"
+        >
+          Aa
+        </span>
         <span>Mode Aksesibel</span>
         {isModified && (
-          <span className="rounded-sm border border-accent-ink px-1.5 py-0.5 text-xs">
+          <span className="rounded-full bg-btn-bg px-2 py-0.5 text-xs font-bold text-btn-ink">
             Aktif
           </span>
         )}

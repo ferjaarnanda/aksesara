@@ -1,14 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
-  { href: "/cari", label: "Cari SLB" },
+  { href: "/daerah", label: "Daerah" },
   { href: "/peta", label: "Peta" },
-  { href: "/daerah", label: "Daerah Belum Terjangkau" },
   { href: "/alat", label: "Alat Bantu" },
   { href: "/tentang", label: "Tentang Data" },
 ] as const;
@@ -16,39 +17,53 @@ const NAV_ITEMS = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+
+  const closeMenu = useCallback((returnFocus = false) => {
+    setMenuOpen(false);
+    if (returnFocus) {
+      requestAnimationFrame(() => {
+        menuBtnRef.current?.focus();
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen, closeMenu]);
 
   return (
-    <header className="border-b border-border bg-bg">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <header className="sticky top-4 z-40 mx-auto mt-4 w-full max-w-[1200px] px-3 sm:px-6">
+      <div className="glass-pill flex items-center justify-between gap-3 px-2.5 py-2 sm:px-3.5">
+        {/* Kiri: logo dalam plakat pill krem agar teks gelap logo terbaca jelas tanpa diubah */}
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-sm py-1"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#F4EDE0] px-3.5 py-1.5 transition-opacity hover:opacity-95"
           aria-label="Aksesara, pendidikan inklusif untuk semua — kembali ke beranda"
         >
-          {/* Logo final dari pemilik, dipakai apa adanya tanpa diubah */}
-          <img
+          <Image
             src="/logo/aksesara-lockup-hd.svg"
             alt="Aksesara, pendidikan inklusif untuk semua"
             width={2232}
             height={680}
-            className="h-11 w-auto sm:h-13"
+            unoptimized
+            className="h-8 w-auto sm:h-9"
           />
         </Link>
 
-        {/* Tombol menu untuk layar kecil */}
-        <button
-          type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border border-ink px-3 py-2 text-sm font-semibold text-ink hover:bg-surface-muted lg:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="navigasi-utama-mobile"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? "Tutup Menu" : "Menu"}
-        </button>
-
-        {/* Navigasi desktop */}
+        {/* Tengah: navigasi utama desktop */}
         <nav aria-label="Navigasi utama" className="hidden lg:block">
-          <ul className="flex flex-wrap items-center gap-1">
+          <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -59,10 +74,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
+                    className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? "border-b-2 border-accent font-semibold text-accent"
-                        : "text-ink hover:bg-surface-muted hover:text-accent"
+                        ? "bg-cream/18 font-semibold text-cream ring-1 ring-sand/55"
+                        : "text-cream-muted hover:bg-cream/10 hover:text-cream"
                     }`}
                   >
                     {item.label}
@@ -72,16 +87,42 @@ export function SiteHeader() {
             })}
           </ul>
         </nav>
+
+        {/* Kanan: tombol CTA pill krem di desktop + tombol menu di HP */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/cari"
+            aria-current={pathname.startsWith("/cari") ? "page" : undefined}
+            className="btn-primary-pill hidden text-sm lg:inline-flex"
+          >
+            <span>Cari SLB</span>
+            <ArrowCircleIcon />
+          </Link>
+
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="btn-glass-pill text-sm lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="navigasi-utama-mobile"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span>{menuOpen ? "Tutup" : "Menu"}</span>
+            <span aria-hidden="true" className="text-xs">
+              {menuOpen ? "✕" : "☰"}
+            </span>
+          </button>
+        </div>
       </div>
 
-      {/* Navigasi mobile */}
+      {/* Panel kaca penuh untuk navigasi HP */}
       {menuOpen && (
         <nav
           id="navigasi-utama-mobile"
           aria-label="Navigasi utama"
-          className="border-t border-border-soft bg-surface px-4 py-3 lg:hidden"
+          className="glass mt-3 p-4 lg:hidden"
         >
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -92,19 +133,36 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-11 items-center rounded-sm px-3 py-2 text-base ${
+                    onClick={() => closeMenu(false)}
+                    className={`flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base transition-colors ${
                       isActive
-                        ? "border-l-4 border-accent bg-surface-muted font-semibold text-accent"
-                        : "text-ink hover:bg-surface-muted"
+                        ? "bg-cream/18 font-semibold text-cream ring-1 ring-sand/60"
+                        : "text-cream hover:bg-cream/10"
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="text-xs text-sand" aria-hidden="true">
+                        Aktif
+                      </span>
+                    )}
                   </Link>
                 </li>
               );
             })}
           </ul>
+
+          <div className="mt-4 border-t border-glass-border pt-4">
+            <Link
+              href="/cari"
+              aria-current={pathname.startsWith("/cari") ? "page" : undefined}
+              onClick={() => closeMenu(false)}
+              className="btn-primary-pill w-full justify-between text-base"
+            >
+              <span>Cari Sekolah (SLB)</span>
+              <ArrowCircleIcon />
+            </Link>
+          </div>
         </nav>
       )}
     </header>
