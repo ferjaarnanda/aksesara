@@ -1,0 +1,527 @@
+kode_kabkota,provinsi,kabkota,jumlah_kecamatan,kecamatan_tanpa_slb,jumlah_sekolah,total_program
+010100,Prov. D.K.I. Jakarta,Kab. Adm. Kep. Seribu,2,2,0,0
+016000,Prov. D.K.I. Jakarta,Kota Adm. Jakarta Pusat,8,5,6,16
+016100,Prov. D.K.I. Jakarta,Kota Adm. Jakarta Utara,6,1,10,23
+016200,Prov. D.K.I. Jakarta,Kota Adm. Jakarta Barat,8,0,21,48
+016300,Prov. D.K.I. Jakarta,Kota Adm. Jakarta Selatan,10,1,25,75
+016400,Prov. D.K.I. Jakarta,Kota Adm. Jakarta Timur,10,2,25,69
+020500,Prov. Jawa Barat,Kab. Bogor,40,35,6,18
+020600,Prov. Jawa Barat,Kab. Sukabumi,47,36,11,36
+020700,Prov. Jawa Barat,Kab. Cianjur,32,23,10,30
+020800,Prov. Jawa Barat,Kab. Bandung,31,6,46,155
+021000,Prov. Jawa Barat,Kab. Sumedang,26,2,36,127
+021100,Prov. Jawa Barat,Kab. Garut,42,15,36,116
+021200,Prov. Jawa Barat,Kab. Tasikmalaya,39,24,16,50
+021400,Prov. Jawa Barat,Kab. Ciamis,27,6,25,81
+021500,Prov. Jawa Barat,Kab. Kuningan,32,18,16,51
+021600,Prov. Jawa Barat,Kab. Majalengka,26,16,14,45
+021700,Prov. Jawa Barat,Kab. Cirebon,40,28,14,48
+021800,Prov. Jawa Barat,Kab. Indramayu,31,27,6,22
+021900,Prov. Jawa Barat,Kab. Subang,30,21,10,32
+022000,Prov. Jawa Barat,Kab. Purwakarta,17,12,6,21
+022100,Prov. Jawa Barat,Kab. Karawang,30,27,5,16
+022200,Prov. Jawa Barat,Kab. Bekasi,23,17,10,33
+022300,Prov. Jawa Barat,Kab. Bandung Barat,16,4,19,62
+022500,Prov. Jawa Barat,Kab. Pangandaran,10,3,7,23
+026000,Prov. Jawa Barat,Kota Bandung,30,6,44,138
+026100,Prov. Jawa Barat,Kota Bogor,6,2,10,31
+026200,Prov. Jawa Barat,Kota Sukabumi,7,6,4,14
+026300,Prov. Jawa Barat,Kota Cirebon,5,1,6,19
+026500,Prov. Jawa Barat,Kota Bekasi,12,6,13,38
+026600,Prov. Jawa Barat,Kota Depok,11,2,10,30
+026700,Prov. Jawa Barat,Kota Cimahi,3,0,9,28
+026800,Prov. Jawa Barat,Kota Tasikmalaya,10,4,7,24
+026900,Prov. Jawa Barat,Kota Banjar,4,1,5,16
+030100,Prov. Jawa Tengah,Kab. Cilacap,24,17,7,20
+030200,Prov. Jawa Tengah,Kab. Banyumas,27,23,5,16
+030300,Prov. Jawa Tengah,Kab. Purbalingga,18,17,2,6
+030400,Prov. Jawa Tengah,Kab. Banjarnegara,20,18,3,7
+030500,Prov. Jawa Tengah,Kab. Kebumen,26,22,6,18
+030600,Prov. Jawa Tengah,Kab. Purworejo,16,14,3,9
+030700,Prov. Jawa Tengah,Kab. Wonosobo,15,13,3,11
+030800,Prov. Jawa Tengah,Kab. Magelang,21,18,3,9
+030900,Prov. Jawa Tengah,Kab. Boyolali,22,14,11,33
+031000,Prov. Jawa Tengah,Kab. Klaten,26,14,13,39
+031100,Prov. Jawa Tengah,Kab. Sukoharjo,12,6,7,21
+031200,Prov. Jawa Tengah,Kab. Wonogiri,25,17,9,27
+031300,Prov. Jawa Tengah,Kab. Karanganyar,17,8,15,45
+031400,Prov. Jawa Tengah,Kab. Sragen,20,14,7,20
+031500,Prov. Jawa Tengah,Kab. Grobogan,19,17,4,13
+031600,Prov. Jawa Tengah,Kab. Blora,16,10,7,22
+031700,Prov. Jawa Tengah,Kab. Rembang,14,13,2,6
+031800,Prov. Jawa Tengah,Kab. Pati,21,19,4,12
+031900,Prov. Jawa Tengah,Kab. Kudus,9,5,5,14
+032000,Prov. Jawa Tengah,Kab. Jepara,16,15,1,3
+032100,Prov. Jawa Tengah,Kab. Demak,14,13,1,4
+032200,Prov. Jawa Tengah,Kab. Semarang,19,11,9,28
+032300,Prov. Jawa Tengah,Kab. Temanggung,20,19,1,3
+032400,Prov. Jawa Tengah,Kab. Kendal,20,14,6,19
+032500,Prov. Jawa Tengah,Kab. Batang,15,14,1,3
+032600,Prov. Jawa Tengah,Kab. Pekalongan,19,17,2,4
+032700,Prov. Jawa Tengah,Kab. Pemalang,14,13,2,7
+032800,Prov. Jawa Tengah,Kab. Tegal,18,17,2,7
+032900,Prov. Jawa Tengah,Kab. Brebes,17,15,2,6
+036000,Prov. Jawa Tengah,Kota Magelang,3,2,4,13
+036100,Prov. Jawa Tengah,Kota Surakarta,5,0,17,51
+036200,Prov. Jawa Tengah,Kota Salatiga,4,2,7,22
+036300,Prov. Jawa Tengah,Kota Semarang,16,9,12,30
+036400,Prov. Jawa Tengah,Kota Pekalongan,4,2,2,6
+036500,Prov. Jawa Tengah,Kota Tegal,4,2,2,6
+040100,Prov. D.I. Yogyakarta,Kab. Bantul,17,1,20,72
+040200,Prov. D.I. Yogyakarta,Kab. Sleman,17,0,30,92
+040300,Prov. D.I. Yogyakarta,Kab. Gunungkidul,18,4,14,46
+040400,Prov. D.I. Yogyakarta,Kab. Kulon Progo,12,5,8,26
+046000,Prov. D.I. Yogyakarta,Kota Yogyakarta,14,7,9,27
+050100,Prov. Jawa Timur,Kab. Gresik,18,11,8,27
+050200,Prov. Jawa Timur,Kab. Sidoarjo,18,3,31,106
+050300,Prov. Jawa Timur,Kab. Mojokerto,18,6,15,48
+050400,Prov. Jawa Timur,Kab. Jombang,21,9,16,53
+050500,Prov. Jawa Timur,Kab. Bojonegoro,28,16,13,48
+050600,Prov. Jawa Timur,Kab. Tuban,20,17,6,22
+050700,Prov. Jawa Timur,Kab. Lamongan,27,18,10,33
+050800,Prov. Jawa Timur,Kab. Madiun,15,6,11,38
+050900,Prov. Jawa Timur,Kab. Ngawi,19,15,5,15
+051000,Prov. Jawa Timur,Kab. Magetan,18,10,8,30
+051100,Prov. Jawa Timur,Kab. Ponorogo,21,16,6,19
+051200,Prov. Jawa Timur,Kab. Pacitan,12,7,5,15
+051300,Prov. Jawa Timur,Kab. Kediri,26,2,27,84
+051400,Prov. Jawa Timur,Kab. Nganjuk,20,11,11,38
+051500,Prov. Jawa Timur,Kab. Blitar,22,12,11,38
+051600,Prov. Jawa Timur,Kab. Tulungagung,19,9,12,38
+051700,Prov. Jawa Timur,Kab. Trenggalek,14,11,3,9
+051800,Prov. Jawa Timur,Kab. Malang,33,21,14,39
+051900,Prov. Jawa Timur,Kab. Pasuruan,24,16,8,30
+052000,Prov. Jawa Timur,Kab. Probolinggo,24,21,5,15
+052100,Prov. Jawa Timur,Kab. Lumajang,21,16,8,29
+052200,Prov. Jawa Timur,Kab. Bondowoso,23,21,5,9
+052300,Prov. Jawa Timur,Kab. Situbondo,17,14,3,7
+052400,Prov. Jawa Timur,Kab. Jember,31,22,12,31
+052500,Prov. Jawa Timur,Kab. Banyuwangi,25,6,37,79
+052600,Prov. Jawa Timur,Kab. Pamekasan,13,9,6,22
+052700,Prov. Jawa Timur,Kab. Sampang,14,12,2,7
+052800,Prov. Jawa Timur,Kab. Sumenep,27,25,4,15
+052900,Prov. Jawa Timur,Kab. Bangkalan,18,14,4,14
+056000,Prov. Jawa Timur,Kota Surabaya,31,10,37,100
+056100,Prov. Jawa Timur,Kota Malang,5,0,14,42
+056200,Prov. Jawa Timur,Kota Madiun,3,0,7,24
+056300,Prov. Jawa Timur,Kota Kediri,3,0,5,16
+056400,Prov. Jawa Timur,Kota Mojokerto,3,0,5,18
+056500,Prov. Jawa Timur,Kota Blitar,3,0,5,19
+056600,Prov. Jawa Timur,Kota Pasuruan,4,3,3,12
+056700,Prov. Jawa Timur,Kota Probolinggo,5,2,4,13
+056800,Prov. Jawa Timur,Kota Batu,3,1,2,6
+060100,Prov. Aceh,Kab. Aceh Besar,23,21,2,8
+060200,Prov. Aceh,Kab. Pidie,23,20,3,8
+060300,Prov. Aceh,Kab. Aceh Utara,27,21,6,16
+060400,Prov. Aceh,Kab. Aceh Timur,24,22,2,6
+060500,Prov. Aceh,Kab. Aceh Tengah,14,6,8,26
+060600,Prov. Aceh,Kab. Aceh Barat,12,9,3,9
+060700,Prov. Aceh,Kab. Aceh Selatan,18,16,2,6
+060800,Prov. Aceh,Kab. Aceh Tenggara,16,14,2,5
+061100,Prov. Aceh,Kab. Simeulue,10,9,1,3
+061200,Prov. Aceh,Kab. Bireuen,17,12,6,20
+061300,Prov. Aceh,Kab. Aceh Singkil,11,10,1,3
+061400,Prov. Aceh,Kab. Aceh Tamiang,12,11,1,3
+061500,Prov. Aceh,Kab. Nagan Raya,10,8,2,4
+061600,Prov. Aceh,Kab. Aceh Jaya,9,8,1,3
+061700,Prov. Aceh,Kab. Aceh Barat Daya,9,8,1,3
+061800,Prov. Aceh,Kab. Gayo Lues,11,9,2,6
+061900,Prov. Aceh,Kab. Bener Meriah,10,5,5,15
+062000,Prov. Aceh,Kab. Pidie Jaya,8,6,2,6
+066000,Prov. Aceh,Kota Sabang,3,1,2,3
+066100,Prov. Aceh,Kota Banda Aceh,9,3,8,28
+066200,Prov. Aceh,Kota Lhokseumawe,4,2,3,12
+066300,Prov. Aceh,Kota Langsa,5,2,4,14
+066400,Prov. Aceh,Kota Subulussalam,5,3,2,6
+070100,Prov. Sumatera Utara,Kab. Deli Serdang,22,16,9,30
+070200,Prov. Sumatera Utara,Kab. Langkat,23,22,1,3
+070300,Prov. Sumatera Utara,Kab. Karo,17,15,3,7
+070400,Prov. Sumatera Utara,Kab. Simalungun,32,30,3,8
+070500,Prov. Sumatera Utara,Kab. Dairi,15,14,1,3
+070600,Prov. Sumatera Utara,Kab. Asahan,25,23,3,9
+070700,Prov. Sumatera Utara,Kab. Labuhanbatu,9,8,1,3
+070800,Prov. Sumatera Utara,Kab. Tapanuli Utara,15,14,1,3
+070900,Prov. Sumatera Utara,Kab. Tapanuli Tengah,20,19,1,2
+071000,Prov. Sumatera Utara,Kab. Tapanuli Selatan,15,14,1,3
+071100,Prov. Sumatera Utara,Kab. Nias,10,10,0,0
+071500,Prov. Sumatera Utara,Kab. Mandailing Natal,23,21,2,5
+071600,Prov. Sumatera Utara,Kab. Toba,16,15,2,6
+071700,Prov. Sumatera Utara,Kab. Nias Selatan,35,35,0,0
+071800,Prov. Sumatera Utara,Kab. Pakpak Bharat,8,7,1,3
+071900,Prov. Sumatera Utara,Kab. Humbang Hasundutan,10,9,1,3
+072000,Prov. Sumatera Utara,Kab. Samosir,9,9,0,0
+072100,Prov. Sumatera Utara,Kab. Serdang Bedagai,17,15,2,6
+072200,Prov. Sumatera Utara,Kab. Batu Bara,12,11,1,3
+072300,Prov. Sumatera Utara,Kab. Padang Lawas Utara,12,11,1,3
+072400,Prov. Sumatera Utara,Kab. Padang Lawas,17,17,0,0
+072500,Prov. Sumatera Utara,Kab. Labuhanbatu Utara,8,7,1,3
+072600,Prov. Sumatera Utara,Kab. Labuhanbatu Selatan,5,5,0,0
+072700,Prov. Sumatera Utara,Kab. Nias Barat,8,7,1,3
+072800,Prov. Sumatera Utara,Kab. Nias Utara,11,11,0,0
+076000,Prov. Sumatera Utara,Kota Medan,21,14,12,33
+076100,Prov. Sumatera Utara,Kota Binjai,5,3,4,10
+076200,Prov. Sumatera Utara,Kota Tebing Tinggi,5,2,3,9
+076300,Prov. Sumatera Utara,Kota Pematangsiantar,8,6,2,6
+076400,Prov. Sumatera Utara,Kota Tanjung Balai,6,5,1,3
+076500,Prov. Sumatera Utara,Kota Sibolga,4,3,1,3
+076600,Prov. Sumatera Utara,Kota Padang Sidempuan,6,4,2,5
+076700,Prov. Sumatera Utara,Kota Gunungsitoli,6,3,3,9
+080100,Prov. Sumatera Barat,Kab. Agam,16,7,15,42
+080200,Prov. Sumatera Barat,Kab. Pasaman,12,9,6,15
+080300,Prov. Sumatera Barat,Kab. Lima Puluh Kota,13,1,16,47
+080400,Prov. Sumatera Barat,Kab. Solok,14,4,13,38
+080500,Prov. Sumatera Barat,Kab. Padang Pariaman,17,8,13,36
+080600,Prov. Sumatera Barat,Kab. Pesisir Selatan,15,6,17,46
+080700,Prov. Sumatera Barat,Kab. Tanah Datar,14,6,10,29
+080800,Prov. Sumatera Barat,Kab. Sijunjung,8,4,5,15
+081000,Prov. Sumatera Barat,Kab. Kepulauan Mentawai,10,8,3,7
+081100,Prov. Sumatera Barat,Kab. Solok Selatan,7,4,4,12
+081200,Prov. Sumatera Barat,Kab. Dharmasraya,11,8,3,9
+081300,Prov. Sumatera Barat,Kab. Pasaman Barat,11,5,9,21
+086000,Prov. Sumatera Barat,Kota Bukittinggi,3,0,7,21
+086100,Prov. Sumatera Barat,Kota Padang,11,1,39,117
+086200,Prov. Sumatera Barat,Kota Padang Panjang,2,0,6,19
+086300,Prov. Sumatera Barat,Kota Sawahlunto,4,0,6,18
+086400,Prov. Sumatera Barat,Kota Solok,2,0,4,12
+086500,Prov. Sumatera Barat,Kota Payakumbuh,5,0,11,32
+086600,Prov. Sumatera Barat,Kota Pariaman,4,2,4,12
+090100,Prov. Riau,Kab. Kampar,21,18,4,12
+090200,Prov. Riau,Kab. Bengkalis,11,7,9,29
+090400,Prov. Riau,Kab. Indragiri Hulu,14,13,1,3
+090500,Prov. Riau,Kab. Indragiri Hilir,20,18,2,6
+090800,Prov. Riau,Kab. Pelalawan,12,10,2,6
+090900,Prov. Riau,Kab. Rokan Hulu,16,12,4,12
+091000,Prov. Riau,Kab. Rokan Hilir,18,15,4,7
+091100,Prov. Riau,Kab. Siak,14,12,3,10
+091400,Prov. Riau,Kab. Kuantan Singingi,15,14,1,3
+091500,Prov. Riau,Kab. Kepulauan Meranti,9,5,4,12
+096000,Prov. Riau,Kota Pekanbaru,15,6,15,45
+096200,Prov. Riau,Kota Dumai,7,2,8,23
+100100,Prov. Jambi,Kab. Batanghari,8,7,1,3
+100200,Prov. Jambi,Kab. Bungo,17,15,2,5
+100300,Prov. Jambi,Kab. Sarolangun,11,10,1,3
+100400,Prov. Jambi,Kab. Tanjung Jabung Barat,13,11,2,6
+100500,Prov. Jambi,Kab. Kerinci,18,15,3,8
+100600,Prov. Jambi,Kab. Tebo,12,11,2,7
+100700,Prov. Jambi,Kab. Muaro Jambi,11,8,3,9
+100800,Prov. Jambi,Kab. Tanjung Jabung Timur,11,10,1,3
+100900,Prov. Jambi,Kab. Merangin,24,22,2,6
+106000,Prov. Jambi,Kota Jambi,11,6,8,24
+106100,Prov. Jambi,Kota Sungai Penuh,8,7,1,3
+110100,Prov. Sumatera Selatan,Kab. Musi Banyuasin,15,14,1,3
+110200,Prov. Sumatera Selatan,Kab. Ogan Komering Ilir,18,17,1,3
+110300,Prov. Sumatera Selatan,Kab. Ogan Komering Ulu,13,12,1,3
+110400,Prov. Sumatera Selatan,Kab. Muara Enim,22,20,2,6
+110500,Prov. Sumatera Selatan,Kab. Lahat,24,23,1,3
+110600,Prov. Sumatera Selatan,Kab. Musi Rawas,14,11,3,8
+110700,Prov. Sumatera Selatan,Kab. Banyuasin,21,17,4,12
+110800,Prov. Sumatera Selatan,Kab. Ogan Komering Ulu Timur,20,19,1,3
+110900,Prov. Sumatera Selatan,Kab. Ogan Komering Ulu Selatan,19,18,1,4
+111000,Prov. Sumatera Selatan,Kab. Ogan Ilir,16,15,1,3
+111100,Prov. Sumatera Selatan,Kab. Empat Lawang,10,9,1,3
+111200,Prov. Sumatera Selatan,Kab. Penukal Abab Lematang Ilir,5,3,2,5
+111300,Prov. Sumatera Selatan,Kab. Musi Rawas Utara,7,6,1,3
+116000,Prov. Sumatera Selatan,Kota Palembang,18,10,15,46
+116100,Prov. Sumatera Selatan,Kota Prabumulih,6,5,3,7
+116200,Prov. Sumatera Selatan,Kota Lubuk Linggau,8,6,2,6
+116300,Prov. Sumatera Selatan,Kota Pagar Alam,5,3,2,6
+120100,Prov. Lampung,Kab. Lampung Selatan,17,13,4,12
+120200,Prov. Lampung,Kab. Lampung Tengah,28,25,3,9
+120300,Prov. Lampung,Kab. Lampung Utara,23,22,1,3
+120400,Prov. Lampung,Kab. Lampung Barat,15,14,1,1
+120500,Prov. Lampung,Kab. Tulang Bawang,15,14,1,3
+120600,Prov. Lampung,Kab. Tanggamus,20,18,2,5
+120700,Prov. Lampung,Kab. Lampung Timur,24,23,1,3
+120800,Prov. Lampung,Kab. Way Kanan,15,14,1,3
+120900,Prov. Lampung,Kab. Pesawaran,11,10,1,3
+121000,Prov. Lampung,Kab. Pringsewu,9,7,2,6
+121100,Prov. Lampung,Kab. Mesuji,7,6,1,3
+121200,Prov. Lampung,Kab. Tulang Bawang Barat,9,8,1,3
+121300,Prov. Lampung,Kab. Pesisir Barat,11,10,1,4
+126000,Prov. Lampung,Kota Bandar Lampung,20,14,8,25
+126100,Prov. Lampung,Kota Metro,5,2,6,18
+130100,Prov. Kalimantan Barat,Kab. Sambas,19,18,1,3
+130200,Prov. Kalimantan Barat,Kab. Mempawah,9,8,1,3
+130300,Prov. Kalimantan Barat,Kab. Sanggau,15,13,2,6
+130400,Prov. Kalimantan Barat,Kab. Sintang,14,13,1,4
+130500,Prov. Kalimantan Barat,Kab. Kapuas Hulu,23,22,1,3
+130600,Prov. Kalimantan Barat,Kab. Ketapang,20,18,3,9
+130800,Prov. Kalimantan Barat,Kab. Bengkayang,17,15,2,6
+130900,Prov. Kalimantan Barat,Kab. Landak,13,12,1,3
+131000,Prov. Kalimantan Barat,Kab. Sekadau,7,6,1,3
+131100,Prov. Kalimantan Barat,Kab. Melawi,11,10,2,6
+131200,Prov. Kalimantan Barat,Kab. Kayong Utara,6,5,1,3
+131300,Prov. Kalimantan Barat,Kab. Kubu Raya,9,6,3,8
+136000,Prov. Kalimantan Barat,Kota Pontianak,6,2,5,17
+136100,Prov. Kalimantan Barat,Kota Singkawang,5,3,4,11
+140100,Prov. Kalimantan Tengah,Kab. Kapuas,17,14,3,8
+140200,Prov. Kalimantan Tengah,Kab. Barito Selatan,6,5,3,8
+140300,Prov. Kalimantan Tengah,Kab. Barito Utara,9,7,3,7
+140400,Prov. Kalimantan Tengah,Kab. Kotawaringin Timur,17,14,7,19
+140500,Prov. Kalimantan Tengah,Kab. Kotawaringin Barat,6,5,3,9
+140600,Prov. Kalimantan Tengah,Kab. Katingan,13,8,6,18
+140700,Prov. Kalimantan Tengah,Kab. Seruyan,10,9,1,3
+140800,Prov. Kalimantan Tengah,Kab. Sukamara,5,4,1,2
+140900,Prov. Kalimantan Tengah,Kab. Lamandau,8,7,2,6
+141000,Prov. Kalimantan Tengah,Kab. Gunung Mas,12,11,1,3
+141100,Prov. Kalimantan Tengah,Kab. Pulang Pisau,8,7,1,3
+141200,Prov. Kalimantan Tengah,Kab. Murung Raya,10,8,2,7
+141300,Prov. Kalimantan Tengah,Kab. Barito Timur,10,8,2,6
+146000,Prov. Kalimantan Tengah,Kota Palangka Raya,5,1,10,26
+150100,Prov. Kalimantan Selatan,Kab. Banjar,20,19,3,9
+150200,Prov. Kalimantan Selatan,Kab. Tanah Laut,11,10,2,6
+150300,Prov. Kalimantan Selatan,Kab. Barito Kuala,17,16,1,3
+150400,Prov. Kalimantan Selatan,Kab. Tapin,12,10,2,6
+150500,Prov. Kalimantan Selatan,Kab. Hulu Sungai Selatan,11,9,2,6
+150600,Prov. Kalimantan Selatan,Kab. Hulu Sungai Tengah,11,10,1,3
+150700,Prov. Kalimantan Selatan,Kab. Hulu Sungai Utara,10,9,2,6
+150800,Prov. Kalimantan Selatan,Kab. Tabalong,12,11,1,4
+150900,Prov. Kalimantan Selatan,Kab. Kotabaru,22,21,1,3
+151000,Prov. Kalimantan Selatan,Kab. Balangan,8,7,1,3
+151100,Prov. Kalimantan Selatan,Kab. Tanah Bumbu,12,10,2,7
+156000,Prov. Kalimantan Selatan,Kota Banjarmasin,5,1,6,17
+156100,Prov. Kalimantan Selatan,Kota Banjarbaru,5,3,2,8
+160100,Prov. Kalimantan Timur,Kab. Paser,10,9,1,3
+160200,Prov. Kalimantan Timur,Kab. Kutai Kartanegara,20,17,7,24
+160300,Prov. Kalimantan Timur,Kab. Berau,13,12,1,4
+160900,Prov. Kalimantan Timur,Kab. Kutai Barat,16,15,1,3
+161000,Prov. Kalimantan Timur,Kab. Kutai Timur,18,17,3,8
+161100,Prov. Kalimantan Timur,Kab. Penajam Paser Utara,4,3,1,3
+161200,Prov. Kalimantan Timur,Kab. Mahakam Ulu,5,4,1,3
+166000,Prov. Kalimantan Timur,Kota Samarinda,10,3,11,35
+166100,Prov. Kalimantan Timur,Kota Balikpapan,6,4,4,14
+166300,Prov. Kalimantan Timur,Kota Bontang,3,1,6,19
+170100,Prov. Sulawesi Utara,Kab. Bolaang Mongondow,15,13,2,6
+170200,Prov. Sulawesi Utara,Kab. Minahasa,25,20,5,14
+170300,Prov. Sulawesi Utara,Kab. Kepulauan Sangihe,15,12,3,7
+170400,Prov. Sulawesi Utara,Kab. Kepulauan Talaud,19,15,4,12
+170500,Prov. Sulawesi Utara,Kab. Minahasa Selatan,17,15,2,6
+170600,Prov. Sulawesi Utara,Kab. Minahasa Utara,10,6,4,12
+170800,Prov. Sulawesi Utara,Kab. Bolaang Mongondow Utara,6,6,0,0
+170900,Prov. Sulawesi Utara,Kab. Kep. Siau Tagulandang Biaro,10,9,1,2
+171000,Prov. Sulawesi Utara,Kab. Minahasa Tenggara,12,10,2,6
+171100,Prov. Sulawesi Utara,Kab. Bolaang Mongondow Timur,7,4,3,5
+171200,Prov. Sulawesi Utara,Kab. Bolaang Mongondow Selatan,7,7,0,0
+176000,Prov. Sulawesi Utara,Kota Manado,11,4,10,29
+176100,Prov. Sulawesi Utara,Kota Bitung,8,4,6,18
+176200,Prov. Sulawesi Utara,Kota Tomohon,5,4,3,9
+176300,Prov. Sulawesi Utara,Kota Kotamobagu,4,3,1,3
+180100,Prov. Sulawesi Tengah,Kab. Banggai Kepulauan,12,11,1,3
+180200,Prov. Sulawesi Tengah,Kab. Donggala,16,15,1,3
+180300,Prov. Sulawesi Tengah,Kab. Poso,19,16,3,9
+180400,Prov. Sulawesi Tengah,Kab. Banggai,24,19,5,15
+180500,Prov. Sulawesi Tengah,Kab. Buol,11,9,2,6
+180600,Prov. Sulawesi Tengah,Kab. Tolitoli,10,9,1,3
+180700,Prov. Sulawesi Tengah,Kab. Morowali,10,9,1,4
+180800,Prov. Sulawesi Tengah,Kab. Parigi Moutong,23,21,2,6
+180900,Prov. Sulawesi Tengah,Kab. Tojo Una Una,12,11,1,3
+181000,Prov. Sulawesi Tengah,Kab. Sigi,15,12,3,8
+181100,Prov. Sulawesi Tengah,Kab. Banggai Laut,7,6,1,3
+181200,Prov. Sulawesi Tengah,Kab. Morowali Utara,10,9,1,3
+186000,Prov. Sulawesi Tengah,Kota Palu,8,1,12,35
+190100,Prov. Sulawesi Selatan,Kab. Maros,14,11,4,9
+190200,Prov. Sulawesi Selatan,Kab. Pangkajene Dan Kepulauan,13,11,2,6
+190300,Prov. Sulawesi Selatan,Kab. Gowa,18,12,7,20
+190400,Prov. Sulawesi Selatan,Kab. Takalar,12,6,9,25
+190500,Prov. Sulawesi Selatan,Kab. Jeneponto,11,8,5,14
+190600,Prov. Sulawesi Selatan,Kab. Barru,7,6,1,3
+190700,Prov. Sulawesi Selatan,Kab. Bone,27,21,9,27
+190800,Prov. Sulawesi Selatan,Kab. Wajo,14,12,2,6
+190900,Prov. Sulawesi Selatan,Kab. Soppeng,8,2,7,21
+191000,Prov. Sulawesi Selatan,Kab. Bantaeng,8,6,2,6
+191100,Prov. Sulawesi Selatan,Kab. Bulukumba,10,8,2,6
+191200,Prov. Sulawesi Selatan,Kab. Sinjai,9,8,2,6
+191300,Prov. Sulawesi Selatan,Kab. Kepulauan Selayar,11,10,1,3
+191400,Prov. Sulawesi Selatan,Kab. Pinrang,12,11,1,3
+191500,Prov. Sulawesi Selatan,Kab. Sidenreng Rappang,11,9,2,6
+191600,Prov. Sulawesi Selatan,Kab. Enrekang,12,11,1,3
+191700,Prov. Sulawesi Selatan,Kab. Luwu,22,18,4,12
+191800,Prov. Sulawesi Selatan,Kab. Tana Toraja,19,16,4,11
+192400,Prov. Sulawesi Selatan,Kab. Luwu Utara,15,12,3,9
+192600,Prov. Sulawesi Selatan,Kab. Luwu Timur,11,7,4,10
+192700,Prov. Sulawesi Selatan,Kab. Toraja Utara,21,20,1,3
+196000,Prov. Sulawesi Selatan,Kota Makassar,15,6,24,66
+196100,Prov. Sulawesi Selatan,Kota Parepare,4,2,2,5
+196200,Prov. Sulawesi Selatan,Kota Palopo,9,7,2,6
+200100,Prov. Sulawesi Tenggara,Kab. Konawe,28,23,8,18
+200200,Prov. Sulawesi Tenggara,Kab. Muna,22,11,24,52
+200300,Prov. Sulawesi Tenggara,Kab. Buton,7,5,2,5
+200400,Prov. Sulawesi Tenggara,Kab. Kolaka,12,4,10,29
+200500,Prov. Sulawesi Tenggara,Kab. Konawe Selatan,25,20,5,10
+200600,Prov. Sulawesi Tenggara,Kab. Wakatobi,8,7,1,3
+200700,Prov. Sulawesi Tenggara,Kab. Bombana,22,20,2,4
+200800,Prov. Sulawesi Tenggara,Kab. Kolaka Utara,15,12,3,8
+200900,Prov. Sulawesi Tenggara,Kab. Konawe Utara,13,11,2,4
+201000,Prov. Sulawesi Tenggara,Kab. Buton Utara,6,5,2,6
+201100,Prov. Sulawesi Tenggara,Kab. Kolaka Timur,12,11,1,3
+201200,Prov. Sulawesi Tenggara,Kab. Konawe Kepulauan,7,6,1,2
+201300,Prov. Sulawesi Tenggara,Kab. Muna Barat,11,5,8,18
+201400,Prov. Sulawesi Tenggara,Kab. Buton Selatan,7,6,1,2
+201600,Prov. Sulawesi Tenggara,Kab. Buton Tengah,7,5,2,6
+206000,Prov. Sulawesi Tenggara,Kota Kendari,11,4,10,21
+206100,Prov. Sulawesi Tenggara,Kota Bau Bau,8,4,6,18
+210100,Prov. Maluku,Kab. Maluku Tengah,18,16,2,6
+210200,Prov. Maluku,Kab. Maluku Tenggara,11,10,1,3
+210300,Prov. Maluku,Kab. Buru,10,9,1,3
+210400,Prov. Maluku,Kab. Kepulauan Tanimbar,10,9,1,3
+210500,Prov. Maluku,Kab. Seram Bagian Barat,11,9,2,6
+210600,Prov. Maluku,Kab. Seram Bagian Timur,17,17,0,0
+210700,Prov. Maluku,Kab. Kepulauan Aru,10,9,1,2
+210800,Prov. Maluku,Kab. Maluku Barat Daya,17,17,0,0
+210900,Prov. Maluku,Kab. Buru Selatan,6,5,1,3
+216000,Prov. Maluku,Kota Ambon,5,1,6,18
+216100,Prov. Maluku,Kota Tual,5,4,1,3
+220100,Prov. Bali,Kab. Buleleng,9,8,2,6
+220200,Prov. Bali,Kab. Jembrana,5,4,1,3
+220300,Prov. Bali,Kab. Tabanan,10,8,2,6
+220400,Prov. Bali,Kab. Badung,6,5,2,7
+220500,Prov. Bali,Kab. Gianyar,7,6,1,3
+220600,Prov. Bali,Kab. Klungkung,4,3,1,3
+220700,Prov. Bali,Kab. Bangli,4,3,1,3
+220800,Prov. Bali,Kab. Karangasem,8,7,1,3
+226000,Prov. Bali,Kota Denpasar,4,1,5,16
+230100,Prov. Nusa Tenggara Barat,Kab. Lombok Barat,10,5,5,15
+230200,Prov. Nusa Tenggara Barat,Kab. Lombok Tengah,12,6,6,17
+230300,Prov. Nusa Tenggara Barat,Kab. Lombok Timur,21,14,9,26
+230400,Prov. Nusa Tenggara Barat,Kab. Sumbawa,24,21,3,9
+230500,Prov. Nusa Tenggara Barat,Kab. Dompu,8,1,9,23
+230600,Prov. Nusa Tenggara Barat,Kab. Bima,18,7,12,36
+230700,Prov. Nusa Tenggara Barat,Kab. Sumbawa Barat,8,7,1,3
+230800,Prov. Nusa Tenggara Barat,Kab. Lombok Utara,5,2,3,8
+236000,Prov. Nusa Tenggara Barat,Kota Mataram,6,2,4,14
+236100,Prov. Nusa Tenggara Barat,Kota Bima,5,1,5,15
+240100,Prov. Nusa Tenggara Timur,Kab. Kupang,24,20,4,12
+240300,Prov. Nusa Tenggara Timur,Kab. Timor Tengah Selatan,32,30,2,6
+240400,Prov. Nusa Tenggara Timur,Kab. Timor Tengah Utara,24,22,2,6
+240500,Prov. Nusa Tenggara Timur,Kab. Belu,12,10,2,6
+240600,Prov. Nusa Tenggara Timur,Kab. Alor,18,16,3,9
+240700,Prov. Nusa Tenggara Timur,Kab. Flores Timur,19,17,2,6
+240800,Prov. Nusa Tenggara Timur,Kab. Sikka,21,18,5,16
+240900,Prov. Nusa Tenggara Timur,Kab. Ende,21,19,2,6
+241000,Prov. Nusa Tenggara Timur,Kab. Ngada,12,10,2,6
+241100,Prov. Nusa Tenggara Timur,Kab. Manggarai,12,10,4,11
+241200,Prov. Nusa Tenggara Timur,Kab. Sumba Timur,22,21,1,3
+241300,Prov. Nusa Tenggara Timur,Kab. Sumba Barat,6,5,2,6
+241400,Prov. Nusa Tenggara Timur,Kab. Lembata,9,7,3,10
+241500,Prov. Nusa Tenggara Timur,Kab. Rote Ndao,11,9,2,6
+241600,Prov. Nusa Tenggara Timur,Kab. Manggarai Barat,12,11,1,3
+241700,Prov. Nusa Tenggara Timur,Kab. Nagekeo,7,6,1,3
+241800,Prov. Nusa Tenggara Timur,Kab. Sumba Tengah,6,5,1,3
+241900,Prov. Nusa Tenggara Timur,Kab. Sumba Barat Daya,11,10,1,3
+242000,Prov. Nusa Tenggara Timur,Kab. Manggarai Timur,12,10,2,4
+242100,Prov. Nusa Tenggara Timur,Kab. Sabu Raijua,6,5,1,2
+242200,Prov. Nusa Tenggara Timur,Kab. Malaka,12,11,1,3
+246000,Prov. Nusa Tenggara Timur,Kota Kupang,6,3,5,15
+250100,Prov. Papua,Kab. Jayapura,19,19,0,0
+250200,Prov. Papua,Kab. Biak Numfor,19,17,3,8
+250300,Prov. Papua,Kab. Kepulauan Yapen,17,16,1,3
+251900,Prov. Papua,Kab. Sarmi,10,10,0,0
+252000,Prov. Papua,Kab. Keerom,11,11,0,0
+252600,Prov. Papua,Kab. Waropen,11,10,1,3
+252700,Prov. Papua,Kab. Supiori,5,5,0,0
+252800,Prov. Papua,Kab. Mamberamo Raya,8,8,0,0
+256000,Prov. Papua,Kota Jayapura,5,3,2,7
+260100,Prov. Bengkulu,Kab. Bengkulu Utara,19,18,1,3
+260200,Prov. Bengkulu,Kab. Rejang Lebong,15,13,2,5
+260300,Prov. Bengkulu,Kab. Bengkulu Selatan,11,10,1,3
+260400,Prov. Bengkulu,Kab. Mukomuko,15,13,2,5
+260500,Prov. Bengkulu,Kab. Kepahiang,8,7,1,3
+260600,Prov. Bengkulu,Kab. Lebong,12,11,1,3
+260700,Prov. Bengkulu,Kab. Kaur,15,14,1,3
+260800,Prov. Bengkulu,Kab. Seluma,14,13,1,3
+260900,Prov. Bengkulu,Kab. Bengkulu Tengah,11,10,1,3
+266000,Prov. Bengkulu,Kota Bengkulu,9,4,7,23
+270100,Prov. Maluku Utara,Kab. Pulau Taliabu,8,7,1,2
+270200,Prov. Maluku Utara,Kab. Halmahera Tengah,10,9,1,3
+270300,Prov. Maluku Utara,Kab. Halmahera Barat,9,7,2,6
+270400,Prov. Maluku Utara,Kab. halmahera Utara,17,15,2,6
+270500,Prov. Maluku Utara,Kab. Halmahera Selatan,30,24,6,14
+270600,Prov. Maluku Utara,Kab. Halmahera Timur,10,8,2,5
+270700,Prov. Maluku Utara,Kab. Kepulauan Sula,12,10,2,6
+270800,Prov. Maluku Utara,Kab. Pulau Morotai,6,5,1,3
+276000,Prov. Maluku Utara,Kota Ternate,8,6,8,11
+276100,Prov. Maluku Utara,Kota Tidore Kepulauan,8,6,4,6
+280100,Prov. Banten,Kab. Pandeglang,35,11,26,81
+280200,Prov. Banten,Kab. Lebak,28,19,14,42
+280300,Prov. Banten,Kab. Tangerang,29,16,23,73
+280400,Prov. Banten,Kab. Serang,29,17,14,40
+286000,Prov. Banten,Kota Cilegon,8,5,5,16
+286100,Prov. Banten,Kota Tangerang,13,6,18,55
+286200,Prov. Banten,Kota Serang,6,1,10,33
+286300,Prov. Banten,Kota Tangerang Selatan,7,0,23,72
+290100,Prov. Kepulauan Bangka Belitung,Kab. Bangka,8,6,2,6
+290200,Prov. Kepulauan Bangka Belitung,Kab. Belitung,5,4,1,3
+290300,Prov. Kepulauan Bangka Belitung,Kab. Bangka Tengah,6,4,2,6
+290400,Prov. Kepulauan Bangka Belitung,Kab. Bangka Barat,6,4,2,4
+290500,Prov. Kepulauan Bangka Belitung,Kab. Bangka Selatan,8,7,1,3
+290600,Prov. Kepulauan Bangka Belitung,Kab. Belitung Timur,7,6,1,4
+296000,Prov. Kepulauan Bangka Belitung,Kota Pangkal Pinang,7,5,2,6
+300100,Prov. Gorontalo,Kab. Boalemo,7,5,2,6
+300200,Prov. Gorontalo,Kab. Gorontalo,19,18,1,3
+300300,Prov. Gorontalo,Kab. Pohuwato,13,12,1,3
+300400,Prov. Gorontalo,Kab. Bone Bolango,18,16,2,6
+300500,Prov. Gorontalo,Kab. Gorontalo Utara,11,10,1,3
+306000,Prov. Gorontalo,Kota Gorontalo,9,8,1,3
+310100,Prov. Kepulauan Riau,Kab. Bintan,10,8,4,14
+310200,Prov. Kepulauan Riau,Kab. Karimun,14,11,5,17
+310300,Prov. Kepulauan Riau,Kab. Natuna,17,16,1,3
+310400,Prov. Kepulauan Riau,Kab. Lingga,13,12,1,3
+310500,Prov. Kepulauan Riau,Kab. Kepulauan Anambas,10,9,1,3
+316000,Prov. Kepulauan Riau,Kota Batam,12,6,10,25
+316100,Prov. Kepulauan Riau,Kota Tanjung Pinang,4,3,4,15
+320100,Prov. Papua Barat,Kab. Fak Fak,17,17,0,0
+320200,Prov. Papua Barat,Kab. Kaimana,7,7,0,0
+320300,Prov. Papua Barat,Kab. Teluk Wondama,13,13,0,0
+320400,Prov. Papua Barat,Kab. Teluk Bintuni,23,23,0,0
+320500,Prov. Papua Barat,Kab. Manokwari,14,13,1,3
+321100,Prov. Papua Barat,Kab. Pegunungan Arfak,10,10,0,0
+321200,Prov. Papua Barat,Kab. Manokwari Selatan,6,6,0,0
+330100,Prov. Sulawesi Barat,Kab. Mamuju,11,7,5,14
+330200,Prov. Sulawesi Barat,Kab. Pasangkayu,12,10,2,6
+330300,Prov. Sulawesi Barat,Kab. Polewali Mandar,16,12,4,12
+330400,Prov. Sulawesi Barat,Kab. Mamasa,17,15,2,6
+330500,Prov. Sulawesi Barat,Kab. Majene,8,2,9,27
+330600,Prov. Sulawesi Barat,Kab. Mamuju Tengah,5,2,3,9
+340100,Prov. Kalimantan Utara,Kab. Malinau,15,14,1,3
+340200,Prov. Kalimantan Utara,Kab. Bulungan,10,8,3,8
+340300,Prov. Kalimantan Utara,Kab. Tana Tidung,5,4,1,3
+340500,Prov. Kalimantan Utara,Kab. Nunukan,21,20,1,3
+346000,Prov. Kalimantan Utara,Kota Tarakan,4,3,1,3
+350100,Luar Negeri,Belanda,1,1,0,0
+350200,Luar Negeri,Japan,1,1,0,0
+350300,Luar Negeri,Mesir,1,1,0,0
+350400,Luar Negeri,Malaysia,17,17,0,0
+350500,Luar Negeri,Myanmar,1,1,0,0
+350600,Luar Negeri,Filipina,1,1,0,0
+350800,Luar Negeri,Arab Saudi,3,3,0,0
+351000,Luar Negeri,Singapura,1,1,0,0
+351200,Luar Negeri,Thailand,1,1,0,0
+351300,Luar Negeri,Taiwan,1,1,0,0
+351400,Luar Negeri,Cina,2,2,0,0
+351500,Luar Negeri,Brunei Darussalam,1,1,0,0
+360100,Prov. Papua Tengah,Kab. Nabire,15,13,4,11
+360200,Prov. Papua Tengah,Kab. Puncak Jaya,21,21,0,0
+360300,Prov. Papua Tengah,Kab. Paniai,24,23,1,1
+360400,Prov. Papua Tengah,Kab. Mimika,18,17,1,3
+360500,Prov. Papua Tengah,Kab. Puncak,19,19,0,0
+360600,Prov. Papua Tengah,Kab. Dogiyai,10,9,1,3
+360700,Prov. Papua Tengah,Kab. Intan Jaya,8,8,0,0
+360800,Prov. Papua Tengah,Kab. Deiyai,5,4,1,1
+370100,Prov. Papua Selatan,Kab. Merauke,22,21,2,4
+370200,Prov. Papua Selatan,Kab. Boven Digoel,20,20,0,0
+370300,Prov. Papua Selatan,Kab. Mappi,15,15,0,0
+370400,Prov. Papua Selatan,Kab. Asmat,25,25,0,0
+380100,Prov. Papua Pegunungan,Kab. Jayawijaya,40,40,0,0
+380200,Prov. Papua Pegunungan,Kab. Pegunungan Bintang,34,34,0,0
+380300,Prov. Papua Pegunungan,Kab. Yahukimo,51,51,0,0
+380400,Prov. Papua Pegunungan,Kab. Tolikara,42,42,0,0
+380500,Prov. Papua Pegunungan,Kab. Mamberamo Tengah,5,5,0,0
+380600,Prov. Papua Pegunungan,Kab. Yalimo,5,5,0,0
+380700,Prov. Papua Pegunungan,Kab. Lanny Jaya,39,39,0,0
+380800,Prov. Papua Pegunungan,Kab. Nduga,27,27,0,0
+390100,Prov. Papua Barat Daya,Kab. Maybrat,23,23,0,0
+390200,Prov. Papua Barat Daya,Kab. Raja Ampat,24,23,1,2
+390300,Prov. Papua Barat Daya,Kab. Sorong Selatan,15,15,0,0
+390400,Prov. Papua Barat Daya,Kab. Sorong,29,28,1,3
+390500,Prov. Papua Barat Daya,Kab. Tambrauw,25,25,0,0
+390600,Prov. Papua Barat Daya,Kota Sorong,10,9,3,3
