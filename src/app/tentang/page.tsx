@@ -8,6 +8,7 @@ import {
   getMeta,
   getRingkasan,
 } from "@/lib/data";
+import { REPO_LABEL, REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Tentang Data & Metode",
@@ -208,12 +209,12 @@ export default function TentangPage() {
                 <li>
                   <strong className="text-cream">Repositori kode sumber:</strong>{" "}
                   <a
-                    href="https://github.com/ferjaarnanda/aksesara"
+                    href={REPO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
                   >
-                    github.com/ferjaarnanda/aksesara
+                    {REPO_LABEL}
                   </a>
                 </li>
               </ul>

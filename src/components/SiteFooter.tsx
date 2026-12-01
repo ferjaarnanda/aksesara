@@ -1,16 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import { REPO_LABEL, REPO_URL } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto mt-16 mb-24 w-full max-w-[1200px] px-3 sm:mb-10 sm:px-6">
-      <div className="glass px-6 py-9 sm:px-10 sm:py-11">
+    <footer className="glass-footer mt-16 w-full sm:mt-20">
+      <div className="mx-auto w-full max-w-[1200px] px-5 pt-10 pb-24 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center rounded-full bg-[#F4EDE0] px-4 py-2 transition-opacity hover:opacity-95"
-              aria-label="Aksesara, pendidikan inklusif untuk semua — beranda"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-[#F4EDE0] px-3.5 py-1 transition-opacity hover:opacity-95"
+              aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
             >
               <Image
                 src="/logo/aksesara-lockup-hd.svg"
@@ -18,13 +19,14 @@ export function SiteFooter() {
                 width={2232}
                 height={680}
                 unoptimized
-                className="h-9 w-auto"
+                className="h-8 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 max-w-md text-sm text-cream-muted">
               Aksesara membantu orang tua dan guru menemukan Sekolah Luar Biasa
-              (SLB) di seluruh Indonesia, memetakan wilayah yang belum tercatat
-              memiliki SLB, dan menyediakan alat bantu aksesibilitas.
+              (SLB) di seluruh Indonesia serta memetakan daerah yang belum
+              tercatat memiliki SLB. Tersedia pula alat bantu aksesibilitas yang
+              langsung dipakai di peramban.
             </p>
           </div>
 
@@ -62,7 +64,7 @@ export function SiteFooter() {
                   href="/alat"
                   className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
                 >
-                  Alat Bantu (Papan Bicara)
+                  Alat Bantu
                 </Link>
               </li>
               <li>
@@ -70,7 +72,7 @@ export function SiteFooter() {
                   href="/tentang"
                   className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
                 >
-                  Tentang Data &amp; Metode
+                  Tentang Data
                 </Link>
               </li>
             </ul>
@@ -80,11 +82,11 @@ export function SiteFooter() {
             <h2 className="font-sans text-xs font-bold tracking-widest text-sand uppercase">
               Sumber Data &amp; Kredit
             </h2>
-            <ul className="mt-3 space-y-2.5 text-sm text-cream-muted">
+            <ul className="mt-3 space-y-2 text-sm text-cream-muted">
               <li>
                 <strong className="text-cream">Data:</strong> Referensi Data
-                Kemendikdasmen, diambil November 2026. Sekolah inklusi reguler
-                tidak termasuk dalam data ini.
+                Kemendikdasmen, November 2026 (tidak mencakup sekolah inklusi
+                reguler).
               </li>
               <li>
                 <strong className="text-cream">Peta &amp; Font:</strong>{" "}
@@ -94,22 +96,21 @@ export function SiteFooter() {
               <li>
                 <strong className="text-cream">Kode sumber:</strong>{" "}
                 <a
-                  href="https://github.com/ferjaarnanda/aksesara"
+                  href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center text-cream underline underline-offset-4 hover:text-sand"
                 >
-                  github.com/ferjaarnanda/aksesara
+                  {REPO_LABEL}
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-glass-border pt-5 text-xs text-cream-muted">
+        <div className="mt-8 border-t border-glass-border pt-5 text-xs text-cream-muted">
           <p>
-            Aksesara &mdash; Mendukung SDG 4 (Pendidikan Berkualitas dan
-            Inklusif).
+            Aksesara: mendukung SDG 4 (Pendidikan Berkualitas dan Inklusif).
           </p>
         </div>
       </div>

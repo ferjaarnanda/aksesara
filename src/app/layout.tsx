@@ -58,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col text-cream">
+      <body className="flex min-h-svh flex-col text-cream">
         <FixedHeroBackground />
         <a href="#konten-utama" className="skip-link">
           Langsung ke konten utama

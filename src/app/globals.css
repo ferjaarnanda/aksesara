@@ -204,13 +204,25 @@ h3 {
     box-shadow: 0 6px 20px rgba(14, 9, 6, 0.18);
   }
 
+  /* Footer kaca menempel penuh di dasar layar (edge-to-edge, hanya sudut atas membulat) */
+  .glass-footer {
+    background-color: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
+    border-top: 1px solid var(--glass-border);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    box-shadow: 0 -8px 28px rgba(14, 9, 6, 0.22);
+  }
+
   /* Fallback bila backdrop-filter tidak didukung browser */
   @supports not (
     (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
   ) {
     .glass,
     .glass-pill,
-    .glass-header {
+    .glass-header,
+    .glass-footer {
       background-color: var(--glass-bg-fallback);
     }
   }
@@ -218,6 +230,7 @@ h3 {
   html[data-a11y-contrast="high"] .glass,
   html[data-a11y-contrast="high"] .glass-pill,
   html[data-a11y-contrast="high"] .glass-header,
+  html[data-a11y-contrast="high"] .glass-footer,
   html[data-a11y-contrast="high"] .glass-lite {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

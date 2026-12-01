@@ -45,11 +45,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-4 z-40 mx-auto mt-4 w-full max-w-[1200px] px-3 sm:px-6">
       <div className="glass-header flex items-center justify-between gap-3 px-2.5 py-2 sm:px-3.5">
-        {/* Kiri: logo dalam plakat pill krem agar teks gelap logo terbaca jelas tanpa diubah */}
+        {/* Kiri: logo dalam plakat pill krem rapat yang tinggi dan proporsinya serasi dengan tombol Cari SLB */}
         <Link
           href="/"
-          className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#F4EDE0] px-3.5 py-1.5 transition-opacity hover:opacity-95"
-          aria-label="Aksesara, pendidikan inklusif untuk semua — kembali ke beranda"
+          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#F4EDE0] px-3 py-1 transition-opacity hover:opacity-95"
+          aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
         >
           <Image
             src="/logo/aksesara-lockup-hd.svg"
@@ -57,7 +57,7 @@ export function SiteHeader() {
             width={2232}
             height={680}
             unoptimized
-            className="h-8 w-auto sm:h-9"
+            className="h-8 w-auto object-contain"
           />
         </Link>
 
