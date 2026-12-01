@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { SekolahItem } from "@/lib/data";
+
+const KEMENDIKDASMEN_BASE = "https://referensi.data.kemendikdasmen.go.id";
 
 interface CariSekolahClientProps {
   provinsiList: string[];
@@ -438,17 +439,12 @@ export function CariSekolahClient({
             halaman untuk mencoba lagi.
           </div>
         ) : sekolah === null ? (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="glass-lite divide-y divide-[rgba(244,237,224,0.14)] px-5 sm:px-7">
             {Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="glass-lite h-48 p-6"
-                aria-hidden="true"
-              >
-                <div className="h-5 w-2/3 rounded-full bg-cream/15" />
-                <div className="mt-3 h-4 w-1/3 rounded-full bg-cream/10" />
-                <div className="mt-5 h-4 w-full rounded-full bg-cream/10" />
-                <div className="mt-2 h-4 w-4/5 rounded-full bg-cream/10" />
+              <div key={idx} className="py-5" aria-hidden="true">
+                <div className="h-5 w-1/2 rounded bg-cream/15" />
+                <div className="mt-2.5 h-3.5 w-1/4 rounded bg-cream/10" />
+                <div className="mt-3 h-4 w-3/4 rounded bg-cream/10" />
               </div>
             ))}
           </div>
@@ -465,7 +461,7 @@ export function CariSekolahClient({
               Tahu sekolah yang belum tercatat?{" "}
               <Link
                 href="/lapor"
-                className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
               >
                 Laporkan.
               </Link>
@@ -484,110 +480,118 @@ export function CariSekolahClient({
           </div>
         ) : (
           <>
-            <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
-              {pageItems.map((item, idx) => {
-                const hasCoord =
-                  typeof item.lat === "number" && typeof item.lon === "number";
-                const wilayahParts = [
-                  item.kelurahan,
-                  item.kecamatan,
-                  item.kabkota,
-                  item.provinsi,
-                ].filter(Boolean);
-                const cardDelay = idx < 8 ? `${idx * 40}ms` : "0ms";
+            {/* Daftar baris vertikal di dalam satu panel .glass-lite, tanpa kartu identik atau badge */}
+            <div className="glass-lite px-5 sm:px-7">
+              <ul className="divide-y divide-[rgba(244,237,224,0.14)]">
+                {pageItems.map((item, idx) => {
+                  const hasCoord =
+                    typeof item.lat === "number" &&
+                    typeof item.lon === "number";
+                  const wilayahParts = [
+                    item.kelurahan,
+                    item.kecamatan,
+                    item.kabkota,
+                    item.provinsi,
+                  ].filter(Boolean);
+                  const alamatLengkap = [item.alamat, ...wilayahParts]
+                    .filter(Boolean)
+                    .join(", ");
+                  const statusLabel =
+                    item.status === "NEGERI" ? "Negeri" : "Swasta";
+                  const jenjangLabel = item.jenjang.join(", ");
+                  const metaLine = [
+                    statusLabel,
+                    jenjangLabel,
+                    `NPSN ${item.id}`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+                  const kemendikdasmenUrl =
+                    item.detail_url && item.detail_url.startsWith("/")
+                      ? `${KEMENDIKDASMEN_BASE}${item.detail_url}`
+                      : null;
+                  const cardDelay = idx < 8 ? `${idx * 40}ms` : "0ms";
 
-                return (
-                  <li
-                    key={item.id}
-                    style={{ "--card-delay": cardDelay } as CSSProperties}
-                    className="cari-card-enter glass-lite flex flex-col justify-between p-5 sm:p-6"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <h2 className="font-serif text-xl text-cream">
+                  return (
+                    <li
+                      key={item.id}
+                      style={{ "--card-delay": cardDelay } as CSSProperties}
+                      className="cari-card-enter flex flex-col gap-3 py-5 md:flex-row md:items-start md:justify-between md:gap-8"
+                    >
+                      {/* Kiri: nama sekolah, baris status & jenjang polos, alamat, telepon tetap */}
+                      <div className="min-w-0 flex-1">
+                        <h2 className="font-serif text-[22px] leading-snug text-cream">
                           {item.nama}
                         </h2>
-                        <span className="shrink-0 rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream">
-                          {item.status === "NEGERI" ? "Negeri" : "Swasta"}
-                        </span>
-                      </div>
 
-                      <p className="mt-1.5 text-xs text-cream-muted">
-                        NPSN: <span className="tabular-nums">{item.id}</span>
-                      </p>
+                        <p className="mt-1 text-xs font-medium text-cream-muted tabular-nums">
+                          {metaLine}
+                        </p>
 
-                      {/* Jenjang */}
-                      {item.jenjang.length > 0 && (
-                        <div
-                          className="mt-3 flex flex-wrap gap-1.5"
-                          aria-label="Jenjang layanan"
-                        >
-                          {item.jenjang.map((j) => (
-                            <span
-                              key={j}
-                              className="rounded-full border border-glass-border-strong bg-bg-base/55 px-2.5 py-0.5 text-xs font-semibold text-cream"
+                        {alamatLengkap && (
+                          <p className="mt-2 text-sm text-cream-muted">
+                            {alamatLengkap}
+                          </p>
+                        )}
+
+                        {item.telepon && (
+                          <p className="mt-1 text-xs text-cream-muted">
+                            Telepon:{" "}
+                            <a
+                              href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
+                              aria-label={`Hubungi telepon ${item.nama}: ${item.telepon}`}
+                              className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                             >
-                              {j}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Alamat & wilayah */}
-                      <div className="mt-4 space-y-1 text-sm text-cream-muted">
-                        {item.alamat && (
-                          <p className="text-cream">{item.alamat}</p>
-                        )}
-                        {wilayahParts.length > 0 && (
-                          <p>{wilayahParts.join(", ")}</p>
+                              {item.telepon}
+                            </a>
+                          </p>
                         )}
                       </div>
-                    </div>
 
-                    {/* Aksi: rute Google Maps & telepon */}
-                    <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-glass-border pt-4 text-sm">
-                      {hasCoord ? (
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary-pill text-xs"
-                        >
-                          <span>Buka rute di Google Maps</span>
-                          <ArrowCircleIcon />
-                        </a>
-                      ) : (
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="inline-flex min-h-11 items-center rounded-full border border-glass-border px-3.5 text-xs text-cream-muted">
-                            Lokasi belum tersedia di data
-                          </span>
-                          <Link
-                            href={`/lapor?jenis=data_keliru&npsn=${encodeURIComponent(item.id)}&nama=${encodeURIComponent(item.nama)}`}
-                            className="inline-flex min-h-11 items-center text-xs font-semibold text-cream underline underline-offset-4 hover:text-sand"
-                          >
-                            Laporkan lokasi
-                          </Link>
-                        </div>
-                      )}
-
-                      {item.telepon && (
-                        <div className="w-full pt-1 text-xs text-cream-muted">
-                          <span>
-                            Telepon sekolah (sesuai data Kemendikdasmen):{" "}
-                          </span>
+                      {/* Kanan (desktop) / bawah alamat (HP): tautan teks bergaris bawah, target sentuh >= 44px */}
+                      <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 text-sm md:flex-col md:items-end md:gap-y-0.5 md:text-right">
+                        {hasCoord ? (
                           <a
-                            href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
-                            className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                            href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Lihat rute ke ${item.nama} di Google Maps`}
+                            className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 transition-colors hover:decoration-warm"
                           >
-                            {item.telepon}
+                            Lihat rute
                           </a>
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                        ) : (
+                          <>
+                            <span className="inline-flex min-h-11 items-center text-xs text-cream-muted">
+                              Lokasi belum ada di data
+                            </span>
+                            <Link
+                              href={`/lapor?jenis=data_keliru&npsn=${encodeURIComponent(item.id)}&nama=${encodeURIComponent(item.nama)}`}
+                              aria-label={`Laporkan lokasi untuk ${item.nama}`}
+                              className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 transition-colors hover:decoration-warm"
+                            >
+                              Laporkan lokasi
+                            </Link>
+                          </>
+                        )}
+
+                        {kemendikdasmenUrl && (
+                          <a
+                            href={kemendikdasmenUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Profil resmi ${item.nama} di Referensi Data Kemendikdasmen`}
+                            className="inline-flex min-h-11 items-center text-sm text-cream-muted underline decoration-glass-border-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-warm"
+                          >
+                            Profil resmi
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
             {/* Paginasi */}
             {totalPages > 1 && (

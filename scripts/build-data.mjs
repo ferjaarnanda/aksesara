@@ -42,6 +42,7 @@ const SINGKATAN_TETAP = new Set([
   "PAUD",
   "YPAC",
   "YPPLB",
+  "YPLB",
   "RT",
   "RW",
   "KM",
@@ -73,72 +74,135 @@ const KODE_KETUNAAN_SLB = new Set([
   "BCG",
 ]);
 
+// Kata umum Indonesia yang kadang tertulis kapital semua di dalam string campuran
+const KATA_KAPITAL_UMUM = new Map([
+  ["NEGERI", "Negeri"],
+  ["SWASTA", "Swasta"],
+  ["SEKOLAH", "Sekolah"],
+  ["KHUSUS", "Khusus"],
+  ["PEMBINA", "Pembina"],
+  ["TERPADU", "Terpadu"],
+  ["KABUPATEN", "Kabupaten"],
+  ["KOTA", "Kota"],
+  ["PROVINSI", "Provinsi"],
+  ["KECAMATAN", "Kecamatan"],
+  ["KELURAHAN", "Kelurahan"],
+  ["DESA", "Desa"],
+  ["JALAN", "Jalan"],
+]);
+
 const ROMAWI_RE =
   /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
 
-function isAllCaps(text) {
+function isEffectivelyAllCaps(text) {
+  if (!text || !/[A-Z]/.test(text)) return false;
+  if (text === text.toUpperCase() && text !== text.toLowerCase()) return true;
+  // Tangani kasus seperti "SKh DARU SIFA", "Jl. MENES MANDALAWANGI No.2", atau "PERUMAHAN ... no 38"
+  // di mana hanya prefiks/kata umum yang punya huruf kecil
+  const stripped = text.replace(
+    /\b(?:SKhN?|Jalan|Jln?\.?|Gg\.?|No\.?|no\.?|Rt\.?|Rw\.?|Kp\.?|Ds\.?|Kel\.?|Kec\.?|Kab\.?|Prov\.?|Km\.?)\b/g,
+    ""
+  );
   return (
-    Boolean(text) &&
-    /[A-Z]/.test(text) &&
-    text === text.toUpperCase() &&
-    text !== text.toLowerCase()
+    /[A-Z]{2,}/.test(stripped) &&
+    stripped === stripped.toUpperCase() &&
+    stripped !== stripped.toLowerCase()
   );
 }
 
 function rapikanTeks(value) {
   const text = cleanText(value);
-  if (!isAllCaps(text)) return text;
+  if (!text) return text;
+
+  const fullNormalize = isEffectivelyAllCaps(text);
 
   const parts = text.split(/([\s\-/.,()'"&]+)/);
   let afterSlb = false;
 
   for (let i = 0; i < parts.length; i += 1) {
     const token = parts[i];
-    if (!token || !/[A-Z]/.test(token)) continue;
+    if (!token || !/[A-Za-z]/.test(token)) continue;
+
+    // Pertahankan singkatan campuran resmi seperti SKh dan SKhN
+    if (token === "SKh" || token === "SKhN") {
+      afterSlb = true;
+      continue;
+    }
 
     const nextSep = parts[i + 1] ?? "";
     const hasTrailingDot = nextSep.startsWith(".");
 
-    if (token === "JL") {
+    if (!fullNormalize) {
+      // Untuk teks campuran, hanya rapikan kata umum yang berteriak kapital semua (misal "SLB NEGERI Aceh Barat Daya")
+      if (token === "JL") {
+        parts[i] = hasTrailingDot ? "Jl" : "Jl.";
+      } else if (token === "NO") {
+        parts[i] = hasTrailingDot ? "No" : "No.";
+      } else if (KATA_KAPITAL_UMUM.has(token)) {
+        parts[i] = KATA_KAPITAL_UMUM.get(token);
+      }
+      continue;
+    }
+
+    const upper = token.toUpperCase();
+
+    if (upper === "SKH") {
+      parts[i] = "SKh";
+      afterSlb = true;
+      continue;
+    }
+
+    if (upper === "SKHN") {
+      parts[i] = "SKhN";
+      afterSlb = true;
+      continue;
+    }
+
+    if (upper === "JL") {
       parts[i] = hasTrailingDot ? "Jl" : "Jl.";
       afterSlb = false;
       continue;
     }
 
-    if (token === "NO") {
+    if (upper === "NO") {
       parts[i] = hasTrailingDot ? "No" : "No.";
       afterSlb = false;
       continue;
     }
 
-    if (SINGKATAN_TETAP.has(token)) {
+    if (SINGKATAN_TETAP.has(upper)) {
+      parts[i] = upper;
       afterSlb =
-        token === "SLB" ||
-        token === "SLBN" ||
-        token === "SLBS" ||
-        token === "SDLB" ||
-        token === "SMPLB" ||
-        token === "SMLB" ||
-        token === "TKLB";
+        upper === "SLB" ||
+        upper === "SLBN" ||
+        upper === "SLBS" ||
+        upper === "SDLB" ||
+        upper === "SMPLB" ||
+        upper === "SMLB" ||
+        upper === "TKLB";
       continue;
     }
 
-    if (afterSlb && KODE_KETUNAAN_SLB.has(token)) {
+    if (afterSlb && KODE_KETUNAAN_SLB.has(upper)) {
+      parts[i] = upper;
       continue;
     }
 
-    if (ROMAWI_RE.test(token)) {
+    if (ROMAWI_RE.test(upper)) {
+      parts[i] = upper;
       afterSlb = false;
       continue;
     }
 
-    // Pertahankan kode blok tunggal seperti "Blok O. 05" atau huruf tunggal + angka "B1"
-    if (/^[A-Z]\d+$/.test(token)) {
+    // Pertahankan kode blok tunggal seperti "B1" atau "A2"
+    if (/^[A-Z]\d+$/.test(upper)) {
+      parts[i] = upper;
       afterSlb = false;
       continue;
     }
 
-    parts[i] = token[0] + token.slice(1).toLowerCase();
+    // Jika token sudah bukan huruf kapital semua (misal "Jln" di "Jln CEMPAKA"), rapikan tetap Title Case
+    parts[i] = upper[0] + upper.slice(1).toLowerCase();
     afterSlb = false;
   }
 
