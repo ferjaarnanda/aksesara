@@ -55,8 +55,8 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
   };
 
   return (
-    <div className="glass p-5 sm:p-8">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="glass p-5 sm:p-6 lg:p-9">
+      <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
         <div>
           <label
             htmlFor="pilih-provinsi-daerah"
@@ -126,12 +126,12 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
             )}
           </div>
 
-          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-6">
             <div className="glass-lite p-4">
               <dt className="text-xs font-semibold text-cream-muted uppercase">
                 SLB Tercatat
               </dt>
-              <dd className="mt-1 font-serif text-3xl text-cream">
+              <dd className="stat-number mt-1.5 text-3xl text-cream">
                 {idNumber.format(activeKab.jumlah_sekolah)}
               </dd>
             </div>
@@ -140,7 +140,7 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
               <dt className="text-xs font-semibold text-cream-muted uppercase">
                 Total Kecamatan
               </dt>
-              <dd className="mt-1 font-serif text-3xl text-cream">
+              <dd className="stat-number mt-1.5 text-3xl text-cream">
                 {idNumber.format(activeKab.jumlah_kecamatan)}
               </dd>
             </div>
@@ -149,7 +149,7 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
               <dt className="text-xs font-semibold text-cream-muted uppercase">
                 Kecamatan Tanpa SLB Tercatat
               </dt>
-              <dd className="mt-1 font-serif text-3xl text-cream">
+              <dd className="stat-number mt-1.5 text-3xl text-cream">
                 {idNumber.format(activeKab.kecamatan_tanpa_slb)}
               </dd>
             </div>

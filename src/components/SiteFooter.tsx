@@ -5,7 +5,7 @@ import { REPO_LABEL, REPO_URL } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="glass-footer mt-16 w-full sm:mt-20">
-      <div className="mx-auto w-full max-w-[1200px] px-5 pt-10 pb-24 sm:px-8 sm:pt-12 sm:pb-16 lg:px-10">
+      <div className="site-container pt-10 pb-24 sm:pt-12 sm:pb-16">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Link

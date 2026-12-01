@@ -28,9 +28,9 @@ export default function TentangPage() {
   const meta = getMeta();
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] space-y-8 px-3 pt-8 pb-4 sm:space-y-10 sm:px-6 sm:pt-12">
+    <div className="site-container space-y-12 pt-8 pb-4 sm:pt-12 lg:space-y-20">
       {/* Header halaman dalam panel kaca */}
-      <header className="glass p-6 sm:p-9">
+      <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
             Transparansi &amp; Metodologi
@@ -46,12 +46,12 @@ export default function TentangPage() {
         </div>
       </header>
 
-      {/* Sumber data + 3 angka kunci (asimetris) */}
+      {/* Sumber data + 3 angka kunci dalam 1 panel ringkas (asimetris) */}
       <section
         aria-labelledby="sumber-data"
-        className="grid gap-6 lg:grid-cols-12"
+        className="grid gap-5 lg:grid-cols-12 lg:gap-6"
       >
-        <div className="glass p-6 sm:p-8 lg:col-span-7">
+        <div className="glass p-5 sm:p-6 lg:col-span-7 lg:p-9">
           <h2 id="sumber-data" className="text-2xl text-cream sm:text-3xl">
             Sumber dan waktu pengambilan data
           </h2>
@@ -79,28 +79,28 @@ export default function TentangPage() {
           </p>
         </div>
 
-        <dl className="flex flex-col gap-4 lg:col-span-5">
-          <div className="glass flex-1 p-6">
+        <dl className="glass flex flex-col justify-between divide-y divide-glass-border p-5 sm:p-6 lg:col-span-5 lg:p-9">
+          <div className="pb-5">
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               SLB Tercatat (NPSN Unik)
             </dt>
-            <dd className="mt-1.5 font-serif text-4xl text-cream">
+            <dd className="stat-number mt-2 text-4xl text-cream">
               {formatAngka(ringkasan.total_sekolah)}
             </dd>
           </div>
-          <div className="glass flex-1 p-6">
+          <div className="py-5">
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Total Program Jenjang
             </dt>
-            <dd className="mt-1.5 font-serif text-4xl text-cream">
+            <dd className="stat-number mt-2 text-4xl text-cream">
               {formatAngka(ringkasan.total_program)}
             </dd>
           </div>
-          <div className="glass flex-1 p-6">
+          <div className="pt-5">
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Koordinat Layak Peta
             </dt>
-            <dd className="mt-1.5 font-serif text-4xl text-cream">
+            <dd className="stat-number mt-2 text-4xl text-cream">
               {formatPersen(ringkasan.persen_koordinat)}
             </dd>
           </div>
@@ -109,7 +109,7 @@ export default function TentangPage() {
 
       {/* Batas data dan kelengkapan koordinat */}
       <Reveal>
-        <section aria-labelledby="batas-data" className="glass p-6 sm:p-9">
+        <section aria-labelledby="batas-data" className="glass p-5 sm:p-6 lg:p-9">
           <h2 id="batas-data" className="text-2xl text-cream sm:text-3xl">
             Batas data dan kelengkapan koordinat
           </h2>
@@ -156,10 +156,10 @@ export default function TentangPage() {
 
       {/* Dasar proyek & Kredit (asimetris 5 + 7) */}
       <Reveal>
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
           <section
             aria-labelledby="dasar-proyek"
-            className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-5"
+            className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:p-9"
           >
             <div>
               <span className="inline-flex items-center rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream uppercase">
@@ -183,7 +183,7 @@ export default function TentangPage() {
 
           <section
             aria-labelledby="kredit-aset"
-            className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-7"
+            className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:p-9"
           >
             <div>
               <h2 id="kredit-aset" className="text-2xl text-cream sm:text-3xl">

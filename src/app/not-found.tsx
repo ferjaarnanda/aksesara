@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex min-h-[70svh] w-full max-w-[1200px] items-center justify-center px-3 py-12 sm:px-6">
+    <div className="site-container flex min-h-[68svh] items-center justify-center py-12">
       <section
         aria-labelledby="judul-404"
-        className="glass w-full max-w-2xl p-7 text-center sm:p-12"
+        className="glass w-full max-w-2xl p-6 sm:p-8 lg:p-10"
       >
         <span className="inline-flex items-center rounded-full bg-badge px-4 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
           Galat 404
@@ -24,13 +24,13 @@ export default function NotFound() {
         >
           Halaman tidak ditemukan
         </h1>
-        <p className="mx-auto mt-4 max-w-[50ch] text-base text-cream-muted">
+        <p className="mt-4 max-w-[52ch] text-base text-cream-muted">
           Tautan yang Anda buka tidak tersedia atau sudah berpindah. Anda dapat
           langsung mencari Sekolah Luar Biasa (SLB) di seluruh Indonesia atau
           kembali ke beranda Aksesara.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link href="/cari" className="btn-primary-pill text-sm sm:text-base">
             <span>Cari SLB</span>
             <ArrowCircleIcon />

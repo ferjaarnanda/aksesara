@@ -57,9 +57,9 @@ export default function DaerahPage() {
       : 0;
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] space-y-10 px-3 pt-8 pb-4 sm:space-y-12 sm:px-6 sm:pt-12">
-      {/* Header halaman dalam panel kaca */}
-      <header className="glass p-6 sm:p-9">
+    <div className="site-container space-y-12 pt-8 pb-4 sm:pt-12 lg:space-y-20">
+      {/* Header + ringkasan angka digabung dalam satu panel kaca yang rapi */}
+      <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
             Pemetaan Wilayah
@@ -81,58 +81,53 @@ export default function DaerahPage() {
             Luar Negeri dikeluarkan dari seluruh hitungan.
           </p>
         </div>
-      </header>
 
-      {/* Ringkasan angka asimetris */}
-      <section aria-label="Ringkasan statistik wilayah">
-        <dl className="grid gap-5 lg:grid-cols-12">
-          <div className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+        <dl className="mt-8 grid gap-5 border-t border-glass-border pt-7 sm:grid-cols-3 lg:gap-6">
+          <div className="border-l-2 border-warm pl-4">
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Kab/Kota Tanpa SLB Tercatat
             </dt>
-            <dd className="mt-3 font-serif text-5xl text-cream sm:text-6xl">
+            <dd className="stat-number mt-2 text-4xl text-cream sm:text-5xl">
               {formatAngka(ringkasan.kabkota_tanpa_slb)}
             </dd>
-            <dd className="mt-3 text-sm text-cream-muted">
+            <dd className="mt-1.5 text-sm text-cream-muted">
               dari {formatAngka(ringkasan.total_kabkota)} kab/kota (
-              {formatPersen(persenKabTanpaSlb)}) tersebar di{" "}
+              {formatPersen(persenKabTanpaSlb)}) di{" "}
               {formatAngka(provGroups.length)} provinsi.
             </dd>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            <div className="glass flex flex-col justify-between p-6 sm:p-7">
-              <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
-                Kecamatan Tanpa SLB Tercatat
-              </dt>
-              <dd className="mt-3 font-serif text-4xl text-cream sm:text-5xl">
-                {formatAngka(ringkasan.kecamatan_tanpa_slb)}
-              </dd>
-              <dd className="mt-3 text-sm text-cream-muted">
-                dari {formatAngka(ringkasan.total_kecamatan)} kecamatan (
-                {formatPersen(persenKecTanpaSlb)}).
-              </dd>
-            </div>
+          <div className="border-l-2 border-warm pl-4">
+            <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
+              Kecamatan Tanpa SLB Tercatat
+            </dt>
+            <dd className="stat-number mt-2 text-4xl text-cream sm:text-5xl">
+              {formatAngka(ringkasan.kecamatan_tanpa_slb)}
+            </dd>
+            <dd className="mt-1.5 text-sm text-cream-muted">
+              dari {formatAngka(ringkasan.total_kecamatan)} kecamatan (
+              {formatPersen(persenKecTanpaSlb)}).
+            </dd>
+          </div>
 
-            <div className="glass flex flex-col justify-between p-6 sm:p-7">
-              <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
-                Total SLB Tercatat Nasional
-              </dt>
-              <dd className="mt-3 font-serif text-4xl text-cream sm:text-5xl">
-                {formatAngka(ringkasan.total_sekolah)}
-              </dd>
-              <dd className="mt-3 text-sm text-cream-muted">
-                NPSN unik di {formatAngka(ringkasan.total_provinsi)} provinsi.
-              </dd>
-            </div>
+          <div className="border-l-2 border-warm pl-4">
+            <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
+              Total SLB Tercatat Nasional
+            </dt>
+            <dd className="stat-number mt-2 text-4xl text-cream sm:text-5xl">
+              {formatAngka(ringkasan.total_sekolah)}
+            </dd>
+            <dd className="mt-1.5 text-sm text-cream-muted">
+              NPSN unik di {formatAngka(ringkasan.total_provinsi)} provinsi.
+            </dd>
           </div>
         </dl>
-      </section>
+      </header>
 
       {/* Bagian 1: Tabel kab/kota tanpa SLB tercatat per provinsi */}
       <Reveal>
         <section aria-labelledby="judul-tabel-kabkota">
-          <div className="glass p-6 sm:p-8">
+          <div className="glass p-5 sm:p-6 lg:p-9">
             <h2 id="judul-tabel-kabkota" className="text-2xl text-cream sm:text-3xl">
               Kabupaten/kota tanpa SLB tercatat per provinsi
             </h2>

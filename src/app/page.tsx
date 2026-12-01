@@ -34,7 +34,7 @@ export default function BerandaPage() {
       : 0;
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-3 sm:px-6">
+    <div className="site-container">
       {/* Hero terpusat hampir satu layar penuh di atas foto background fixed */}
       <section className="flex min-h-[78svh] flex-col items-center justify-center py-10 text-center sm:min-h-[86svh] sm:py-14">
         <div className="hero-text-scrim my-auto flex w-full max-w-3xl flex-col items-center rounded-[36px] px-4 py-10 sm:px-10 sm:py-12">
@@ -97,15 +97,15 @@ export default function BerandaPage() {
       </section>
 
       {/* Konten bawah hero: bergerak di atas background tetap */}
-      <div className="space-y-10 pb-4 sm:space-y-14">
+      <div className="space-y-12 pb-4 lg:space-y-20">
         {/* Seksi Daerah yang belum terjangkau: panel lebar + panel sempit */}
         <Reveal>
           <section
             aria-labelledby="judul-belum-terjangkau"
-            className="grid gap-6 lg:grid-cols-12"
+            className="grid gap-5 lg:grid-cols-12 lg:gap-6"
           >
             {/* Panel kaca lebar: narasi + angka besar */}
-            <div className="glass flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
+            <div className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:p-9">
               <div>
                 <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-wider text-cream uppercase">
                   Kesenjangan Akses Tercatat
@@ -135,12 +135,12 @@ export default function BerandaPage() {
                 </p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-glass-border pt-6 sm:grid-cols-3">
+              <dl className="mt-8 grid grid-cols-1 gap-5 border-t border-glass-border pt-6 sm:grid-cols-3">
                 <div className="border-l-2 border-warm pl-4">
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     SLB Tercatat
                   </dt>
-                  <dd className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+                  <dd className="stat-number mt-1.5 text-3xl text-cream sm:text-4xl">
                     {formatAngka(ringkasan.total_sekolah)}
                   </dd>
                   <dd className="mt-1 text-xs text-cream-muted">
@@ -153,7 +153,7 @@ export default function BerandaPage() {
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kab/Kota Tanpa SLB Tercatat
                   </dt>
-                  <dd className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+                  <dd className="stat-number mt-1.5 text-3xl text-cream sm:text-4xl">
                     {formatAngka(ringkasan.kabkota_tanpa_slb)}
                   </dd>
                   <dd className="mt-1 text-xs text-cream-muted">
@@ -165,7 +165,7 @@ export default function BerandaPage() {
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kecamatan Tanpa SLB Tercatat
                   </dt>
-                  <dd className="mt-1 font-serif text-3xl text-cream sm:text-4xl">
+                  <dd className="stat-number mt-1.5 text-3xl text-cream sm:text-4xl">
                     {formatAngka(ringkasan.kecamatan_tanpa_slb)}
                   </dd>
                   <dd className="mt-1 text-xs text-cream-muted">
@@ -183,7 +183,7 @@ export default function BerandaPage() {
             </div>
 
             {/* Panel kaca lebih sempit: daftar singkat provinsi */}
-            <div className="glass flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+            <div className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:p-9">
               <div>
                 <h3 className="font-sans text-base font-bold text-cream">
                   Provinsi dengan kab/kota tanpa SLB tercatat (
@@ -251,12 +251,12 @@ export default function BerandaPage() {
               </h2>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-12">
+            <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
               {/* Panel utama lebih lebar */}
-              <article className="glass flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
+              <article className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:p-9">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-serif text-2xl text-sand">01</span>
+                    <span className="stat-number text-xl text-sand">01</span>
                     <span className="rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream">
                       {formatAngka(ringkasan.total_sekolah)} SLB
                     </span>
@@ -281,10 +281,10 @@ export default function BerandaPage() {
               </article>
 
               {/* Dua panel lebih sempit bertumpuk di sisi kanan */}
-              <div className="flex flex-col gap-6 lg:col-span-5">
-                <article className="glass flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div className="flex flex-col gap-5 lg:col-span-5 lg:gap-6">
+                <article className="glass flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-8">
                   <div>
-                    <span className="font-serif text-xl text-sand">02</span>
+                    <span className="stat-number text-lg text-sand">02</span>
                     <h3 className="mt-2 text-2xl text-cream">Alat Bantu</h3>
                     <p className="mt-2 text-sm text-cream-muted">
                       Papan bicara berbahasa Indonesia dengan teks besar dan
@@ -300,9 +300,9 @@ export default function BerandaPage() {
                   </div>
                 </article>
 
-                <article className="glass flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <article className="glass flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-8">
                   <div>
-                    <span className="font-serif text-xl text-sand">03</span>
+                    <span className="stat-number text-lg text-sand">03</span>
                     <h3 className="mt-2 text-2xl text-cream">Tentang Data</h3>
                     <p className="mt-2 text-sm text-cream-muted">
                       Penjelasan sumber data Kemendikdasmen, perbedaan jumlah
@@ -324,8 +324,8 @@ export default function BerandaPage() {
 
         {/* Catatan batas data */}
         <Reveal>
-          <section aria-labelledby="judul-catatan-data" className="glass p-6 sm:p-9">
-            <div className="grid gap-6 lg:grid-cols-12">
+          <section aria-labelledby="judul-catatan-data" className="glass p-5 sm:p-6 lg:p-9">
+            <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
               <div className="lg:col-span-4">
                 <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-wider text-cream uppercase">
                   Transparansi Data

@@ -178,7 +178,7 @@ export function PapanBicaraClient() {
     KATEGORI_LIST.find((k) => k.id === activeCategoryId) ?? KATEGORI_LIST[0];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 lg:space-y-14">
       {/* Status ketersediaan suara bahasa Indonesia */}
       {voiceStatus === "unsupported" && (
         <div

@@ -100,6 +100,7 @@ html[data-a11y-spacing="relaxed"] {
 
 html {
   color: var(--text-primary);
+  scroll-padding-top: 6.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -143,6 +144,35 @@ h3 {
 }
 
 @layer components {
+  /* Satu container konsisten di seluruh halaman: max 1200px, padding 20px / 32px / 40px */
+  .site-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Angka statistik besar rata lurus (Atkinson Hyperlegible Next, lining-nums) */
+  .stat-number {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
   /* Colour grading ringan pada foto hero agar tetap cerah dan hangat */
   .hero-photo-grade {
     filter: saturate(1.08) contrast(1.04);

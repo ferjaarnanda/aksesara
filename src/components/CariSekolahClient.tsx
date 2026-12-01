@@ -132,9 +132,9 @@ function CariSekolahInner({
       {/* Panel kontrol pencarian & filter pill kaca */}
       <section
         aria-label="Filter pencarian sekolah"
-        className="glass p-5 sm:p-7"
+        className="glass p-5 sm:p-6 lg:p-9"
       >
-        <div className="grid gap-4 lg:grid-cols-12">
+        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-7">
             <label
               htmlFor="cari-kata-kunci"
@@ -298,11 +298,11 @@ function CariSekolahInner({
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="glass p-7 text-center sm:p-10">
+          <div className="glass p-5 sm:p-6 lg:p-9">
             <h2 className="text-2xl text-cream">
               Tidak ada sekolah yang cocok
             </h2>
-            <p className="mx-auto mt-2 max-w-[48ch] text-sm text-cream-muted">
+            <p className="mt-2 max-w-[52ch] text-sm text-cream-muted">
               Coba ubah kata kunci pencarian atau longgarkan filter provinsi,
               jenjang, dan status.
             </p>
@@ -320,7 +320,7 @@ function CariSekolahInner({
           </div>
         ) : (
           <>
-            <ul className="grid gap-4 md:grid-cols-2">
+            <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
               {pageItems.map((item) => {
                 const hasCoord =
                   typeof item.lat === "number" && typeof item.lon === "number";

@@ -31,8 +31,8 @@ export default function CariPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-3 pt-8 pb-4 sm:px-6 sm:pt-12">
-      <header className="glass p-6 sm:p-9">
+    <div className="site-container space-y-10 pt-8 pb-4 sm:pt-12 lg:space-y-14">
+      <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
             Direktori Sekolah
@@ -53,7 +53,7 @@ export default function CariPage() {
         </div>
       </header>
 
-      <div className="mt-8">
+      <div>
         <Suspense
           fallback={
             <div className="glass-lite p-6 text-sm text-cream-muted">
