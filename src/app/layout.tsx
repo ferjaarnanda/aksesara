@@ -31,18 +31,18 @@ const lexend = Lexend({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aksesara: Pendidikan Inklusif untuk Semua",
+    default: "Aksesara: Data dan Direktori SLB Indonesia",
     template: "%s | Aksesara",
   },
   description:
-    "Direktori dan pemetaan Sekolah Luar Biasa (SLB) seluruh Indonesia berdasarkan data Kemendikdasmen, wilayah belum terjangkau SLB tercatat, dan alat bantu aksesibilitas.",
+    "Cari Sekolah Luar Biasa (SLB) di Indonesia menurut nama, NPSN, atau wilayah. Lihat daerah tanpa SLB tercatat dan gunakan papan bicara bahasa Indonesia.",
   openGraph: {
     siteName: "Aksesara",
     type: "website",
     locale: "id_ID",
-    title: "Aksesara: Pendidikan Inklusif untuk Semua",
+    title: "Aksesara: Data dan Direktori SLB Indonesia",
     description:
-      "Temukan Sekolah Luar Biasa (SLB) di seluruh Indonesia, lihat daerah tanpa SLB tercatat di data Kemendikdasmen, dan gunakan alat bantu papan bicara.",
+      "Cari SLB di seluruh Indonesia, lihat wilayah tanpa SLB tercatat di data Kemendikdasmen, dan gunakan papan bicara langsung di peramban.",
   },
 };
 

@@ -11,13 +11,13 @@ import {
 } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Beranda: Direktori & Data Akses SLB Indonesia",
+  title: "Beranda: Direktori SLB Indonesia",
   description:
-    "Cari Sekolah Luar Biasa (SLB) di seluruh Indonesia berdasarkan nama, NPSN, atau wilayah, serta lihat data kabupaten/kota dan kecamatan tanpa SLB tercatat.",
+    "Cari Sekolah Luar Biasa (SLB) di Indonesia menurut nama, NPSN, atau wilayah. Lihat juga kabupaten/kota dan kecamatan tanpa SLB tercatat.",
   openGraph: {
-    title: "Aksesara: Direktori & Data Akses SLB Indonesia",
+    title: "Aksesara: Direktori SLB Indonesia",
     description:
-      "Cari SLB seluruh Indonesia dan telusuri wilayah tanpa SLB tercatat berdasarkan Referensi Data Kemendikdasmen.",
+      "Cari SLB di Indonesia dan lihat wilayah tanpa SLB tercatat menurut Referensi Data Kemendikdasmen.",
     type: "website",
     locale: "id_ID",
   },
@@ -41,17 +41,18 @@ export default function BerandaPage() {
         <div className="flex w-full max-w-4xl flex-col items-center">
           <h1
             style={{ "--enter-delay": "0ms" } as CSSProperties}
-            className="hero-enter hero-text-shadow max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream"
+            className="hero-enter hero-text-shadow max-w-3xl text-balance text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.08] text-cream"
           >
-            Temukan Sekolah Luar Biasa
+            Temukan Sekolah Luar Biasa di daerah Anda
           </h1>
 
           <p
             style={{ "--enter-delay": "70ms" } as CSSProperties}
             className="hero-enter hero-text-shadow mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg"
           >
-            Cari SLB berdasarkan nama atau wilayah, dan lihat daerah yang belum
-            tercatat memiliki SLB di data Kemendikdasmen.
+            Ada {formatAngka(ringkasan.total_sekolah)} SLB tercatat di seluruh
+            Indonesia. Cari yang ada di daerah Anda, atau lihat daerah yang
+            belum tercatat punya satu pun.
           </p>
 
           {/* Kotak cari pill kaca lebar dengan tombol pill krem */}
@@ -64,14 +65,14 @@ export default function BerandaPage() {
             className="hero-enter mt-7 w-full max-w-2xl"
           >
             <label htmlFor="beranda-cari" className="sr-only">
-              Cari nama sekolah, NPSN, atau kabupaten/kota
+              Nama sekolah, NPSN, atau kabupaten/kota
             </label>
             <div className="glass-pill flex flex-col gap-2 rounded-[28px] p-2 sm:flex-row sm:items-center sm:rounded-full">
               <input
                 id="beranda-cari"
                 name="q"
                 type="search"
-                placeholder="Cari nama SLB, NPSN, atau kota..."
+                placeholder="Nama sekolah, NPSN, atau kabupaten/kota"
                 className="min-h-12 w-full flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-cream placeholder:text-cream/75 focus:outline-none sm:px-5"
               />
               <button
@@ -84,20 +85,12 @@ export default function BerandaPage() {
             </div>
           </form>
 
-          {/* Satu baris kecil angka dari data + sumber & bulan */}
+          {/* Baris sumber data singkat */}
           <p
             style={{ "--enter-delay": "210ms" } as CSSProperties}
             className="hero-enter hero-text-shadow mt-5 text-sm text-cream-muted"
           >
-            Mencakup{" "}
-            <strong className="font-semibold text-cream">
-              {formatAngka(ringkasan.total_sekolah)} SLB
-            </strong>{" "}
-            di{" "}
-            <strong className="font-semibold text-cream">
-              {formatAngka(ringkasan.total_provinsi)} provinsi
-            </strong>{" "}
-            &middot; {meta.sumber}, {meta.waktu_pengambilan}.
+            Sumber: {meta.sumber}, {meta.waktu_pengambilan}.
           </p>
         </div>
       </section>
@@ -113,18 +106,15 @@ export default function BerandaPage() {
             {/* Panel kaca lebar: narasi + angka besar */}
             <div className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:p-9">
               <div>
-                <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-wider text-cream uppercase">
-                  Kesenjangan Akses Tercatat
-                </span>
                 <h2
                   id="judul-belum-terjangkau"
-                  className="mt-4 text-3xl text-cream sm:text-4xl"
+                  className="text-3xl text-cream sm:text-4xl"
                 >
-                  Daerah yang belum terjangkau
+                  Daerah yang belum tercatat punya SLB
                 </h2>
                 <p className="mt-4 max-w-[58ch] text-base text-cream-muted">
                   Dari {formatAngka(ringkasan.total_kabkota)} kabupaten/kota di
-                  Indonesia, masih terdapat{" "}
+                  Indonesia, ada{" "}
                   <strong className="text-cream">
                     {formatAngka(ringkasan.kabkota_tanpa_slb)} kabupaten/kota
                   </strong>{" "}
@@ -132,12 +122,13 @@ export default function BerandaPage() {
                   <strong className="text-cream">
                     {formatAngka(ringkasan.kecamatan_tanpa_slb)} kecamatan
                   </strong>{" "}
-                  ({formatPersen(persenKecamatanTanpaSlb)}) di mana tidak ada
-                  SLB yang tercatat di data Kemendikdasmen.
+                  ({formatPersen(persenKecamatanTanpaSlb)}) yang tidak tercatat
+                  memiliki SLB di data Kemendikdasmen.
                 </p>
                 <p className="mt-3 text-sm text-cream-muted">
-                  Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}.
-                  Sekolah inklusi reguler tidak termasuk dalam hitungan ini.
+                  Data diambil {meta.waktu_pengambilan}. Sekolah reguler yang
+                  menerima siswa berkebutuhan khusus belum masuk dalam hitungan
+                  ini.
                 </p>
               </div>
 
@@ -181,9 +172,11 @@ export default function BerandaPage() {
               </dl>
 
               <div className="mt-8">
-                <Link href="/daerah" className="btn-primary-pill text-sm">
-                  <span>Lihat rincian per provinsi &amp; kecamatan</span>
-                  <ArrowCircleIcon />
+                <Link
+                  href="/daerah"
+                  className="btn-glass-pill text-sm"
+                >
+                  Lihat rincian per provinsi dan kecamatan
                 </Link>
               </div>
             </div>
@@ -246,14 +239,11 @@ export default function BerandaPage() {
         <Reveal>
           <section aria-labelledby="judul-jalur-masuk">
             <div className="mb-6 text-left">
-              <p className="text-xs font-bold tracking-[0.2em] text-sand uppercase">
-                Jalur Masuk
-              </p>
               <h2
                 id="judul-jalur-masuk"
-                className="mt-2 text-3xl text-cream sm:text-4xl"
+                className="text-3xl text-cream sm:text-4xl"
               >
-                Mulai gunakan Aksesara
+                Yang bisa dilakukan di sini
               </h2>
             </div>
 
@@ -261,27 +251,22 @@ export default function BerandaPage() {
               {/* Panel utama lebih lebar */}
               <article className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 lg:p-9">
                 <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="stat-number text-xl text-sand">01</span>
-                    <span className="rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream">
-                      {formatAngka(ringkasan.total_sekolah)} SLB
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-2xl text-cream sm:text-3xl">
+                  <p className="text-sm text-cream-muted">
+                    {formatAngka(ringkasan.total_sekolah)} SLB tercatat
+                  </p>
+                  <h3 className="mt-2 text-2xl text-cream sm:text-3xl">
                     Cari Sekolah Luar Biasa
                   </h3>
                   <p className="mt-3 max-w-[52ch] text-base text-cream-muted">
-                    Saring {formatAngka(ringkasan.total_sekolah)} SLB di seluruh
-                    Indonesia berdasarkan nama, NPSN, provinsi, jenjang (TKLB,
-                    SDLB, SMPLB, SMLB), status negeri atau swasta, serta buka
-                    rute menuju lokasi.
+                    Saring SLB menurut nama, NPSN, provinsi, kabupaten/kota,
+                    kecamatan, jenjang (TKLB, SDLB, SMPLB, SMLB), dan status
+                    negeri atau swasta.
                   </p>
                 </div>
 
                 <div className="mt-8">
-                  <Link href="/cari" className="btn-primary-pill text-sm">
-                    <span>Buka direktori SLB</span>
-                    <ArrowCircleIcon />
+                  <Link href="/cari" className="btn-glass-pill text-sm">
+                    Buka direktori SLB
                   </Link>
                 </div>
               </article>
@@ -290,36 +275,36 @@ export default function BerandaPage() {
               <div className="flex flex-col gap-5 lg:col-span-5 lg:gap-6">
                 <article className="glass flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-8">
                   <div>
-                    <span className="stat-number text-lg text-sand">02</span>
-                    <h3 className="mt-2 text-2xl text-cream">Alat Bantu</h3>
+                    <h3 className="text-2xl text-cream">Papan Bicara</h3>
                     <p className="mt-2 text-sm text-cream-muted">
-                      Papan bicara berbahasa Indonesia dengan teks besar dan
-                      kontras tinggi, serta pengaturan mode aksesibel di setiap
-                      halaman.
+                      Kumpulan kalimat singkat bahasa Indonesia yang langsung
+                      diucapkan peramban, plus kotak ketik bebas.
                     </p>
                   </div>
                   <div className="mt-5">
-                    <Link href="/alat" className="btn-glass-pill text-sm">
-                      <span>Buka alat bantu</span>
-                      <span aria-hidden="true">&rarr;</span>
+                    <Link
+                      href="/alat"
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 transition-colors hover:decoration-warm"
+                    >
+                      Buka papan bicara
                     </Link>
                   </div>
                 </article>
 
                 <article className="glass flex flex-1 flex-col justify-between p-5 sm:p-6 lg:p-8">
                   <div>
-                    <span className="stat-number text-lg text-sand">03</span>
-                    <h3 className="mt-2 text-2xl text-cream">Tentang Data</h3>
+                    <h3 className="text-2xl text-cream">Tentang Data</h3>
                     <p className="mt-2 text-sm text-cream-muted">
-                      Penjelasan sumber data Kemendikdasmen, perbedaan jumlah
-                      sekolah (NPSN unik) vs total program jenjang, dan batasan
-                      koordinat.
+                      Asal data Kemendikdasmen, beda jumlah sekolah dan jumlah
+                      program jenjang, serta batas kelengkapan koordinat.
                     </p>
                   </div>
                   <div className="mt-5">
-                    <Link href="/tentang" className="btn-glass-pill text-sm">
-                      <span>Baca metode &amp; batas data</span>
-                      <span aria-hidden="true">&rarr;</span>
+                    <Link
+                      href="/tentang"
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 transition-colors hover:decoration-warm"
+                    >
+                      Baca catatan data
                     </Link>
                   </div>
                 </article>
@@ -333,48 +318,46 @@ export default function BerandaPage() {
           <section aria-labelledby="judul-catatan-data" className="glass p-5 sm:p-6 lg:p-9">
             <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
               <div className="lg:col-span-4">
-                <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-wider text-cream uppercase">
-                  Transparansi Data
-                </span>
                 <h2
                   id="judul-catatan-data"
-                  className="mt-3 text-2xl text-cream sm:text-3xl"
+                  className="text-2xl text-cream sm:text-3xl"
                 >
-                  Catatan data dan batasannya
+                  Batas data yang perlu diketahui
                 </h2>
                 <p className="mt-2 text-sm text-cream-muted">
-                  Seluruh statistik dihitung otomatis saat build dari data resmi{" "}
-                  {meta.sumber} ({meta.waktu_pengambilan}).
+                  Angka di halaman ini dihitung otomatis dari {meta.sumber} (
+                  {meta.waktu_pengambilan}).
                 </p>
               </div>
 
               <ul className="list-disc space-y-3 pl-5 text-sm text-cream-muted lg:col-span-8">
                 <li>
-                  <strong className="text-cream">Wilayah cakupan:</strong>{" "}
-                  Wilayah Luar Negeri dikeluarkan dari seluruh statistik agar
-                  fokus pada {formatAngka(ringkasan.total_provinsi)} provinsi di
-                  Indonesia.
+                  <strong className="text-cream">Hanya wilayah Indonesia:</strong>{" "}
+                  Data Luar Negeri tidak dihitung agar fokus pada{" "}
+                  {formatAngka(ringkasan.total_provinsi)} provinsi di Indonesia.
                 </li>
                 <li>
-                  <strong className="text-cream">Cara hitung:</strong> Jumlah
-                  sekolah ({formatAngka(ringkasan.total_sekolah)}) dihitung dari
-                  NPSN unik, bukan jumlah program layanan jenjang (
-                  {formatAngka(ringkasan.total_program)} program) karena satu
-                  SLB dapat menyelenggarakan beberapa jenjang sekaligus.
+                  <strong className="text-cream">NPSN unik, bukan program:</strong>{" "}
+                  Jumlah sekolah ({formatAngka(ringkasan.total_sekolah)})
+                  dihitung dari NPSN unik. Satu SLB bisa membuka beberapa
+                  jenjang sekaligus sehingga total program mencapai{" "}
+                  {formatAngka(ringkasan.total_program)}.
                 </li>
                 <li>
-                  <strong className="text-cream">Cakupan layanan:</strong> Data
-                  ini hanya memuat SLB yang tercatat di Kemendikdasmen dan belum
-                  mencakup sekolah reguler penyelenggara pendidikan inklusif.
+                  <strong className="text-cream">
+                    Belum mencakup sekolah inklusi reguler:
+                  </strong>{" "}
+                  Data ini hanya memuat SLB tercatat, bukan sekolah reguler yang
+                  menerima siswa berkebutuhan khusus.
                 </li>
                 <li>
-                  <strong className="text-cream">Kelengkapan koordinat:</strong>{" "}
-                  Sebanyak {formatAngka(ringkasan.sekolah_dengan_koordinat)}{" "}
-                  dari {formatAngka(ringkasan.total_sekolah)} sekolah (
-                  {formatPersen(ringkasan.persen_koordinat)}) memiliki koordinat
-                  layak untuk peta;{" "}
+                  <strong className="text-cream">Koordinat belum lengkap:</strong>{" "}
+                  Hanya {formatAngka(ringkasan.sekolah_dengan_koordinat)} dari{" "}
+                  {formatAngka(ringkasan.total_sekolah)} sekolah (
+                  {formatPersen(ringkasan.persen_koordinat)}) yang punya
+                  koordinat valid untuk peta. Sebanyak{" "}
                   {formatAngka(ringkasan.sekolah_tanpa_koordinat)} sekolah
-                  lainnya tetap muncul di daftar dan statistik tanpa titik peta.
+                  lainnya tetap ada di daftar pencarian.
                 </li>
               </ul>
             </div>

@@ -62,24 +62,20 @@ export default function DaerahPage() {
       {/* Header + ringkasan angka digabung dalam satu panel kaca yang rapi */}
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
-            Pemetaan Wilayah
-          </span>
-          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
-            Daerah belum terjangkau
+          <h1 className="text-3xl text-cream sm:text-4xl lg:text-5xl">
+            Daerah yang belum tercatat punya SLB
           </h1>
           <p className="mt-4 max-w-[60ch] text-base text-cream-muted">
-            Halaman ini menyajikan daftar kabupaten/kota dan kecamatan di mana{" "}
+            Di kabupaten/kota dan kecamatan berikut,{" "}
             <strong className="text-cream">
               tidak ada SLB yang tercatat di data Kemendikdasmen
             </strong>
-            . Data ini bukan berarti tidak ada layanan pendidikan sama sekali:
-            sekolah inklusi reguler (SD, SMP, SMA/SMK reguler yang menerima
-            peserta didik berkebutuhan khusus) tidak termasuk dalam data ini.
+            . Bukan berarti tidak ada layanan sama sekali: sekolah reguler yang
+            menerima siswa berkebutuhan khusus belum masuk ke data ini.
           </p>
           <p className="mt-3 text-xs text-cream-muted">
-            Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}. Wilayah
-            Luar Negeri dikeluarkan dari seluruh hitungan.
+            Sumber: {meta.sumber}, {meta.waktu_pengambilan}. Wilayah Luar Negeri
+            tidak dihitung.
           </p>
           <p className="mt-4 text-sm text-cream-muted">
             Tahu sekolah yang belum tercatat?{" "}

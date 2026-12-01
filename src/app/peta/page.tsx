@@ -29,27 +29,22 @@ export default function PetaPage() {
     <div className="site-container space-y-10 pt-24 pb-4 sm:pt-28 lg:space-y-14">
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
-            Peta Sebaran
-          </span>
-          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
-            Peta Sekolah Luar Biasa (SLB)
+          <h1 className="text-3xl text-cream sm:text-4xl lg:text-5xl">
+            Peta Sebaran SLB
           </h1>
           <p className="mt-3 max-w-[60ch] text-base text-cream-muted">
-            Menampilkan{" "}
+            Ada{" "}
             <strong className="text-cream">
               {formatAngka(ringkasan.sekolah_dengan_koordinat)}
             </strong>{" "}
             dari {formatAngka(ringkasan.total_sekolah)} SLB (
-            {formatPersen(ringkasan.persen_koordinat)}) yang memiliki koordinat
-            layak di data resmi. Gunakan pencarian wilayah atau tombol{" "}
+            {formatPersen(ringkasan.persen_koordinat)}) yang punya koordinat di
+            data. Cari wilayah di bawah atau pilih{" "}
             <strong className="text-cream">Tampilkan sebagai daftar</strong>{" "}
-            untuk navigasi berbasis teks.
+            untuk membaca dalam bentuk teks.
           </p>
           <p className="mt-3 text-xs text-cream-muted">
-            Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}. Peta tidak
-            menampilkan batas poligon choropleth karena berkas batas wilayah
-            resmi belum tersedia.
+            Sumber: {meta.sumber}, {meta.waktu_pengambilan}.
           </p>
         </div>
       </header>

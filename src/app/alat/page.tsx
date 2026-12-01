@@ -19,16 +19,12 @@ export default function AlatPage() {
     <div className="site-container space-y-12 pt-24 pb-4 sm:pt-28 lg:space-y-16">
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
-            Alat Bantu Komunikasi
-          </span>
-          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl text-cream sm:text-4xl lg:text-5xl">
             Papan Bicara Bahasa Indonesia
           </h1>
           <p className="mt-3 max-w-[60ch] text-base text-cream-muted">
-            Pilih kategori kalimat di bawah atau ketik teks sendiri untuk
-            diucapkan langsung oleh perangkat menggunakan fitur pembaca suara
-            peramban (Web Speech API, bahasa Indonesia).
+            Pilih kalimat di bawah atau ketik sendiri untuk diucapkan langsung
+            dari peramban (Web Speech API, bahasa Indonesia).
           </p>
         </div>
       </header>
