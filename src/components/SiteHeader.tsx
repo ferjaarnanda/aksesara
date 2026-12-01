@@ -48,7 +48,7 @@ export function SiteHeader() {
         {/* Kiri: logo dalam plakat pill krem rapat yang tinggi dan proporsinya serasi dengan tombol Cari SLB */}
         <Link
           href="/"
-          className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#F4EDE0] px-3 py-1 transition-opacity hover:opacity-95"
+          className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE0] px-3.5 py-1.5 transition-opacity hover:opacity-95"
           aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
         >
           <Image
@@ -57,7 +57,7 @@ export function SiteHeader() {
             width={2232}
             height={680}
             unoptimized
-            className="h-8 w-auto object-contain"
+            className="h-8 w-auto object-contain sm:h-9"
           />
         </Link>
 
