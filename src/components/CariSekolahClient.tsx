@@ -25,46 +25,72 @@ const STATUS_OPTIONS = [
   { value: "SWASTA", label: "Swasta" },
 ] as const;
 
+const ALLOWED_JENJANG = new Set(["TKLB", "SDLB", "SMPLB", "SMLB"]);
+const ALLOWED_STATUS = new Set(["NEGERI", "SWASTA"]);
+
 const PAGE_SIZE = 24;
 const idNumber = new Intl.NumberFormat("id-ID");
+
+function syncFilterUrl(filters: {
+  q: string;
+  prov: string;
+  kab: string;
+  kec: string;
+  jenjang: string;
+  status: string;
+}) {
+  if (typeof window === "undefined") return;
+  const params = new URLSearchParams();
+  const trimmedQ = filters.q.trim();
+  if (trimmedQ) params.set("q", trimmedQ);
+  if (filters.prov) params.set("prov", filters.prov);
+  if (filters.prov && filters.kab) params.set("kab", filters.kab);
+  if (filters.prov && filters.kab && filters.kec) {
+    params.set("kec", filters.kec);
+  }
+  if (filters.jenjang) params.set("jenjang", filters.jenjang);
+  if (filters.status) params.set("status", filters.status);
+
+  const qs = params.toString();
+  const nextUrl = qs
+    ? `${window.location.pathname}?${qs}`
+    : window.location.pathname;
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (currentUrl !== nextUrl) {
+    window.history.replaceState(window.history.state, "", nextUrl);
+  }
+}
 
 export function CariSekolahClient({
   provinsiList,
   totalNasional,
 }: CariSekolahClientProps) {
   const searchParams = useSearchParams();
-  const initialQ = searchParams.get("q") ?? "";
-  const initialProv = searchParams.get("provinsi") ?? "";
 
-  return (
-    <CariSekolahInner
-      key={`${initialQ}|${initialProv}`}
-      provinsiList={provinsiList}
-      totalNasional={totalNasional}
-      initialQ={initialQ}
-      initialProv={initialProv}
-    />
-  );
-}
-
-interface CariSekolahInnerProps extends CariSekolahClientProps {
-  initialQ: string;
-  initialProv: string;
-}
-
-function CariSekolahInner({
-  provinsiList,
-  totalNasional,
-  initialQ,
-  initialProv,
-}: CariSekolahInnerProps) {
   const [sekolah, setSekolah] = useState<SekolahItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [query, setQuery] = useState(initialQ);
-  const [provinsi, setProvinsi] = useState(initialProv);
-  const [jenjang, setJenjang] = useState<string>("");
-  const [status, setStatus] = useState<string>("");
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [provinsi, setProvinsi] = useState(
+    () => searchParams.get("prov") ?? searchParams.get("provinsi") ?? ""
+  );
+  const [kabkota, setKabkota] = useState(() => {
+    const p = searchParams.get("prov") ?? searchParams.get("provinsi") ?? "";
+    return p ? (searchParams.get("kab") ?? "") : "";
+  });
+  const [kecamatan, setKecamatan] = useState(() => {
+    const p = searchParams.get("prov") ?? searchParams.get("provinsi") ?? "";
+    const k = p ? (searchParams.get("kab") ?? "") : "";
+    return p && k ? (searchParams.get("kec") ?? "") : "";
+  });
+  const [jenjang, setJenjang] = useState<string>(() => {
+    const raw = (searchParams.get("jenjang") ?? "").toUpperCase();
+    return ALLOWED_JENJANG.has(raw) ? raw : "";
+  });
+  const [status, setStatus] = useState<string>(() => {
+    const raw = (searchParams.get("status") ?? "").toUpperCase();
+    return ALLOWED_STATUS.has(raw) ? raw : "";
+  });
   const [page, setPage] = useState(1);
 
   useEffect(() => {
@@ -91,12 +117,68 @@ function CariSekolahInner({
     };
   }, []);
 
+  // Sinkronkan seluruh filter aktif ke URL (?q=&prov=&kab=&kec=&jenjang=&status=)
+  useEffect(() => {
+    syncFilterUrl({
+      q: query,
+      prov: provinsi,
+      kab: kabkota,
+      kec: kecamatan,
+      jenjang,
+      status,
+    });
+  }, [query, provinsi, kabkota, kecamatan, jenjang, status]);
+
+  // Opsi provinsi berjenjang langsung dari sekolah.json (hanya yang memiliki sekolah)
+  const provinsiOptions = useMemo(() => {
+    if (!sekolah) return provinsiList;
+    const set = new Set<string>();
+    for (const item of sekolah) {
+      if (item.provinsi) set.add(item.provinsi);
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, "id"));
+  }, [sekolah, provinsiList]);
+
+  // Opsi kabupaten/kota hanya dari provinsi terpilih dan memiliki sekolah
+  const kabkotaOptions = useMemo(() => {
+    if (!provinsi) return [];
+    if (!sekolah) return kabkota ? [kabkota] : [];
+    const set = new Set<string>();
+    for (const item of sekolah) {
+      if (item.provinsi === provinsi && item.kabkota) {
+        set.add(item.kabkota);
+      }
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, "id"));
+  }, [sekolah, provinsi, kabkota]);
+
+  // Opsi kecamatan hanya dari provinsi + kab/kota terpilih dan memiliki sekolah
+  const kecamatanOptions = useMemo(() => {
+    if (!provinsi || !kabkota) return [];
+    if (!sekolah) return kecamatan ? [kecamatan] : [];
+    const set = new Set<string>();
+    for (const item of sekolah) {
+      if (
+        item.provinsi === provinsi &&
+        item.kabkota === kabkota &&
+        item.kecamatan
+      ) {
+        set.add(item.kecamatan);
+      }
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, "id"));
+  }, [sekolah, provinsi, kabkota, kecamatan]);
+
   const filtered = useMemo(() => {
     if (!sekolah) return [];
     const q = query.trim().toLowerCase();
 
     return sekolah.filter((item) => {
       if (provinsi && item.provinsi !== provinsi) return false;
+      if (provinsi && kabkota && item.kabkota !== kabkota) return false;
+      if (provinsi && kabkota && kecamatan && item.kecamatan !== kecamatan) {
+        return false;
+      }
       if (status && item.status !== status) return false;
       if (jenjang && !item.jenjang.includes(jenjang)) return false;
 
@@ -106,7 +188,7 @@ function CariSekolahInner({
       }
       return true;
     });
-  }, [sekolah, query, provinsi, jenjang, status]);
+  }, [sekolah, query, provinsi, kabkota, kecamatan, jenjang, status]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -117,12 +199,32 @@ function CariSekolahInner({
   }, [filtered, currentPage]);
 
   const hasActiveFilter = Boolean(
-    query.trim() || provinsi || jenjang || status
+    query.trim() || provinsi || kabkota || kecamatan || jenjang || status
   );
+
+  const handleProvinsiChange = (nextProv: string) => {
+    setProvinsi(nextProv);
+    setKabkota("");
+    setKecamatan("");
+    setPage(1);
+  };
+
+  const handleKabkotaChange = (nextKab: string) => {
+    setKabkota(nextKab);
+    setKecamatan("");
+    setPage(1);
+  };
+
+  const handleKecamatanChange = (nextKec: string) => {
+    setKecamatan(nextKec);
+    setPage(1);
+  };
 
   const resetFilters = () => {
     setQuery("");
     setProvinsi("");
+    setKabkota("");
+    setKecamatan("");
     setJenjang("");
     setStatus("");
     setPage(1);
@@ -130,33 +232,34 @@ function CariSekolahInner({
 
   return (
     <div>
-      {/* Panel kontrol pencarian & filter pill kaca */}
+      {/* Panel kontrol pencarian & filter berjenjang */}
       <section
         aria-label="Filter pencarian sekolah"
         className="glass p-5 sm:p-6 lg:p-9"
       >
-        <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <label
-              htmlFor="cari-kata-kunci"
-              className="block text-sm font-semibold text-cream"
-            >
-              Nama sekolah, NPSN, atau kabupaten/kota
-            </label>
-            <input
-              id="cari-kata-kunci"
-              type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Contoh: SLBN 1, 20109970, Bandung..."
-              className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
-            />
-          </div>
+        <div>
+          <label
+            htmlFor="cari-kata-kunci"
+            className="block text-sm font-semibold text-cream"
+          >
+            Nama sekolah, NPSN, alamat, kelurahan, atau kecamatan
+          </label>
+          <input
+            id="cari-kata-kunci"
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
+            placeholder="Contoh: SLBN 1, 20109970, Coblong, Bandung..."
+            className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
+          />
+        </div>
 
-          <div className="lg:col-span-5">
+        {/* Filter wilayah bertingkat: Provinsi -> Kab/Kota -> Kecamatan */}
+        <div className="mt-5 grid gap-4 md:grid-cols-3 lg:gap-5">
+          <div>
             <label
               htmlFor="filter-provinsi"
               className="block text-sm font-semibold text-cream"
@@ -166,16 +269,67 @@ function CariSekolahInner({
             <select
               id="filter-provinsi"
               value={provinsi}
-              onChange={(e) => {
-                setProvinsi(e.target.value);
-                setPage(1);
-              }}
+              onChange={(e) => handleProvinsiChange(e.target.value)}
               className="glass-input mt-2 w-full px-4 py-2.5 text-sm"
             >
               <option value="">Semua provinsi</option>
-              {provinsiList.map((prov) => (
+              {provinsiOptions.map((prov) => (
                 <option key={prov} value={prov}>
                   {prov}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="filter-kabkota"
+              className="block text-sm font-semibold text-cream"
+            >
+              Kabupaten / Kota
+            </label>
+            <select
+              id="filter-kabkota"
+              value={kabkota}
+              disabled={!provinsi}
+              onChange={(e) => handleKabkotaChange(e.target.value)}
+              className="glass-input mt-2 w-full px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              <option value="">
+                {provinsi
+                  ? "Semua kabupaten/kota"
+                  : "Pilih provinsi terlebih dahulu"}
+              </option>
+              {kabkotaOptions.map((kab) => (
+                <option key={kab} value={kab}>
+                  {kab}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="filter-kecamatan"
+              className="block text-sm font-semibold text-cream"
+            >
+              Kecamatan
+            </label>
+            <select
+              id="filter-kecamatan"
+              value={kecamatan}
+              disabled={!provinsi || !kabkota}
+              onChange={(e) => handleKecamatanChange(e.target.value)}
+              className="glass-input mt-2 w-full px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              <option value="">
+                {kabkota
+                  ? "Semua kecamatan"
+                  : "Pilih kabupaten/kota terlebih dahulu"}
+              </option>
+              {kecamatanOptions.map((kec) => (
+                <option key={kec} value={kec}>
+                  {kec}
                 </option>
               ))}
             </select>
@@ -305,7 +459,7 @@ function CariSekolahInner({
             </h2>
             <p className="mt-2 max-w-[52ch] text-sm text-cream-muted">
               Coba ubah kata kunci pencarian atau longgarkan filter provinsi,
-              jenjang, dan status.
+              kabupaten/kota, kecamatan, jenjang, dan status.
             </p>
             <p className="mt-3 text-sm text-cream-muted">
               Tahu sekolah yang belum tercatat?{" "}

@@ -26,9 +26,11 @@ export default function CariPage() {
   const kabkota = getKabkota();
   const meta = getMeta();
 
-  const provinsiList = [...new Set(kabkota.map((k) => k.provinsi))].sort(
-    (a, b) => a.localeCompare(b, "id")
-  );
+  const provinsiList = [
+    ...new Set(
+      kabkota.filter((k) => k.jumlah_sekolah > 0).map((k) => k.provinsi)
+    ),
+  ].sort((a, b) => a.localeCompare(b, "id"));
 
   return (
     <div className="site-container space-y-10 pt-24 pb-4 sm:pt-28 lg:space-y-14">
