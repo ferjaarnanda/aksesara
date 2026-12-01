@@ -17,7 +17,7 @@ const FOOTER_COL_2 = [
 export function SiteFooter() {
   return (
     <footer className="glass-footer relative z-10 mt-14 w-full sm:mt-16">
-      <div className="site-container pt-7 pb-20 sm:pt-8 sm:pb-16 lg:pb-10">
+      <div className="site-container pt-7 pb-24 sm:pt-8 lg:pb-20">
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Kiri: plakat logo dan dua kalimat deskripsi */}
           <div className="lg:col-span-4">
@@ -88,7 +88,7 @@ export function SiteFooter() {
           </div>
 
           {/* Kanan: sumber data dan kredit */}
-          <div className="lg:col-span-4 lg:pr-12">
+          <div className="lg:col-span-4">
             <h2 className="font-sans text-xs font-bold tracking-widest text-sand uppercase">
               Sumber Data &amp; Kredit
             </h2>

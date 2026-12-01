@@ -53,12 +53,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${youngSerif.variable} ${atkinson.variable} ${lexend.variable} h-full antialiased`}
+      className={`${youngSerif.variable} ${atkinson.variable} ${lexend.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
       </head>
-      <body className="relative flex min-h-svh flex-col text-cream">
+      <body className="relative flex min-h-dvh flex-col text-cream">
         <FixedHeroBackground />
         <a href="#konten-utama" className="skip-link">
           Langsung ke konten utama
