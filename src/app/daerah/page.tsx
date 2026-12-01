@@ -144,20 +144,20 @@ export default function DaerahPage() {
             </p>
 
             <div className="glass-lite mt-6 overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-glass-border-strong bg-bg-base/55 text-xs font-bold tracking-wider text-sand uppercase">
-                    <th scope="col" className="px-4 py-3.5">
+                  <tr className="border-b border-glass-border-strong bg-bg-base/55 text-[11px] font-bold tracking-normal text-sand uppercase sm:text-xs sm:tracking-wider">
+                    <th scope="col" className="w-[35%] px-2 py-3 sm:px-4 sm:py-3.5">
                       Provinsi
                     </th>
-                    <th scope="col" className="px-4 py-3.5">
+                    <th scope="col" className="w-[45%] px-2 py-3 sm:px-4 sm:py-3.5">
                       Kabupaten / Kota
                     </th>
-                    <th scope="col" className="px-4 py-3.5 text-right">
+                    <th
+                      scope="col"
+                      className="w-[20%] px-2 py-3 text-right sm:px-4 sm:py-3.5"
+                    >
                       Jumlah Kecamatan
-                    </th>
-                    <th scope="col" className="px-4 py-3.5">
-                      Keterangan Data
                     </th>
                   </tr>
                 </thead>
@@ -168,11 +168,11 @@ export default function DaerahPage() {
                         key={kab.kode}
                         className="transition-colors hover:bg-cream/5"
                       >
-                        <td className="px-4 py-3.5 align-top font-semibold text-cream">
+                        <td className="px-2 py-3 align-top font-semibold text-cream sm:px-4 sm:py-3.5">
                           {idx === 0 ? (
                             <span>
                               {provinsi}{" "}
-                              <span className="text-xs font-normal text-cream-muted">
+                              <span className="text-[11px] font-normal text-cream-muted sm:text-xs">
                                 ({formatAngka(list.length)})
                               </span>
                             </span>
@@ -180,12 +180,11 @@ export default function DaerahPage() {
                             <span className="sr-only">{provinsi}</span>
                           )}
                         </td>
-                        <td className="px-4 py-3.5 text-cream">{kab.nama}</td>
-                        <td className="px-4 py-3.5 text-right tabular-nums text-cream">
-                          {formatAngka(kab.jumlah_kecamatan)}
+                        <td className="px-2 py-3 text-cream sm:px-4 sm:py-3.5">
+                          {kab.nama}
                         </td>
-                        <td className="px-4 py-3.5 text-xs text-cream-muted">
-                          Tidak ada SLB yang tercatat di data Kemendikdasmen
+                        <td className="px-2 py-3 text-right tabular-nums text-cream sm:px-4 sm:py-3.5">
+                          {formatAngka(kab.jumlah_kecamatan)}
                         </td>
                       </tr>
                     ))

@@ -521,17 +521,17 @@ export function AccessibilityPanel() {
         aria-expanded={open}
         aria-controls="panel-mode-aksesibel"
         onClick={() => setOpen((prev) => !prev)}
-        className="glass inline-flex min-h-12 items-center gap-2.5 rounded-xl px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-glass-border-strong"
+        className="glass-pill inline-flex h-12 min-h-12 items-center gap-2.5 px-[18px] py-2 text-sm font-semibold text-cream transition-colors hover:border-glass-border-strong"
       >
         <span
           aria-hidden="true"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-btn-bg text-xs font-bold text-btn-ink"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-btn-bg text-xs font-bold text-btn-ink"
         >
           Aa
         </span>
         <span>Mode Aksesibel</span>
         {(isModified || readerState !== "idle") && (
-          <span className="rounded-md bg-btn-bg px-2 py-0.5 text-xs font-bold text-btn-ink">
+          <span className="rounded-full bg-btn-bg px-2.5 py-0.5 text-xs font-bold text-btn-ink">
             Aktif
           </span>
         )}
