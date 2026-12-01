@@ -881,7 +881,7 @@ export default function PetaMapClient({
             <div>
               <h2 id="judul-daftar-peta" className="text-2xl text-cream">
                 Daftar teks SLB berkoordinat valid
-                {activeRegion ? ` — ${activeRegion.label}` : ""}
+                {activeRegion ? `: ${activeRegion.label}` : ""}
               </h2>
               <p className="mt-1 text-sm text-cream-muted">
                 Menampilkan {idNumber.format(schoolsInRegion.length)} sekolah

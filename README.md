@@ -31,12 +31,12 @@ Seluruh fitur berikut sudah tersedia dan berfungsi di kode saat ini:
 - **Cari Sekolah (`/cari`)**: Pencarian berbasis nama sekolah, NPSN, atau wilayah (mendukung parameter `?q=`), filter provinsi, chip filter jenjang (`TKLB`, `SDLB`, `SMPLB`, `SMLB`), chip filter status (`Negeri`, `Swasta`), paginasi, tautan *"Buka rute di Google Maps"* khusus sekolah berkoordinat valid (tanpa API key), serta tautan telepon bila tersedia di data.
 - **Peta Sebaran SLB (`/peta`)**: Peta interaktif berbasis MapLibre GL JS dan tile vektor gelap OpenFreeMap (`https://tiles.openfreemap.org/styles/dark`) yang dimuat lazy di sisi klien. Menampilkan 2.001 titik SLB berkoordinat valid dalam bentuk klaster, pencarian fokus wilayah berdasarkan bounding box nyata dari titik sekolah, kartu detail sekolah, kontrol zoom keyboard, penanganan saat gagal memuat/offline, serta tombol **"Tampilkan sebagai daftar"** sebagai alternatif non-visual untuk pembaca layar.
 - **Daerah Belum Terjangkau (`/daerah`)**: Tabel kabupaten/kota tanpa SLB tercatat di data Kemendikdasmen per provinsi serta penjelajah interaktif untuk melihat daftar kecamatan tanpa SLB tercatat pada setiap kabupaten/kota.
-- **Alat Bantu — Papan Bicara (`/alat`)**: Papan komunikasi berbahasa Indonesia berbasis Web Speech API (`speechSynthesis`, `lang: id-ID`) dengan 5 kategori kalimat siap pakai (*Sapaan*, *Kebutuhan*, *Perasaan*, *Bertanya*, *Belajar & Sekolah*), kotak teks bebas, pengaturan kecepatan (`0,75x`, `1x`, `1,25x`), tombol berhenti, serta deteksi ketersediaan suara bahasa Indonesia di perangkat.
+- **Alat Bantu: Papan Bicara (`/alat`)**: Papan komunikasi berbahasa Indonesia berbasis Web Speech API (`speechSynthesis`, `lang: id-ID`) dengan 5 kategori kalimat siap pakai (*Sapaan*, *Kebutuhan*, *Perasaan*, *Bertanya*, *Belajar & Sekolah*), kotak teks bebas, pengaturan kecepatan (`0,75x`, `1x`, `1,25x`), tombol berhenti, serta deteksi ketersediaan suara bahasa Indonesia di perangkat.
 - **Tentang Data & Metode (`/tentang`)**: Penjelasan sumber data, metode hitung NPSN unik vs total program, batasan cakupan data, kelengkapan koordinat, dasar SDG 4, dan kredit aset.
 - **Panel Mode Aksesibel (tersedia di semua halaman)**: Pengaturan ukuran huruf (3 tingkat), mode kontras tinggi, font ramah disleksia (`Lexend`), jarak baris longgar, serta tombol **"Baca halaman ini"** (dengan jeda/lanjutkan dan berhenti) yang membacakan konten utama (`<main>`) tanpa mengulang menu navigasi. Preferensi disimpan di `localStorage` dan diterapkan sebelum render agar tidak berkedip.
 - **Halaman 404 khusus (`not-found.tsx`)**: Tampilan konsisten dengan tautan langsung ke Cari SLB dan Beranda.
 
-### Rencana Pengembangan (Tahap 2 — Belum Dibuat)
+### Rencana Pengembangan (Tahap 2, Belum Dibuat)
 
 Fitur berikut belum tersedia pada tahap ini dan dicatat sebagai rencana pengembangan berikutnya:
 - Formulir laporan/koreksi lokasi SLB oleh masyarakat (memerlukan backend dan basis data).
@@ -156,5 +156,5 @@ Prinsip etika crawling yang diterapkan di skrip:
 
 - **Data SLB & wilayah:** Referensi Data Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen), diambil November 2026.
 - **Peta dasar & tile vektor:** Data peta oleh [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), disajikan melalui [OpenFreeMap](https://openfreemap.org) & [OpenMapTiles](https://www.openmaptiles.org/), dirender menggunakan [MapLibre GL JS](https://maplibre.org/) (BSD-3-Clause).
-- **Tipografi (Google Fonts — SIL Open Font License):** [Young Serif](https://fonts.google.com/specimen/Young+Serif), [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next), dan [Lexend](https://fonts.google.com/specimen/Lexend).
+- **Tipografi (Google Fonts, SIL Open Font License):** [Young Serif](https://fonts.google.com/specimen/Young+Serif), [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next), dan [Lexend](https://fonts.google.com/specimen/Lexend).
 - **Logo & favicon:** Aset final karya pembuat proyek di folder `logo/` dan `public/logo/`.

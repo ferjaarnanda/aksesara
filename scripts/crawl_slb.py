@@ -46,7 +46,7 @@ def to_int(text):
 
 
 def is_checked(text):
-    return text.strip() not in ("", "-", "–", "—")
+    return text.strip() not in ("", "-", "\u2013", "\u2014")
 
 
 class Crawler:

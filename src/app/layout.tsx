@@ -31,7 +31,7 @@ const lexend = Lexend({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aksesara — Pendidikan Inklusif untuk Semua",
+    default: "Aksesara: Pendidikan Inklusif untuk Semua",
     template: "%s | Aksesara",
   },
   description:
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Aksesara",
     type: "website",
     locale: "id_ID",
-    title: "Aksesara — Pendidikan Inklusif untuk Semua",
+    title: "Aksesara: Pendidikan Inklusif untuk Semua",
     description:
       "Temukan Sekolah Luar Biasa (SLB) di seluruh Indonesia, lihat daerah tanpa SLB tercatat di data Kemendikdasmen, dan gunakan alat bantu papan bicara.",
   },

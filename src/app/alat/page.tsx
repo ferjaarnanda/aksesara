@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { PapanBicaraClient } from "@/components/PapanBicaraClient";
 
 export const metadata: Metadata = {
-  title: "Alat Bantu — Papan Bicara",
+  title: "Alat Bantu: Papan Bicara",
   description:
     "Papan bicara berbahasa Indonesia (id-ID) berbasis Web Speech API dengan tombol kategori kalimat besar, kotak teks bebas, dan pengaturan kecepatan bicara.",
   openGraph: {
-    title: "Alat Bantu — Papan Bicara | Aksesara",
+    title: "Alat Bantu: Papan Bicara | Aksesara",
     description:
       "Alat bantu komunikasi alternatif berbasis suara bahasa Indonesia dengan teks besar, kontras tinggi, dan pengaturan kecepatan.",
     type: "website",

@@ -10,11 +10,11 @@ import {
 } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Beranda — Direktori & Data Akses SLB Indonesia",
+  title: "Beranda: Direktori & Data Akses SLB Indonesia",
   description:
     "Cari Sekolah Luar Biasa (SLB) di seluruh Indonesia berdasarkan nama, NPSN, atau wilayah, serta lihat data kabupaten/kota dan kecamatan tanpa SLB tercatat.",
   openGraph: {
-    title: "Aksesara — Direktori & Data Akses SLB Indonesia",
+    title: "Aksesara: Direktori & Data Akses SLB Indonesia",
     description:
       "Cari SLB seluruh Indonesia dan telusuri wilayah tanpa SLB tercatat berdasarkan Referensi Data Kemendikdasmen.",
     type: "website",

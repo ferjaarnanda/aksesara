@@ -27,7 +27,9 @@ function isLuarNegeri(name) {
 }
 
 function cleanText(value) {
-  const s = String(value ?? "").trim();
+  const s = String(value ?? "")
+    .replace(/[\u2013\u2014]/g, "-")
+    .trim();
   if (!s || s === "-") return "";
   return s;
 }
