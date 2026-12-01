@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
@@ -306,8 +307,17 @@ function CariSekolahInner({
               Coba ubah kata kunci pencarian atau longgarkan filter provinsi,
               jenjang, dan status.
             </p>
+            <p className="mt-3 text-sm text-cream-muted">
+              Tahu sekolah yang belum tercatat?{" "}
+              <Link
+                href="/lapor"
+                className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+              >
+                Laporkan.
+              </Link>
+            </p>
             {hasActiveFilter && (
-              <div className="mt-5">
+              <div className="mt-4">
                 <button
                   type="button"
                   onClick={resetFilters}

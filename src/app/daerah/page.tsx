@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DaerahExplorer } from "@/components/DaerahExplorer";
 import { Reveal } from "@/components/Reveal";
 import {
@@ -79,6 +80,15 @@ export default function DaerahPage() {
           <p className="mt-3 text-xs text-cream-muted">
             Sumber: {meta.sumber}, diambil {meta.waktu_pengambilan}. Wilayah
             Luar Negeri dikeluarkan dari seluruh hitungan.
+          </p>
+          <p className="mt-4 text-sm text-cream-muted">
+            Tahu sekolah yang belum tercatat?{" "}
+            <Link
+              href="/lapor"
+              className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+            >
+              Laporkan di sini.
+            </Link>
           </p>
         </div>
 

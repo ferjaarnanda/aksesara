@@ -69,6 +69,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/lapor"
+                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
+                >
+                  Lapor Data Sekolah
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/tentang"
                   className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
                 >

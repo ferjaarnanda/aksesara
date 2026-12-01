@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/daerah", label: "Daerah" },
   { href: "/peta", label: "Peta" },
   { href: "/alat", label: "Alat Bantu" },
+  { href: "/lapor", label: "Lapor" },
   { href: "/tentang", label: "Tentang Data" },
 ] as const;
 
