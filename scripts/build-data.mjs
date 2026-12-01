@@ -26,6 +26,125 @@ function isLuarNegeri(name) {
   return String(name ?? "").toLowerCase().includes("luar negeri");
 }
 
+const SINGKATAN_TETAP = new Set([
+  "SLB",
+  "SLBN",
+  "SLBS",
+  "SDLB",
+  "SMPLB",
+  "SMLB",
+  "TKLB",
+  "SD",
+  "SMP",
+  "SMA",
+  "SMK",
+  "TK",
+  "PAUD",
+  "YPAC",
+  "YPPLB",
+  "RT",
+  "RW",
+  "KM",
+  "DKI",
+  "DI",
+  "DIY",
+]);
+
+const KODE_KETUNAAN_SLB = new Set([
+  "A",
+  "B",
+  "C",
+  "C1",
+  "D",
+  "D1",
+  "E",
+  "G",
+  "AB",
+  "AC",
+  "BC",
+  "BD",
+  "CD",
+  "ABC",
+  "ABD",
+  "ACD",
+  "BCD",
+  "ABCD",
+  "ABCDE",
+  "BCG",
+]);
+
+const ROMAWI_RE =
+  /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+
+function isAllCaps(text) {
+  return (
+    Boolean(text) &&
+    /[A-Z]/.test(text) &&
+    text === text.toUpperCase() &&
+    text !== text.toLowerCase()
+  );
+}
+
+function rapikanTeks(value) {
+  const text = cleanText(value);
+  if (!isAllCaps(text)) return text;
+
+  const parts = text.split(/([\s\-/.,()'"&]+)/);
+  let afterSlb = false;
+
+  for (let i = 0; i < parts.length; i += 1) {
+    const token = parts[i];
+    if (!token || !/[A-Z]/.test(token)) continue;
+
+    const nextSep = parts[i + 1] ?? "";
+    const hasTrailingDot = nextSep.startsWith(".");
+
+    if (token === "JL") {
+      parts[i] = hasTrailingDot ? "Jl" : "Jl.";
+      afterSlb = false;
+      continue;
+    }
+
+    if (token === "NO") {
+      parts[i] = hasTrailingDot ? "No" : "No.";
+      afterSlb = false;
+      continue;
+    }
+
+    if (SINGKATAN_TETAP.has(token)) {
+      afterSlb =
+        token === "SLB" ||
+        token === "SLBN" ||
+        token === "SLBS" ||
+        token === "SDLB" ||
+        token === "SMPLB" ||
+        token === "SMLB" ||
+        token === "TKLB";
+      continue;
+    }
+
+    if (afterSlb && KODE_KETUNAAN_SLB.has(token)) {
+      continue;
+    }
+
+    if (ROMAWI_RE.test(token)) {
+      afterSlb = false;
+      continue;
+    }
+
+    // Pertahankan kode blok tunggal seperti "Blok O. 05" atau huruf tunggal + angka "B1"
+    if (/^[A-Z]\d+$/.test(token)) {
+      afterSlb = false;
+      continue;
+    }
+
+    parts[i] = token[0] + token.slice(1).toLowerCase();
+    afterSlb = false;
+  }
+
+  return parts.join("");
+}
+
 function cleanText(value) {
   const s = String(value ?? "")
     .replace(/[\u2013\u2014]/g, "-")
@@ -141,8 +260,8 @@ function main() {
     const kecRow = kecMap.get(kodeKec);
 
     const provinsi = provRow?.nama ?? cleanText(detail?.provinsi);
-    const kabkota = kabRow?.nama ?? cleanText(detail?.kabupaten_kota);
-    const kecamatan = kecRow?.nama ?? cleanText(detail?.kecamatan);
+    const kabkota = rapikanTeks(kabRow?.nama ?? detail?.kabupaten_kota);
+    const kecamatan = rapikanTeks(kecRow?.nama ?? detail?.kecamatan);
 
     const coord = parseValidCoord(detail);
     const telepon = cleanLandlinePhone(detail?.telepon);
@@ -150,11 +269,11 @@ function main() {
 
     const item = {
       id: npsn,
-      nama: cleanText(row.nama),
+      nama: rapikanTeks(row.nama),
       jenjang,
       status: String(row.status ?? "").trim().toUpperCase(),
-      alamat: cleanText(row.alamat),
-      kelurahan: cleanText(row.kelurahan),
+      alamat: rapikanTeks(row.alamat),
+      kelurahan: rapikanTeks(row.kelurahan),
       kecamatan,
       kabkota,
       provinsi,
@@ -209,7 +328,7 @@ function main() {
         const count = sekolahPerKec.get(k.kode)?.size ?? 0;
         return count === 0;
       })
-      .map((k) => k.nama)
+      .map((k) => rapikanTeks(k.nama))
       .sort((a, b) => a.localeCompare(b, "id"));
 
     const jumlahSekolah = sekolahPerKab.get(kode)?.size ?? 0;
@@ -217,7 +336,7 @@ function main() {
 
     kabkotaList.push({
       kode,
-      nama: kab.nama,
+      nama: rapikanTeks(kab.nama),
       kode_provinsi: kab.kode_induk,
       provinsi: prov?.nama ?? kab.kode_induk,
       jumlah_sekolah: jumlahSekolah,
