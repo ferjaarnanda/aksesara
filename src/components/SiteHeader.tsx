@@ -16,12 +16,128 @@ const NAV_ITEMS = [
   { href: "/tentang", label: "Tentang Data" },
 ] as const;
 
+const NAV_INDICATOR_BASE_W = 80;
+const NAV_INDICATOR_BASE_H = 44;
+
+interface NavBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const navWrapRef = useRef<HTMLElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const navItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const cachedBoxesRef = useRef<(NavBox | null)[]>([]);
+  const hoveredIndexRef = useRef<number | null>(null);
+
+  const activeIndex = NAV_ITEMS.findIndex((item) =>
+    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+  );
+
+  const applyIndicator = useCallback((index: number | null) => {
+    const indicator = indicatorRef.current;
+    const wrap = navWrapRef.current;
+    if (!indicator || !wrap) return;
+
+    if (index === null || index < 0) {
+      indicator.style.opacity = "0";
+      wrap.setAttribute("data-indicator-active", "false");
+      return;
+    }
+
+    const box = cachedBoxesRef.current[index];
+    if (!box || box.w === 0) {
+      indicator.style.opacity = "0";
+      wrap.setAttribute("data-indicator-active", "false");
+      return;
+    }
+
+    const sx = box.w / NAV_INDICATOR_BASE_W;
+    const sy = box.h / NAV_INDICATOR_BASE_H;
+    indicator.style.transform = `translate3d(${box.x}px, ${box.y}px, 0) scaleX(${sx}) scaleY(${sy})`;
+    indicator.style.opacity = "1";
+    wrap.setAttribute("data-indicator-active", "true");
+  }, []);
+
+  const measureNavBoxes = useCallback(() => {
+    const wrap = navWrapRef.current;
+    if (!wrap) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    if (wrapRect.width === 0) return;
+
+    cachedBoxesRef.current = NAV_ITEMS.map((_, idx) => {
+      const el = navItemRefs.current[idx];
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        x: r.left - wrapRect.left,
+        y: r.top - wrapRect.top,
+        w: r.width,
+        h: r.height,
+      };
+    });
+
+    const target =
+      hoveredIndexRef.current !== null
+        ? hoveredIndexRef.current
+        : activeIndex >= 0
+          ? activeIndex
+          : null;
+    applyIndicator(target);
+  }, [activeIndex, applyIndicator]);
+
+  // Ukur posisi menu sekali saat mount, saat resize, atau saat ukuran huruf/font aksesibel berubah
+  useEffect(() => {
+    const wrap = navWrapRef.current;
+    const indicator = indicatorRef.current;
+    if (!wrap || !indicator) return;
+
+    measureNavBoxes();
+    const rafId = requestAnimationFrame(() => {
+      indicator.setAttribute("data-ready", "true");
+    });
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => measureNavBoxes());
+      ro.observe(wrap);
+    }
+
+    let mo: MutationObserver | null = null;
+    if (typeof MutationObserver !== "undefined") {
+      mo = new MutationObserver(() => measureNavBoxes());
+      mo.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: [
+          "data-a11y-text",
+          "data-a11y-font",
+          "data-a11y-spacing",
+        ],
+      });
+    }
+
+    document.fonts?.ready.then(() => measureNavBoxes()).catch(() => {});
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      mo?.disconnect();
+    };
+  }, [measureNavBoxes]);
+
+  // Pindahkan indikator ke item aktif saat rute berganti
+  useEffect(() => {
+    hoveredIndexRef.current = null;
+    applyIndicator(activeIndex >= 0 ? activeIndex : null);
+  }, [activeIndex, applyIndicator]);
 
   const closeMenu = useCallback((returnFocus = false) => {
     setMenuOpen(false);
@@ -119,23 +235,56 @@ export function SiteHeader() {
               />
             </Link>
 
-            {/* Tengah: navigasi utama desktop */}
-            <nav aria-label="Navigasi utama" className="hidden lg:block">
+            {/* Tengah: navigasi utama desktop dengan indikator glow pill berpindah via transform */}
+            <nav
+              ref={navWrapRef}
+              aria-label="Navigasi utama"
+              data-indicator-active="false"
+              className="site-nav-wrap hidden lg:block"
+              onMouseLeave={() => {
+                hoveredIndexRef.current = null;
+                applyIndicator(activeIndex >= 0 ? activeIndex : null);
+              }}
+              onBlur={(event) => {
+                if (
+                  !navWrapRef.current?.contains(
+                    event.relatedTarget as Node | null
+                  )
+                ) {
+                  hoveredIndexRef.current = null;
+                  applyIndicator(activeIndex >= 0 ? activeIndex : null);
+                }
+              }}
+            >
+              <span
+                ref={indicatorRef}
+                aria-hidden="true"
+                data-ready="false"
+                className="site-nav-indicator"
+              />
               <ul className="flex items-center gap-1">
-                {NAV_ITEMS.map((item) => {
-                  const isActive =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive = idx === activeIndex;
                   return (
                     <li key={item.href}>
                       <Link
+                        ref={(el) => {
+                          navItemRefs.current[idx] = el;
+                        }}
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
-                        className={`inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                        onMouseEnter={() => {
+                          hoveredIndexRef.current = idx;
+                          applyIndicator(idx);
+                        }}
+                        onFocus={() => {
+                          hoveredIndexRef.current = idx;
+                          applyIndicator(idx);
+                        }}
+                        className={`site-nav-link inline-flex min-h-11 items-center px-4 py-2 text-sm font-medium ${
                           isActive
-                            ? "font-semibold text-cream underline decoration-warm decoration-2 underline-offset-8"
-                            : "text-cream-muted hover:text-cream hover:underline hover:decoration-warm hover:underline-offset-8"
+                            ? "font-semibold text-cream"
+                            : "text-cream-muted hover:text-cream"
                         }`}
                       >
                         {item.label}
@@ -193,15 +342,15 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => closeMenu(false)}
-                      className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-base transition-colors ${
+                      className={`site-nav-mobile-link flex min-h-11 items-center justify-between px-4 py-2.5 text-base ${
                         isActive
-                          ? "border-l-2 border-warm bg-cream/10 font-semibold text-cream"
-                          : "text-cream hover:bg-cream/10"
+                          ? "font-semibold text-cream"
+                          : "text-cream"
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="text-xs text-cream-muted" aria-hidden="true">
+                        <span className="text-xs text-sand" aria-hidden="true">
                           Aktif
                         </span>
                       )}
