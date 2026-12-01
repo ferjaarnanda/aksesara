@@ -431,7 +431,7 @@ function main() {
       "Data mencakup Sekolah Luar Biasa (SLB) di seluruh Indonesia (tidak termasuk wilayah Luar Negeri). Sekolah inklusi reguler tidak termasuk dalam data ini.",
   };
 
-  // Validasi keras sesuai BRIEF.md
+  // Validasi kewajaran hasil pengolahan data
   const expectedTotalSekolah = 2449 - luarNegeriSekolahCount;
   if (totalSekolah !== expectedTotalSekolah) {
     throw new Error(

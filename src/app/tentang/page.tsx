@@ -13,11 +13,11 @@ import { REPO_LABEL, REPO_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Tentang Data & Metode",
   description:
-    "Sumber data, metode penghitungan NPSN unik, batas data Kemendikdasmen, kelengkapan koordinat, dasar proyek SDG 4, dan kredit aset Aksesara.",
+    "Sumber data, metode penghitungan NPSN unik, batas data Kemendikdasmen, kelengkapan koordinat, latar pembuatan Aksesara, dan kredit aset.",
   openGraph: {
     title: "Tentang Data & Metode | Aksesara",
     description:
-      "Penjelasan metode penghitungan NPSN unik vs total program, cakupan koordinat, batasan data Kemendikdasmen, dan kredit aset Aksesara.",
+      "Penjelasan metode penghitungan NPSN unik dibanding total program, cakupan koordinat, batasan data Kemendikdasmen, dan kredit aset Aksesara.",
     type: "website",
     locale: "id_ID",
   },
@@ -32,16 +32,13 @@ export default function TentangPage() {
       {/* Header halaman dalam panel kaca */}
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
-            Transparansi &amp; Metodologi
-          </span>
-          <h1 className="mt-4 text-3xl text-cream sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl text-cream sm:text-4xl lg:text-5xl">
             Tentang data dan metode
           </h1>
           <p className="mt-4 max-w-[60ch] text-base text-cream-muted">
-            Seluruh angka pada Aksesara dihitung langsung dari data resmi saat
-            proses build, tanpa data rekaan. Halaman ini menjelaskan sumber,
-            cara hitung, batasan data, dan kredit aset yang digunakan.
+            Semua angka di Aksesara dihitung langsung dari data resmi saat
+            proses build, tanpa data rekaan. Bagian di bawah menjelaskan sumber,
+            cara hitung, batas data, dan kredit aset.
           </p>
         </div>
       </header>
@@ -168,21 +165,18 @@ export default function TentangPage() {
             className="glass flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:p-9"
           >
             <div>
-              <span className="inline-flex items-center rounded-full bg-badge px-3 py-1 text-xs font-semibold text-cream uppercase">
-                SDG 4
-              </span>
-              <h2 id="dasar-proyek" className="mt-4 text-2xl text-cream sm:text-3xl">
-                Dasar proyek
+              <h2 id="dasar-proyek" className="text-2xl text-cream sm:text-3xl">
+                Mengapa situs ini dibuat
               </h2>
               <p className="mt-3 text-base text-cream-muted">
-                Aksesara dikembangkan dalam rangka mendukung{" "}
-                <strong className="text-cream">
-                  Tujuan Pembangunan Berkelanjutan 4 (SDG 4: Pendidikan
-                  Berkualitas)
-                </strong>
-                , dengan fokus pada minimnya akses informasi dan ketersediaan
-                pendidikan inklusif bagi anak berkebutuhan khusus (ABK) di
-                Indonesia.
+                Tidak semua kabupaten/kota maupun kecamatan di Indonesia punya
+                SLB tercatat, dan wilayah yang belum terjangkau sulit dilihat
+                dari daftar per halaman di portal referensi.
+              </p>
+              <p className="mt-3 text-base text-cream-muted">
+                Aksesara mengumpulkan catatan SLB tersebut ke dalam satu tempat
+                pencarian yang ringan agar orang tua, guru, dan warga bisa
+                melihat sekolah yang ada di daerahnya beserta celah sebarannya.
               </p>
             </div>
           </section>

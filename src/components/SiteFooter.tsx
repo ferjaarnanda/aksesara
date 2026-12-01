@@ -128,11 +128,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-glass-border pt-5 text-xs text-cream-muted">
-          <p>
-            Aksesara: mendukung SDG 4 (Pendidikan Berkualitas dan Inklusif).
-          </p>
-        </div>
       </div>
     </footer>
   );

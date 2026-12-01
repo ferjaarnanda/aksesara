@@ -2,7 +2,7 @@
 
 **Pendidikan inklusif untuk semua.**
 
-Aksesara adalah situs direktori, pemetaan sebaran, dan alat bantu aksesibilitas untuk Sekolah Luar Biasa (SLB) di seluruh Indonesia. Proyek ini disusun untuk mendukung **SDG 4 (Pendidikan Berkualitas)** dengan fokus pada subtema **minimnya akses pendidikan inklusif bagi anak berkebutuhan khusus (ABK)**.
+Aksesara adalah situs direktori, peta sebaran, dan papan bicara untuk Sekolah Luar Biasa (SLB) di seluruh Indonesia. Situs ini dibuat karena tidak semua daerah memiliki SLB tercatat dan wilayah yang belum terjangkau sulit dilihat secara menyeluruh.
 
 - **Repositori:** [github.com/ferjaarnanda/aksesara](https://github.com/ferjaarnanda/aksesara)
 - **Situs live:** *(Akan ditambahkan setelah proses deploy; saat ini berjalan lokal melalui Next.js).*
@@ -32,7 +32,7 @@ Seluruh fitur berikut sudah tersedia dan berfungsi di kode saat ini:
 - **Peta Sebaran SLB (`/peta`)**: Peta interaktif berbasis MapLibre GL JS dan tile vektor OpenFreeMap (`https://tiles.openfreemap.org/styles/liberty`) yang dimuat lazy di sisi klien. Menampilkan 2.001 titik SLB berkoordinat valid dalam bentuk klaster, pencarian fokus wilayah berdasarkan bounding box nyata dari titik sekolah, panel informasi dan legenda di sisi kanan (bawah peta di ponsel) beserta tautan ke Referensi Data Kemendikdasmen, kontrol zoom keyboard, penanganan saat gagal memuat/offline, serta tombol **"Tampilkan sebagai daftar"** sebagai alternatif non-visual untuk pembaca layar.
 - **Daerah Belum Terjangkau (`/daerah`)**: Tabel kabupaten/kota tanpa SLB tercatat di data Kemendikdasmen per provinsi serta penjelajah interaktif untuk melihat daftar kecamatan tanpa SLB tercatat pada setiap kabupaten/kota.
 - **Alat Bantu: Papan Bicara (`/alat`)**: Papan komunikasi berbahasa Indonesia berbasis Web Speech API (`speechSynthesis`, `lang: id-ID`) dengan 5 kategori kalimat siap pakai (*Sapaan*, *Kebutuhan*, *Perasaan*, *Bertanya*, *Belajar & Sekolah*), kotak teks bebas, pengaturan kecepatan (`0,75x`, `1x`, `1,25x`), tombol berhenti, serta deteksi ketersediaan suara bahasa Indonesia di perangkat.
-- **Tentang Data & Metode (`/tentang`)**: Penjelasan sumber data, metode hitung NPSN unik vs total program, batasan cakupan data, kelengkapan koordinat, dasar SDG 4, dan kredit aset.
+- **Tentang Data & Metode (`/tentang`)**: Penjelasan sumber data, metode hitung NPSN unik dibanding total program, batasan cakupan data, kelengkapan koordinat, dan kredit aset.
 - **Lapor Data Sekolah (`/lapor` dan `POST /api/lapor`)**: Formulir bagi warga untuk melaporkan SLB atau sekolah inklusi yang belum tercatat maupun data sekolah yang keliru, disimpan ke Postgres di Neon untuk ditinjau secara manual oleh pembuat situs (tidak dipublikasikan otomatis ke publik).
 - **Panel Mode Aksesibel (tersedia di semua halaman)**: Pengaturan ukuran huruf (3 tingkat), mode kontras tinggi, font ramah disleksia (`Lexend`), jarak baris longgar, serta tombol **"Baca halaman ini"** (dengan jeda/lanjutkan dan berhenti) yang membacakan konten utama (`<main>`) tanpa mengulang menu navigasi. Preferensi disimpan di `localStorage` dan diterapkan sebelum render agar tidak berkedip.
 - **Halaman 404 khusus (`not-found.tsx`)**: Tampilan konsisten dengan tautan langsung ke Cari SLB dan Beranda.
