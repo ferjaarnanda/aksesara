@@ -270,11 +270,10 @@ export default function PetaMapClient({
 
     mapRef.current = map;
 
+    // Kontrol atribusi bawaan MapLibre (tanpa customAttribution agar tidak ganda dengan sumber OpenFreeMap)
     map.addControl(
       new maplibregl.AttributionControl({
         compact: false,
-        customAttribution:
-          '<a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>, Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       }),
       "bottom-right"
     );
@@ -291,6 +290,7 @@ export default function PetaMapClient({
       styleLoaded = true;
       setMapReady(true);
       setMapError(null);
+      map.resize();
       map.fitBounds(INDONESIA_BOUNDS, {
         padding: 32,
         duration: 0,
@@ -308,7 +308,17 @@ export default function PetaMapClient({
       }
     });
 
+    // Pastikan kanvas peta selalu mengisi penuh kontainernya tanpa celah kosong
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(() => {
+        map.resize();
+      });
+      resizeObserver.observe(container);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       map.remove();
       mapRef.current = null;
       setMapReady(false);
@@ -352,7 +362,7 @@ export default function PetaMapClient({
       clusterRadius: 40,
     });
 
-    // Lingkaran klaster cokelat hangat #6B4A3A dengan outline krem 2px
+    // Lingkaran klaster cokelat hangat #6B4A3A dengan outline krem tipis 1.2px
     map.addLayer({
       id: "clusters",
       type: "circle",
@@ -369,7 +379,7 @@ export default function PetaMapClient({
           100,
           27,
         ],
-        "circle-stroke-width": 2,
+        "circle-stroke-width": 1.2,
         "circle-stroke-color": "#F4EDE0",
       },
     });
@@ -390,7 +400,7 @@ export default function PetaMapClient({
       },
     });
 
-    // Titik tunggal: lingkaran kecil cokelat #6B4A3A dengan outline krem 2px
+    // Titik tunggal: lingkaran kecil cokelat #6B4A3A dengan outline krem tipis 1.2px
     map.addLayer({
       id: "unclustered-point",
       type: "circle",
@@ -399,7 +409,7 @@ export default function PetaMapClient({
       paint: {
         "circle-color": "#6B4A3A",
         "circle-radius": 7,
-        "circle-stroke-width": 2,
+        "circle-stroke-width": 1.2,
         "circle-stroke-color": "#F4EDE0",
       },
     });
@@ -676,16 +686,16 @@ export default function PetaMapClient({
         </div>
       </section>
 
-      {/* Panel kaca utama: peta di kiri, panel informasi & legenda di kanan (di bawah peta pada HP) */}
+      {/* Panel kaca utama: peta di kiri, panel informasi & keterangan di kanan (di bawah peta pada HP) */}
       <section aria-label="Peta interaktif dan informasi SLB" className="glass p-4 sm:p-5 lg:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-6">
-          {/* Kanvas Peta (fleksibel di kiri pada desktop) */}
-          <div className="aksesara-map relative min-w-0 flex-1 overflow-hidden rounded-[20px] border border-glass-border bg-[#e8e3d9]">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
+          {/* Kanvas Peta dengan tinggi pasti agar selalu penuh tanpa celah kosong */}
+          <div className="aksesara-map relative h-[clamp(420px,68svh,720px)] min-w-0 w-full flex-1 overflow-hidden rounded-[20px] border border-glass-border bg-bg-base">
             <div
               ref={mapContainerRef}
               role="application"
               aria-label="Peta sebaran Sekolah Luar Biasa Indonesia. Gunakan tombol panah untuk menggeser atau gunakan tombol Tampilkan sebagai daftar untuk akses teks penuh."
-              className="min-h-[60svh] h-[62svh] w-full lg:h-[68svh]"
+              className="h-full w-full"
             />
 
             {/* Overlay pesan bila gagal memuat peta (offline / tanpa WebGL) */}
@@ -723,8 +733,8 @@ export default function PetaMapClient({
           <aside
             ref={infoPanelRef}
             tabIndex={-1}
-            aria-label="Informasi sekolah dan legenda peta"
-            className="glass-lite flex w-full flex-col justify-between gap-6 p-5 outline-none sm:p-6 lg:w-[340px] lg:shrink-0"
+            aria-label="Informasi sekolah dan keterangan peta"
+            className="glass-lite flex w-full flex-col justify-between gap-6 p-5 outline-none sm:p-6 lg:min-h-[clamp(420px,68svh,720px)] lg:w-[340px] lg:shrink-0"
           >
             {selectedSchool ? (
               <div className="space-y-4">
@@ -841,52 +851,61 @@ export default function PetaMapClient({
               </div>
             )}
 
-            {/* Legenda singkat */}
+            {/* Keterangan peta singkat dengan bahasa sederhana */}
             <div className="border-t border-glass-border pt-4">
               <h3 className="font-sans text-xs font-bold tracking-wider text-sand uppercase">
-                Legenda peta
+                Keterangan peta
               </h3>
               <ul className="mt-3 space-y-3 text-xs text-cream-muted">
                 <li className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#F4EDE0] bg-[#6B4A3A] text-[10px] font-bold text-[#F4EDE0]"
+                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#F4EDE0] bg-[#6B4A3A] text-[10px] font-bold text-[#F4EDE0]"
                   >
                     12
                   </span>
                   <span>
-                    Lingkaran bernomor: gabungan beberapa SLB yang berdekatan.
-                    Angka = jumlah SLB. Klik untuk memperbesar.
+                    Lingkaran berangka: banyak SLB di satu area. Angkanya adalah
+                    jumlah SLB. Klik untuk melihat lebih dekat.
                   </span>
                 </li>
-                <li className="flex items-center gap-3">
+                <li className="flex items-start gap-3">
                   <span
                     aria-hidden="true"
-                    className="inline-flex h-4 w-4 shrink-0 rounded-full border-2 border-[#F4EDE0] bg-[#6B4A3A] ml-1 mr-1"
+                    className="mt-0.5 ml-1 mr-1 inline-flex h-4 w-4 shrink-0 rounded-full border border-[#F4EDE0] bg-[#6B4A3A]"
                   />
-                  <span>Titik kecil: satu SLB.</span>
+                  <span>
+                    Titik kecil: satu SLB. Klik untuk melihat detailnya.
+                  </span>
                 </li>
               </ul>
             </div>
           </aside>
         </div>
 
-        {/* Satu kalimat catatan singkat di bawah peta tanpa mengulang atribusi */}
-        <p className="mt-4 px-1 text-sm text-cream-muted">
-          Sebanyak{" "}
-          <strong className="text-cream">
-            {idNumber.format(sekolahTanpaKoordinat)} sekolah
-          </strong>{" "}
-          belum punya koordinat di data sehingga tidak tampil di peta, tetapi
-          tetap tersedia di{" "}
+        {/* Catatan koordinat + tombol pill ke /lapor?jenis=data_keliru */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+          <p className="text-sm text-cream-muted">
+            <strong className="text-cream">
+              {idNumber.format(sekolahTanpaKoordinat)} sekolah
+            </strong>{" "}
+            belum punya koordinat di data, jadi tidak muncul di peta, tetapi
+            tetap ada di{" "}
+            <Link
+              href="/cari"
+              className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
+            >
+              Cari SLB
+            </Link>
+            .
+          </p>
           <Link
-            href="/cari"
-            className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
+            href="/lapor?jenis=data_keliru"
+            className="btn-glass-pill shrink-0 text-xs"
           >
-            Cari SLB
+            Laporkan lokasi sekolah
           </Link>
-          .
-        </p>
+        </div>
       </section>
 
       {/* Alternatif non-visual untuk pembaca layar: daftar teks sekolah */}

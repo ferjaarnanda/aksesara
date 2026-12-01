@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import {
+  ALLOWED_JENIS,
   JENIS_LAPORAN_LIST,
+  sanitizeField,
   validateLaporInput,
   type JenisLaporan,
   type LaporFieldErrors,
@@ -39,7 +42,28 @@ const INITIAL_STATE: FormState = {
 };
 
 export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
-  const [form, setForm] = useState<FormState>(INITIAL_STATE);
+  const searchParams = useSearchParams();
+
+  // Baca parameter URL (jenis, npsn, nama) hanya untuk mengisi awal kolom secara aman
+  const [form, setForm] = useState<FormState>(() => {
+    const rawJenis = sanitizeField(searchParams.get("jenis") ?? "");
+    const jenis: JenisLaporan = ALLOWED_JENIS.has(rawJenis)
+      ? (rawJenis as JenisLaporan)
+      : INITIAL_STATE.jenis as JenisLaporan;
+
+    const rawNpsn = searchParams.get("npsn") ?? "";
+    const npsn = rawNpsn.replace(/\D/g, "").slice(0, 8);
+
+    const rawNama = searchParams.get("nama") ?? "";
+    const nama_sekolah = sanitizeField(rawNama).slice(0, 150);
+
+    return {
+      ...INITIAL_STATE,
+      jenis,
+      npsn,
+      nama_sekolah,
+    };
+  });
   const [errors, setErrors] = useState<LaporFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);

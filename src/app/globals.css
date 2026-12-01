@@ -544,18 +544,21 @@ html[data-a11y-font="dyslexia"] textarea {
 }
 
 .aksesara-map .maplibregl-ctrl-attrib {
-  background-color: rgba(42, 29, 21, 0.86);
-  color: rgba(244, 237, 224, 0.9);
-  border-top-left-radius: 12px;
+  background-color: rgba(244, 237, 224, 0.92);
+  color: #2b3238;
+  border-top-left-radius: 10px;
   font-size: 11px;
+  line-height: 1.35;
 }
 
 .aksesara-map .maplibregl-ctrl-attrib a {
-  color: #f4ede0;
+  color: #2b3238;
+  text-decoration: underline;
 }
 
 .aksesara-map .maplibregl-ctrl-attrib-button {
   background-color: rgba(244, 237, 224, 0.92);
+  color: #2b3238;
 }
 
 html[data-a11y-contrast="high"] a {

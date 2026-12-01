@@ -557,9 +557,17 @@ export function CariSekolahClient({
                           <ArrowCircleIcon />
                         </a>
                       ) : (
-                        <span className="inline-flex min-h-11 items-center rounded-full border border-glass-border px-3.5 text-xs text-cream-muted">
-                          Lokasi belum tersedia di data
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="inline-flex min-h-11 items-center rounded-full border border-glass-border px-3.5 text-xs text-cream-muted">
+                            Lokasi belum tersedia di data
+                          </span>
+                          <Link
+                            href={`/lapor?jenis=data_keliru&npsn=${encodeURIComponent(item.id)}&nama=${encodeURIComponent(item.nama)}`}
+                            className="inline-flex min-h-11 items-center text-xs font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                          >
+                            Laporkan lokasi
+                          </Link>
+                        </div>
                       )}
 
                       {item.telepon && (

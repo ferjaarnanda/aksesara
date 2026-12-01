@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { LaporFormClient } from "@/components/LaporFormClient";
 import { getKabkota } from "@/lib/data";
 
@@ -40,7 +41,15 @@ export default function LaporPage() {
         </div>
       </header>
 
-      <LaporFormClient provinsiList={provinsiList} />
+      <Suspense
+        fallback={
+          <div className="glass p-6 text-sm text-cream-muted">
+            Menyiapkan formulir laporan sekolah...
+          </div>
+        }
+      >
+        <LaporFormClient provinsiList={provinsiList} />
+      </Suspense>
 
       <noscript>
         <div className="glass p-6 text-sm text-cream">
