@@ -2,12 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { LOGO_VARIAN, REPO_LABEL, REPO_URL } from "@/lib/site";
 
+const FOOTER_COL_1 = [
+  { href: "/cari", label: "Cari SLB" },
+  { href: "/peta", label: "Peta Sebaran" },
+  { href: "/daerah", label: "Daerah Tanpa SLB" },
+] as const;
+
+const FOOTER_COL_2 = [
+  { href: "/alat", label: "Papan Bicara" },
+  { href: "/lapor", label: "Lapor Data" },
+  { href: "/tentang", label: "Tentang Data" },
+] as const;
+
 export function SiteFooter() {
   return (
-    <footer className="glass-footer relative z-10 mt-16 w-full sm:mt-20">
-      <div className="site-container pt-10 pb-24 sm:pt-12 sm:pb-16">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+    <footer className="glass-footer relative z-10 mt-14 w-full sm:mt-16">
+      <div className="site-container pt-7 pb-20 sm:pt-8 sm:pb-16 lg:pb-10">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Kiri: plakat logo dan dua kalimat deskripsi */}
+          <div className="lg:col-span-4">
             <Link
               href="/"
               className={
@@ -15,7 +28,7 @@ export function SiteFooter() {
                   ? "inline-flex h-12 items-center justify-center transition-opacity hover:opacity-90"
                   : "inline-flex h-12 items-center justify-center rounded-full bg-[#F4EDE0] px-[14px] py-[6px] transition-opacity hover:opacity-95"
               }
-              aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
+              aria-label="Aksesara: kembali ke beranda"
             >
               <Image
                 src={
@@ -23,7 +36,7 @@ export function SiteFooter() {
                     ? "/logo/aksesara-lockup-light.svg"
                     : "/logo/aksesara-lockup-hd.svg"
                 }
-                alt="Aksesara, pendidikan inklusif untuk semua"
+                alt="Aksesara"
                 width={2232}
                 height={680}
                 unoptimized
@@ -34,78 +47,55 @@ export function SiteFooter() {
                 }
               />
             </Link>
-            <p className="mt-4 max-w-md text-sm text-cream-muted">
-              Aksesara membantu orang tua dan guru menemukan Sekolah Luar Biasa
-              (SLB) di seluruh Indonesia serta memetakan daerah yang belum
-              tercatat memiliki SLB. Tersedia pula alat bantu aksesibilitas yang
-              langsung dipakai di peramban.
+            <p className="mt-3 max-w-sm text-sm text-cream-muted">
+              Direktori dan peta sebaran Sekolah Luar Biasa (SLB) di Indonesia
+              berdasarkan data Kemendikdasmen. Tersedia pula papan bicara bahasa
+              Indonesia yang langsung dipakai di peramban.
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          {/* Tengah: dua kolom tautan halaman (3 dan 3) */}
+          <div className="lg:col-span-4">
             <h2 className="font-sans text-xs font-bold tracking-widest text-sand uppercase">
               Halaman
             </h2>
-            <ul className="mt-3 space-y-0.5 text-sm">
-              <li>
-                <Link
-                  href="/cari"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Cari Sekolah (SLB)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/peta"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Peta Sebaran SLB
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/daerah"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Daerah Belum Terjangkau
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/alat"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Alat Bantu
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/lapor"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Lapor Data Sekolah
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tentang"
-                  className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:text-sand hover:underline"
-                >
-                  Tentang Data
-                </Link>
-              </li>
-            </ul>
+            <div className="mt-2 grid grid-cols-2 gap-x-6 text-sm">
+              <ul>
+                {FOOTER_COL_1.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:underline hover:decoration-warm"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul>
+                {FOOTER_COL_2.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center text-cream underline-offset-4 hover:underline hover:decoration-warm"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="lg:col-span-4">
+          {/* Kanan: sumber data dan kredit */}
+          <div className="lg:col-span-4 lg:pr-12">
             <h2 className="font-sans text-xs font-bold tracking-widest text-sand uppercase">
               Sumber Data &amp; Kredit
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-cream-muted">
+            <ul className="mt-2.5 space-y-1.5 text-xs text-cream-muted">
               <li>
                 <strong className="text-cream">Data:</strong> Referensi Data
-                Kemendikdasmen, November 2026 (tidak mencakup sekolah inklusi
+                Kemendikdasmen, November 2026 (belum mencakup sekolah inklusi
                 reguler).
               </li>
               <li>
@@ -119,7 +109,7 @@ export function SiteFooter() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-cream underline underline-offset-4 hover:text-sand"
+                  className="inline-flex min-h-11 items-center text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                 >
                   {REPO_LABEL}
                 </a>
@@ -127,7 +117,6 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-
       </div>
     </footer>
   );
