@@ -4,7 +4,7 @@
   color-scheme: dark;
   --bg-base: #1e140e;
   --text-primary: #f4ede0;
-  --text-secondary: rgba(244, 237, 224, 0.88);
+  --text-secondary: rgba(244, 237, 224, 0.92);
   --btn-bg: #f4ede0;
   --btn-bg-hover: #fff9ee;
   --btn-ink: #1e140e;
@@ -14,12 +14,13 @@
   --accent-badge: #6b6a36;
   --focus-ring: #daccb7;
 
-  /* Kaca cokelat asap hangat & scrim ringan */
-  --glass-bg: rgba(42, 29, 21, 0.62);
-  --glass-header-bg: rgba(42, 29, 21, 0.78);
+  /* Kaca cokelat asap hangat lebih transparan dengan backdrop brightness */
+  --glass-bg: rgba(42, 29, 21, 0.34);
+  --glass-header-bg: rgba(42, 29, 21, 0.42);
+  --glass-header-scrolled-bg: rgba(42, 29, 21, 0.58);
   --glass-bg-fallback: rgba(30, 20, 14, 0.92);
-  --glass-lite-bg: rgba(42, 29, 21, 0.74);
-  --glass-border: rgba(244, 237, 224, 0.2);
+  --glass-lite-bg: rgba(42, 29, 21, 0.66);
+  --glass-border: rgba(244, 237, 224, 0.22);
   --glass-border-strong: rgba(199, 178, 157, 0.42);
   --glass-hover-bg: rgba(58, 40, 29, 0.82);
   --glass-shadow: 0 12px 32px rgba(14, 9, 6, 0.26);
@@ -48,6 +49,7 @@ html[data-a11y-contrast="high"] {
 
   --glass-bg: rgba(20, 16, 13, 0.96);
   --glass-header-bg: #14100d;
+  --glass-header-scrolled-bg: #14100d;
   --glass-bg-fallback: #14100d;
   --glass-lite-bg: #14100d;
   --glass-border: rgba(255, 255, 255, 0.78);
@@ -204,11 +206,11 @@ html[data-a11y-font="dyslexia"] textarea {
     text-shadow: 0 1px 14px rgba(30, 20, 14, 0.55);
   }
 
-  /* Komponen kaca cokelat asap hangat */
+  /* Komponen kaca cokelat asap hangat lebih transparan */
   .glass {
     background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(20px) saturate(130%);
-    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
+    backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
     border: 1px solid var(--glass-border);
     border-radius: 24px;
     box-shadow: var(--glass-shadow);
@@ -216,19 +218,19 @@ html[data-a11y-font="dyslexia"] textarea {
 
   .glass-pill {
     background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(20px) saturate(130%);
-    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
+    backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
     border: 1px solid var(--glass-border);
     border-radius: 9999px;
     box-shadow: var(--glass-shadow);
   }
 
-  /* Header pill lebih pekat dan blur lebih kuat agar konten scroll di belakang tidak tembus */
+  /* Header kaca dengan blur dan brightness agar konten scroll di belakang tetap terbaca */
   .glass-header {
     background-color: var(--glass-header-bg);
-    -webkit-backdrop-filter: blur(24px) saturate(130%);
-    backdrop-filter: blur(24px) saturate(130%);
-    border: 1px solid rgba(244, 237, 224, 0.22);
+    -webkit-backdrop-filter: blur(24px) brightness(0.6) saturate(1.2);
+    backdrop-filter: blur(24px) brightness(0.6) saturate(1.2);
+    border: 1px solid var(--glass-border);
     border-radius: 9999px;
     box-shadow: var(--glass-shadow);
   }
@@ -243,8 +245,8 @@ html[data-a11y-font="dyslexia"] textarea {
   /* Footer kaca menempel penuh di dasar layar (edge-to-edge, hanya sudut atas membulat) */
   .glass-footer {
     background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(20px) saturate(130%);
-    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
+    backdrop-filter: blur(22px) brightness(0.6) saturate(1.2);
     border-top: 1px solid var(--glass-border);
     border-top-left-radius: 28px;
     border-top-right-radius: 28px;
