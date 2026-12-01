@@ -19,6 +19,7 @@ type TextSize = "normal" | "large" | "xlarge";
 type ContrastMode = "default" | "high";
 type FontMode = "default" | "dyslexia";
 type SpacingMode = "default" | "relaxed";
+type MotionMode = "default" | "reduce";
 type ReaderState = "idle" | "reading" | "paused";
 
 interface A11yPrefs {
@@ -26,6 +27,7 @@ interface A11yPrefs {
   contrast: ContrastMode;
   font: FontMode;
   spacing: SpacingMode;
+  motion: MotionMode;
 }
 
 const STORAGE_KEY = "aksesara_a11y";
@@ -36,6 +38,7 @@ const DEFAULT_PREFS: A11yPrefs = {
   contrast: "default",
   font: "default",
   spacing: "default",
+  motion: "default",
 };
 
 let cachedRaw: string | null = null;
@@ -47,6 +50,7 @@ function applyPrefsToDocument(prefs: A11yPrefs) {
   root.setAttribute("data-a11y-contrast", prefs.contrast);
   root.setAttribute("data-a11y-font", prefs.font);
   root.setAttribute("data-a11y-spacing", prefs.spacing);
+  root.setAttribute("data-a11y-motion", prefs.motion);
 }
 
 function getClientSnapshot(): A11yPrefs {
@@ -67,11 +71,24 @@ function getClientSnapshot(): A11yPrefs {
       contrast: parsed.contrast === "high" ? "high" : "default",
       font: parsed.font === "dyslexia" ? "dyslexia" : "default",
       spacing: parsed.spacing === "relaxed" ? "relaxed" : "default",
+      motion: parsed.motion === "reduce" ? "reduce" : "default",
     };
     return cachedPrefs;
   } catch {
     return DEFAULT_PREFS;
   }
+}
+
+function subscribeSystemReducedMotion(callback: () => void) {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getSystemReducedMotion(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function getServerSnapshot(): A11yPrefs {
@@ -110,6 +127,12 @@ export function AccessibilityPanel() {
     getClientSnapshot,
     getServerSnapshot
   );
+  const systemReducedMotion = useSyncExternalStore(
+    subscribeSystemReducedMotion,
+    getSystemReducedMotion,
+    () => false
+  );
+  const motionReduced = prefs.motion === "reduce" || systemReducedMotion;
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -233,17 +256,18 @@ export function AccessibilityPanel() {
     prefs.text !== "normal" ||
     prefs.contrast !== "default" ||
     prefs.font !== "default" ||
-    prefs.spacing !== "default";
+    prefs.spacing !== "default" ||
+    prefs.motion !== "default";
 
   return (
-    <div className="fixed right-7 bottom-6 z-50 flex flex-col items-end">
+    <div className="fixed right-7 bottom-6 z-30 flex flex-col items-end">
       {open && (
         <div
           ref={panelRef}
           id="panel-mode-aksesibel"
           role="region"
           aria-label="Pengaturan mode aksesibel"
-          className="glass mb-3 max-h-[82svh] w-[min(22.5rem,calc(100vw-2rem))] overflow-y-auto p-5 text-cream"
+          className="glass mb-3 max-h-[calc(100svh-84px-96px)] w-[min(22.5rem,calc(100vw-3rem))] overflow-y-auto p-5 text-cream"
         >
           <div className="flex items-center justify-between gap-2 border-b border-glass-border pb-3">
             <h2 className="font-sans text-base font-bold text-cream">
@@ -280,10 +304,10 @@ export function AccessibilityPanel() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => updatePref("text", option.value)}
-                      className={`min-h-11 rounded-full border px-2 py-2 text-xs font-semibold transition-colors ${
+                      className={`min-h-11 rounded-xl border px-2 py-2 text-xs font-semibold transition-colors ${
                         active
                           ? "border-btn-bg bg-btn-bg text-btn-ink"
-                          : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
+                          : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong hover:bg-bg-base/75"
                       }`}
                     >
                       {active ? `✓ ${option.label}` : option.label}
@@ -317,10 +341,10 @@ export function AccessibilityPanel() {
                     prefs.contrast === "high" ? "default" : "high"
                   )
                 }
-                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.contrast === "high"
                     ? "border-btn-bg bg-btn-bg text-btn-ink"
-                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                    : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
                 }`}
               >
                 {prefs.contrast === "high" ? "✓ Aktif" : "Mati"}
@@ -351,10 +375,10 @@ export function AccessibilityPanel() {
                     prefs.font === "dyslexia" ? "default" : "dyslexia"
                   )
                 }
-                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.font === "dyslexia"
                     ? "border-btn-bg bg-btn-bg text-btn-ink"
-                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                    : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
                 }`}
               >
                 {prefs.font === "dyslexia" ? "✓ Aktif" : "Mati"}
@@ -385,13 +409,49 @@ export function AccessibilityPanel() {
                     prefs.spacing === "relaxed" ? "default" : "relaxed"
                   )
                 }
-                className={`min-h-11 min-w-22 shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`min-h-11 min-w-22 shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   prefs.spacing === "relaxed"
                     ? "border-btn-bg bg-btn-bg text-btn-ink"
-                    : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                    : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
                 }`}
               >
                 {prefs.spacing === "relaxed" ? "✓ Aktif" : "Mati"}
+              </button>
+            </div>
+
+            {/* Kurangi gerakan */}
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p
+                  id="label-a11y-motion"
+                  className="text-sm font-semibold text-cream"
+                >
+                  Kurangi gerakan
+                </p>
+                <p className="text-xs text-cream-muted">
+                  {systemReducedMotion && prefs.motion !== "reduce"
+                    ? "Aktif mengikuti pengaturan perangkat"
+                    : "Matikan animasi masuk, transisi navbar, dan efek geser"}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-labelledby="label-a11y-motion"
+                aria-checked={motionReduced}
+                onClick={() =>
+                  updatePref(
+                    "motion",
+                    prefs.motion === "reduce" ? "default" : "reduce"
+                  )
+                }
+                className={`min-h-11 min-w-22 shrink-0 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  motionReduced
+                    ? "border-btn-bg bg-btn-bg text-btn-ink"
+                    : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
+                }`}
+              >
+                {motionReduced ? "✓ Aktif" : "Mati"}
               </button>
             </div>
 
@@ -409,7 +469,7 @@ export function AccessibilityPanel() {
                   <button
                     type="button"
                     onClick={readCurrentPage}
-                    className="min-h-11 flex-1 rounded-full border border-btn-bg bg-btn-bg px-4 py-2 text-xs font-semibold text-btn-ink hover:bg-btn-hover"
+                    className="btn-action flex-1 text-xs"
                   >
                     Baca halaman ini
                   </button>
@@ -418,7 +478,7 @@ export function AccessibilityPanel() {
                     <button
                       type="button"
                       onClick={togglePauseResume}
-                      className="min-h-11 flex-1 rounded-full border border-btn-bg bg-btn-bg px-3.5 py-2 text-xs font-semibold text-btn-ink hover:bg-btn-hover"
+                      className="btn-action flex-1 text-xs"
                     >
                       {readerState === "reading" ? "Jeda" : "Lanjutkan"}
                     </button>
@@ -461,17 +521,17 @@ export function AccessibilityPanel() {
         aria-expanded={open}
         aria-controls="panel-mode-aksesibel"
         onClick={() => setOpen((prev) => !prev)}
-        className="glass-pill inline-flex min-h-12 items-center gap-2.5 px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-sand"
+        className="glass inline-flex min-h-12 items-center gap-2.5 rounded-xl px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-glass-border-strong"
       >
         <span
           aria-hidden="true"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-btn-bg text-xs font-bold text-btn-ink"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-btn-bg text-xs font-bold text-btn-ink"
         >
           Aa
         </span>
         <span>Mode Aksesibel</span>
         {(isModified || readerState !== "idle") && (
-          <span className="rounded-full bg-btn-bg px-2 py-0.5 text-xs font-bold text-btn-ink">
+          <span className="rounded-md bg-btn-bg px-2 py-0.5 text-xs font-bold text-btn-ink">
             Aktif
           </span>
         )}

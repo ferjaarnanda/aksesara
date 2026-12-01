@@ -36,7 +36,10 @@ const idNumber = new Intl.NumberFormat("id-ID");
 
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.getAttribute("data-a11y-motion") === "reduce"
+  );
 }
 
 export default function PetaMapClient({

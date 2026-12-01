@@ -112,7 +112,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not([data-a11y-motion="reduce"]) {
     scroll-behavior: smooth;
   }
 }
@@ -328,11 +328,11 @@ html[data-a11y-font="dyslexia"] textarea {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .site-header {
+    html:not([data-a11y-motion="reduce"]) .site-header {
       transition: padding-inline 320ms ease-out;
     }
 
-    .site-header-bar {
+    html:not([data-a11y-motion="reduce"]) .site-header-bar {
       transition:
         margin 320ms ease-out,
         max-width 320ms ease-out,
@@ -593,9 +593,8 @@ html[data-a11y-contrast="high"] a {
   text-decoration: underline;
 }
 
-/* Animasi masuk & scroll: opt-in ketat di dalam prefers-reduced-motion: no-preference.
-   Hanya menganimasikan opacity & transform; bila JS gagal atau reduced-motion aktif,
-   elemen tetap tampil penuh di keadaan akhirnya. */
+/* Animasi masuk & scroll: opt-in ketat di dalam prefers-reduced-motion: no-preference
+   dan nonaktif saat pengguna menyalakan "Kurangi gerakan" (data-a11y-motion="reduce"). */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes aksesara-hero-enter {
     from {
@@ -619,20 +618,20 @@ html[data-a11y-contrast="high"] a {
     }
   }
 
-  .hero-enter {
+  html:not([data-a11y-motion="reduce"]) .hero-enter {
     animation: aksesara-hero-enter 500ms ease-out var(--enter-delay, 0ms) 1 both;
   }
 
-  .cari-card-enter {
+  html:not([data-a11y-motion="reduce"]) .cari-card-enter {
     animation: aksesara-card-enter 380ms ease-out var(--card-delay, 0ms) 1 both;
   }
 
-  .reveal-item[data-reveal="hidden"] {
+  html:not([data-a11y-motion="reduce"]) .reveal-item[data-reveal="hidden"] {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
 
-  .reveal-item[data-reveal="visible"] {
+  html:not([data-a11y-motion="reduce"]) .reveal-item[data-reveal="visible"] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition:

@@ -613,7 +613,16 @@ export function CariSekolahClient({
                     disabled={currentPage <= 1}
                     onClick={() => {
                       setPage((p) => Math.max(1, p - 1));
-                      window.scrollTo({ top: 0, behavior: "smooth" });
+                      const reduced =
+                        window.matchMedia("(prefers-reduced-motion: reduce)")
+                          .matches ||
+                        document.documentElement.getAttribute(
+                          "data-a11y-motion"
+                        ) === "reduce";
+                      window.scrollTo({
+                        top: 0,
+                        behavior: reduced ? "auto" : "smooth",
+                      });
                     }}
                     className="btn-glass-pill text-sm disabled:cursor-not-allowed disabled:opacity-45"
                   >
@@ -624,7 +633,16 @@ export function CariSekolahClient({
                     disabled={currentPage >= totalPages}
                     onClick={() => {
                       setPage((p) => Math.min(totalPages, p + 1));
-                      window.scrollTo({ top: 0, behavior: "smooth" });
+                      const reduced =
+                        window.matchMedia("(prefers-reduced-motion: reduce)")
+                          .matches ||
+                        document.documentElement.getAttribute(
+                          "data-a11y-motion"
+                        ) === "reduce";
+                      window.scrollTo({
+                        top: 0,
+                        behavior: reduced ? "auto" : "smooth",
+                      });
                     }}
                     className="btn-glass-pill text-sm disabled:cursor-not-allowed disabled:opacity-45"
                   >

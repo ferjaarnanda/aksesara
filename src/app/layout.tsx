@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
 };
 
-const A11Y_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("aksesara_a11y");if(!raw)return;var p=JSON.parse(raw);var r=document.documentElement;if(p.text==="large"||p.text==="xlarge"||p.text==="normal")r.setAttribute("data-a11y-text",p.text);if(p.contrast==="high"||p.contrast==="default")r.setAttribute("data-a11y-contrast",p.contrast);if(p.font==="dyslexia"||p.font==="default")r.setAttribute("data-a11y-font",p.font);if(p.spacing==="relaxed"||p.spacing==="default")r.setAttribute("data-a11y-spacing",p.spacing);}catch(e){}})();`;
+const A11Y_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("aksesara_a11y");if(!raw)return;var p=JSON.parse(raw);var r=document.documentElement;if(p.text==="large"||p.text==="xlarge"||p.text==="normal")r.setAttribute("data-a11y-text",p.text);if(p.contrast==="high"||p.contrast==="default")r.setAttribute("data-a11y-contrast",p.contrast);if(p.font==="dyslexia"||p.font==="default")r.setAttribute("data-a11y-font",p.font);if(p.spacing==="relaxed"||p.spacing==="default")r.setAttribute("data-a11y-spacing",p.spacing);if(p.motion==="reduce"||p.motion==="default")r.setAttribute("data-a11y-motion",p.motion);}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
