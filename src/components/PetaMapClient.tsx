@@ -20,10 +20,12 @@ interface RegionOption {
   provinsi: string;
   kabkota?: string;
   count: number;
-  bounds: [number, number, number, number]; // [minLon, minLat, maxLon, maxLat]
+  bounds: [number, number, number, number];
 }
 
-const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
+// Style resmi OpenFreeMap ("liberty": peta berwarna terang kaya label, mendukung Noto Sans Bold)
+const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
+const KEMENDIKDASMEN_BASE = "https://referensi.data.kemendikdasmen.go.id";
 const INDONESIA_BOUNDS: [[number, number], [number, number]] = [
   [95.0, -11.0],
   [141.0, 6.0],
@@ -43,7 +45,7 @@ export default function PetaMapClient({
 }: PetaMapClientProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const detailCardRef = useRef<HTMLDivElement>(null);
+  const infoPanelRef = useRef<HTMLElement>(null);
 
   const [sekolahAll, setSekolahAll] = useState<SekolahItem[] | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -83,7 +85,6 @@ export default function PetaMapClient({
     };
   }, []);
 
-  // Hanya sekolah berkoordinat valid yang masuk peta
   const sekolahWithCoord = useMemo(() => {
     if (!sekolahAll) return [];
     return sekolahAll.filter(
@@ -100,7 +101,7 @@ export default function PetaMapClient({
     return map;
   }, [sekolahWithCoord]);
 
-  // Hitung daftar wilayah (provinsi & kab/kota) beserta bounding box dari titik sekolah nyata
+  // Hitung daftar provinsi dan kab/kota beserta bounding box dari titik sekolah nyata
   const regionOptions = useMemo<RegionOption[]>(() => {
     const provAcc = new Map<
       string,
@@ -118,7 +119,6 @@ export default function PetaMapClient({
     >();
 
     for (const s of sekolahWithCoord) {
-      // Provinsi
       const pKey = `prov:${s.provinsi}`;
       const existingP = provAcc.get(pKey);
       if (!existingP) {
@@ -135,7 +135,6 @@ export default function PetaMapClient({
         existingP.bounds[3] = Math.max(existingP.bounds[3], s.lat);
       }
 
-      // Kab/Kota
       const kKey = `kab:${s.provinsi}|${s.kabkota}`;
       const existingK = kabAcc.get(kKey);
       if (!existingK) {
@@ -194,7 +193,6 @@ export default function PetaMapClient({
     [regionOptions, selectedRegionKey]
   );
 
-  // Daftar sekolah untuk wilayah terpilih (dipakai alternatif teks "Tampilkan sebagai daftar")
   const schoolsInRegion = useMemo(() => {
     if (!activeRegion) return sekolahWithCoord;
     if (activeRegion.level === "provinsi") {
@@ -209,44 +207,40 @@ export default function PetaMapClient({
     );
   }, [sekolahWithCoord, activeRegion]);
 
-  // Fokuskan peta ke bounding box wilayah
-  const focusRegion = useCallback(
-    (region: RegionOption | null) => {
-      setSelectedRegionKey(region?.key ?? "");
-      setRegionQuery(region ? region.label : "");
-      setListPage(1);
+  const focusRegion = useCallback((region: RegionOption | null) => {
+    setSelectedRegionKey(region?.key ?? "");
+    setRegionQuery(region ? region.label : "");
+    setListPage(1);
 
-      const map = mapRef.current;
-      if (!map) return;
+    const map = mapRef.current;
+    if (!map) return;
 
-      const duration = prefersReducedMotion() ? 0 : 700;
-      if (!region) {
-        map.fitBounds(INDONESIA_BOUNDS, { padding: 28, duration });
-        return;
-      }
+    const duration = prefersReducedMotion() ? 0 : 650;
+    if (!region) {
+      map.fitBounds(INDONESIA_BOUNDS, { padding: 32, duration });
+      return;
+    }
 
-      const [minLon, minLat, maxLon, maxLat] = region.bounds;
-      if (
-        Math.abs(maxLon - minLon) < 0.005 &&
-        Math.abs(maxLat - minLat) < 0.005
-      ) {
-        map.easeTo({
-          center: [minLon, minLat],
-          zoom: 13,
-          duration,
-        });
-      } else {
-        map.fitBounds(
-          [
-            [minLon, minLat],
-            [maxLon, maxLat],
-          ],
-          { padding: 56, maxZoom: 13, duration }
-        );
-      }
-    },
-    []
-  );
+    const [minLon, minLat, maxLon, maxLat] = region.bounds;
+    if (
+      Math.abs(maxLon - minLon) < 0.005 &&
+      Math.abs(maxLat - minLat) < 0.005
+    ) {
+      map.easeTo({
+        center: [minLon, minLat],
+        zoom: 13,
+        duration,
+      });
+    } else {
+      map.fitBounds(
+        [
+          [minLon, minLat],
+          [maxLon, maxLat],
+        ],
+        { padding: 52, maxZoom: 13, duration }
+      );
+    }
+  }, []);
 
   // Inisialisasi MapLibre GL JS
   useEffect(() => {
@@ -278,9 +272,9 @@ export default function PetaMapClient({
 
     map.addControl(
       new maplibregl.AttributionControl({
-        compact: true,
+        compact: false,
         customAttribution:
-          '<a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> &middot; Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+          '<a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>, Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
       }),
       "bottom-right"
     );
@@ -298,7 +292,7 @@ export default function PetaMapClient({
       setMapReady(true);
       setMapError(null);
       map.fitBounds(INDONESIA_BOUNDS, {
-        padding: 24,
+        padding: 32,
         duration: 0,
       });
     };
@@ -354,41 +348,33 @@ export default function PetaMapClient({
       type: "geojson",
       data: geojson,
       cluster: true,
-      clusterMaxZoom: 12,
-      clusterRadius: 48,
+      clusterMaxZoom: 9,
+      clusterRadius: 40,
     });
 
-    // Lingkaran klaster (pasir -> krem, kontras jelas di atas peta gelap)
+    // Lingkaran klaster cokelat hangat #6B4A3A dengan outline krem 2px
     map.addLayer({
       id: "clusters",
       type: "circle",
       source: "slb-points",
       filter: ["has", "point_count"],
       paint: {
-        "circle-color": [
-          "step",
-          ["get", "point_count"],
-          "#C7B29D",
-          25,
-          "#DACCB7",
-          100,
-          "#F4EDE0",
-        ],
+        "circle-color": "#6B4A3A",
         "circle-radius": [
           "step",
           ["get", "point_count"],
-          18,
+          17,
           25,
-          23,
+          22,
           100,
-          29,
+          27,
         ],
         "circle-stroke-width": 2,
-        "circle-stroke-color": "#1B2024",
+        "circle-stroke-color": "#F4EDE0",
       },
     });
 
-    // Angka klaster (memakai font terverifikasi di OpenFreeMap dark: Noto Sans Regular)
+    // Angka krem tebal di atas #6B4A3A (kontras 6,77:1)
     map.addLayer({
       id: "cluster-count",
       type: "symbol",
@@ -396,25 +382,25 @@ export default function PetaMapClient({
       filter: ["has", "point_count"],
       layout: {
         "text-field": ["get", "point_count_abbreviated"],
-        "text-font": ["Noto Sans Regular"],
+        "text-font": ["Noto Sans Bold"],
         "text-size": 12,
       },
       paint: {
-        "text-color": "#1B2024",
+        "text-color": "#F4EDE0",
       },
     });
 
-    // Titik sekolah individual
+    // Titik tunggal: lingkaran kecil cokelat #6B4A3A dengan outline krem 2px
     map.addLayer({
       id: "unclustered-point",
       type: "circle",
       source: "slb-points",
       filter: ["!", ["has", "point_count"]],
       paint: {
-        "circle-color": "#F4EDE0",
+        "circle-color": "#6B4A3A",
         "circle-radius": 7,
-        "circle-stroke-width": 2.5,
-        "circle-stroke-color": "#BC6F4A",
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#F4EDE0",
       },
     });
 
@@ -436,7 +422,7 @@ export default function PetaMapClient({
         const zoom = await source.getClusterExpansionZoom(clusterId);
         map.easeTo({
           center: feature.geometry.coordinates as [number, number],
-          zoom: Math.min(zoom, 15),
+          zoom: Math.min(Math.max(zoom, map.getZoom() + 1.5), 14),
           duration: prefersReducedMotion() ? 0 : 450,
         });
       } catch {
@@ -456,7 +442,7 @@ export default function PetaMapClient({
           duration: prefersReducedMotion() ? 0 : 350,
         });
         requestAnimationFrame(() => {
-          detailCardRef.current?.focus();
+          infoPanelRef.current?.focus();
         });
       }
     };
@@ -485,7 +471,6 @@ export default function PetaMapClient({
     };
   }, [mapReady, sekolahWithCoord, schoolById]);
 
-  // Tutup kartu detail dengan tombol Escape
   useEffect(() => {
     if (!selectedSchool) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -516,14 +501,19 @@ export default function PetaMapClient({
     return schoolsInRegion.slice(start, start + LIST_PAGE_SIZE);
   }, [schoolsInRegion, safeListPage]);
 
+  const kemendikdasmenUrl =
+    selectedSchool?.detail_url && selectedSchool.detail_url.startsWith("/")
+      ? `${KEMENDIKDASMEN_BASE}${selectedSchool.detail_url}`
+      : null;
+
   return (
     <div className="space-y-6">
-      {/* Bilah cari pill kaca untuk memfokuskan peta ke provinsi / kab-kota */}
+      {/* Bilah cari pill kaca untuk memfokuskan peta ke provinsi atau kab/kota */}
       <section
         aria-label="Fokuskan peta ke wilayah"
-        className="glass p-4 sm:p-6"
+        className="glass p-5 sm:p-6 lg:p-8"
       >
-        <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div className="relative lg:col-span-5">
             <label
               htmlFor="peta-cari-wilayah"
@@ -640,7 +630,6 @@ export default function PetaMapClient({
           </div>
         </div>
 
-        {/* Status wilayah & kontrol keyboard peta */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-glass-border pt-4 text-xs text-cream-muted">
           <p aria-live="polite">
             {activeRegion ? (
@@ -657,8 +646,7 @@ export default function PetaMapClient({
                     sekolahWithCoord.length || sekolahDenganKoordinat
                   )}
                 </strong>{" "}
-                dari {idNumber.format(totalSekolah)} SLB yang memiliki koordinat
-                valid. Klik klaster untuk memperbesar, klik titik untuk detail.
+                dari {idNumber.format(totalSekolah)} SLB berkoordinat valid.
               </>
             )}
           </p>
@@ -688,186 +676,217 @@ export default function PetaMapClient({
         </div>
       </section>
 
-      {/* Panel kaca besar berisi kanvas MapLibre GL JS */}
-      <section aria-label="Peta interaktif sebaran SLB" className="glass p-3 sm:p-4">
-        <div className="relative overflow-hidden rounded-[20px] border border-glass-border bg-[#0c0c0c]">
-          <div
-            ref={mapContainerRef}
-            role="application"
-            aria-label="Peta sebaran Sekolah Luar Biasa Indonesia. Gunakan tombol panah untuk menggeser atau gunakan tombol Tampilkan sebagai daftar untuk akses teks penuh."
-            className="min-h-[60svh] h-[64svh] w-full lg:h-[68svh]"
-          />
-
-          {/* Overlay pesan bila gagal memuat peta (offline / tanpa WebGL) */}
-          {(mapError || dataError) && (
+      {/* Panel kaca utama: peta di kiri, panel informasi & legenda di kanan (di bawah peta pada HP) */}
+      <section aria-label="Peta interaktif dan informasi SLB" className="glass p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-6">
+          {/* Kanvas Peta (fleksibel di kiri pada desktop) */}
+          <div className="aksesara-map relative min-w-0 flex-1 overflow-hidden rounded-[20px] border border-glass-border bg-[#e8e3d9]">
             <div
-              role="alert"
-              className="absolute inset-0 z-20 flex items-center justify-center bg-bg-base/90 p-6"
-            >
-              <div className="glass max-w-lg p-6 text-center">
-                <h2 className="text-2xl text-cream">
-                  Peta tidak dapat dimuat
-                </h2>
-                <p className="mt-3 text-sm text-cream-muted">
-                  {mapError ?? dataError}
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
+              ref={mapContainerRef}
+              role="application"
+              aria-label="Peta sebaran Sekolah Luar Biasa Indonesia. Gunakan tombol panah untuk menggeser atau gunakan tombol Tampilkan sebagai daftar untuk akses teks penuh."
+              className="min-h-[60svh] h-[62svh] w-full lg:h-[68svh]"
+            />
+
+            {/* Overlay pesan bila gagal memuat peta (offline / tanpa WebGL) */}
+            {(mapError || dataError) && (
+              <div
+                role="alert"
+                className="absolute inset-0 z-20 flex items-center justify-center bg-bg-base/90 p-6"
+              >
+                <div className="glass max-w-lg p-6">
+                  <h2 className="text-2xl text-cream">
+                    Peta tidak dapat dimuat
+                  </h2>
+                  <p className="mt-3 text-sm text-cream-muted">
+                    {mapError ?? dataError}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowList(true)}
+                      className="btn-primary-pill text-sm"
+                    >
+                      <span>Tampilkan sebagai daftar</span>
+                      <ArrowCircleIcon />
+                    </button>
+                    <Link href="/cari" className="btn-glass-pill text-sm">
+                      Buka halaman Cari SLB
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Panel informasi kanan (lebar 340px di desktop, bottom sheet sederhana di bawah peta pada HP) */}
+          <aside
+            ref={infoPanelRef}
+            tabIndex={-1}
+            aria-label="Informasi sekolah dan legenda peta"
+            className="glass-lite flex w-full flex-col justify-between gap-6 p-5 outline-none sm:p-6 lg:w-[340px] lg:shrink-0"
+          >
+            {selectedSchool ? (
+              <div className="space-y-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="inline-flex rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
+                      {selectedSchool.status === "NEGERI" ? "Negeri" : "Swasta"}
+                    </span>
+                    <h2 className="mt-2 font-serif text-xl text-cream">
+                      {selectedSchool.nama}
+                    </h2>
+                    <p className="mt-1 text-xs text-cream-muted">
+                      NPSN:{" "}
+                      <span className="tabular-nums">{selectedSchool.id}</span>
+                    </p>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setShowList(true)}
-                    className="btn-primary-pill text-sm"
+                    onClick={() => setSelectedSchool(null)}
+                    className="btn-glass-pill min-h-11 shrink-0 px-3 text-xs"
+                    aria-label="Tutup detail sekolah"
                   >
-                    <span>Tampilkan sebagai daftar</span>
-                    <ArrowCircleIcon />
+                    Tutup ✕
                   </button>
-                  <Link href="/cari" className="btn-glass-pill text-sm">
-                    Buka halaman Cari SLB
+                </div>
+
+                {selectedSchool.jenjang.length > 0 && (
+                  <div
+                    className="flex flex-wrap gap-1.5"
+                    aria-label="Jenjang layanan"
+                  >
+                    {selectedSchool.jenjang.map((j) => (
+                      <span
+                        key={j}
+                        className="rounded-full border border-glass-border-strong bg-bg-base/60 px-2.5 py-0.5 text-xs font-semibold text-cream"
+                      >
+                        {j}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="space-y-1.5 text-sm text-cream-muted">
+                  {selectedSchool.alamat && (
+                    <p className="text-cream">{selectedSchool.alamat}</p>
+                  )}
+                  <p>
+                    {[
+                      selectedSchool.kelurahan,
+                      selectedSchool.kecamatan,
+                      selectedSchool.kabkota,
+                      selectedSchool.provinsi,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                </div>
+
+                {selectedSchool.telepon && (
+                  <div className="border-t border-glass-border pt-3 text-xs text-cream-muted">
+                    <p>Telepon sekolah (sesuai data Kemendikdasmen):</p>
+                    <a
+                      href={`tel:${selectedSchool.telepon.replace(/[^+\d]/g, "")}`}
+                      className="mt-1 inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                    >
+                      {selectedSchool.telepon}
+                    </a>
+                  </div>
+                )}
+
+                <div className="flex flex-col gap-2.5 border-t border-glass-border pt-4">
+                  {typeof selectedSchool.lat === "number" &&
+                    typeof selectedSchool.lon === "number" && (
+                      <a
+                        href={`https://www.google.com/maps/search/?api=1&query=${selectedSchool.lat},${selectedSchool.lon}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary-pill w-full justify-between text-xs"
+                      >
+                        <span>Buka rute di Google Maps</span>
+                        <ArrowCircleIcon />
+                      </a>
+                    )}
+
+                  {kemendikdasmenUrl && (
+                    <a
+                      href={kemendikdasmenUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-glass-pill w-full text-xs"
+                    >
+                      Lihat di Referensi Data Kemendikdasmen
+                    </a>
+                  )}
+
+                  <Link
+                    href={`/cari?q=${encodeURIComponent(selectedSchool.id)}`}
+                    className="btn-glass-pill w-full text-xs"
+                  >
+                    Buka di Cari SLB
                   </Link>
                 </div>
               </div>
-            </div>
-          )}
-
-          {/* Kartu kaca detail sekolah saat titik diklik */}
-          {selectedSchool && (
-            <div
-              ref={detailCardRef}
-              tabIndex={-1}
-              role="dialog"
-              aria-label={`Detail ${selectedSchool.nama}`}
-              className="glass absolute right-3 bottom-3 left-3 z-20 max-h-[82%] overflow-y-auto p-5 outline-none sm:top-4 sm:right-auto sm:bottom-auto sm:left-4 sm:w-[min(25rem,calc(100%-2rem))]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="inline-flex rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
-                    {selectedSchool.status === "NEGERI" ? "Negeri" : "Swasta"}
-                  </span>
-                  <h2 className="mt-2 font-serif text-xl text-cream">
-                    {selectedSchool.nama}
-                  </h2>
-                  <p className="mt-1 text-xs text-cream-muted">
-                    NPSN:{" "}
-                    <span className="tabular-nums">{selectedSchool.id}</span>
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedSchool(null)}
-                  className="btn-glass-pill min-h-11 shrink-0 px-3 text-xs"
-                  aria-label="Tutup kartu detail sekolah"
-                >
-                  Tutup ✕
-                </button>
-              </div>
-
-              {selectedSchool.jenjang.length > 0 && (
-                <div
-                  className="mt-3 flex flex-wrap gap-1.5"
-                  aria-label="Jenjang layanan"
-                >
-                  {selectedSchool.jenjang.map((j) => (
-                    <span
-                      key={j}
-                      className="rounded-full border border-glass-border-strong bg-bg-base/60 px-2.5 py-0.5 text-xs font-semibold text-cream"
-                    >
-                      {j}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-3 space-y-1 text-sm text-cream-muted">
-                {selectedSchool.alamat && (
-                  <p className="text-cream">{selectedSchool.alamat}</p>
-                )}
-                <p>
-                  {[
-                    selectedSchool.kelurahan,
-                    selectedSchool.kecamatan,
-                    selectedSchool.kabkota,
-                    selectedSchool.provinsi,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}
+            ) : (
+              <div>
+                <h2 className="font-serif text-xl text-cream">
+                  Detail sekolah
+                </h2>
+                <p className="mt-2 text-sm text-cream-muted">
+                  Klik salah satu lingkaran bernomor di peta untuk memperbesar
+                  wilayah, lalu klik titik kecil SLB untuk melihat alamat,
+                  jenjang, dan tautan rutenya di panel ini.
                 </p>
-                {selectedSchool.telepon && (
-                  <p className="pt-1 text-xs text-cream">
-                    Telepon: {selectedSchool.telepon}
-                  </p>
-                )}
               </div>
+            )}
 
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-glass-border pt-4">
-                {typeof selectedSchool.lat === "number" &&
-                  typeof selectedSchool.lon === "number" && (
-                    <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${selectedSchool.lat},${selectedSchool.lon}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary-pill text-xs"
-                    >
-                      <span>Buka rute di Google Maps</span>
-                      <ArrowCircleIcon />
-                    </a>
-                  )}
-                <Link
-                  href={`/cari?q=${encodeURIComponent(selectedSchool.id)}`}
-                  className="btn-glass-pill text-xs"
-                >
-                  Detail di Cari SLB
-                </Link>
-              </div>
+            {/* Legenda singkat */}
+            <div className="border-t border-glass-border pt-4">
+              <h3 className="font-sans text-xs font-bold tracking-wider text-sand uppercase">
+                Legenda peta
+              </h3>
+              <ul className="mt-3 space-y-3 text-xs text-cream-muted">
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#F4EDE0] bg-[#6B4A3A] text-[10px] font-bold text-[#F4EDE0]"
+                  >
+                    12
+                  </span>
+                  <span>
+                    Lingkaran bernomor: gabungan beberapa SLB yang berdekatan.
+                    Angka = jumlah SLB. Klik untuk memperbesar.
+                  </span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-4 w-4 shrink-0 rounded-full border-2 border-[#F4EDE0] bg-[#6B4A3A] ml-1 mr-1"
+                  />
+                  <span>Titik kecil: satu SLB.</span>
+                </li>
+              </ul>
             </div>
-          )}
+          </aside>
         </div>
 
-        {/* Atribusi OpenFreeMap / OpenStreetMap & catatan sekolah tanpa koordinat */}
-        <div className="mt-4 flex flex-col gap-3 px-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-cream-muted">
-            <strong className="text-cream">
-              {idNumber.format(sekolahTanpaKoordinat)} sekolah
-            </strong>{" "}
-            belum punya koordinat di data dan tidak tampil di peta, tetapi tetap
-            ada di{" "}
-            <Link
-              href="/cari"
-              className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
-            >
-              Cari SLB
-            </Link>
-            .
-          </p>
-          <p className="text-xs text-cream-muted">
-            Peta:{" "}
-            <a
-              href="https://openfreemap.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-cream"
-            >
-              OpenFreeMap
-            </a>{" "}
-            &copy;{" "}
-            <a
-              href="https://www.openmaptiles.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-cream"
-            >
-              OpenMapTiles
-            </a>{" "}
-            &middot; Data &copy;{" "}
-            <a
-              href="https://www.openstreetmap.org/copyright"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-cream"
-            >
-              OpenStreetMap contributors
-            </a>
-            .
-          </p>
-        </div>
+        {/* Satu kalimat catatan singkat di bawah peta tanpa mengulang atribusi */}
+        <p className="mt-4 px-1 text-sm text-cream-muted">
+          Sebanyak{" "}
+          <strong className="text-cream">
+            {idNumber.format(sekolahTanpaKoordinat)} sekolah
+          </strong>{" "}
+          belum punya koordinat di data sehingga tidak tampil di peta, tetapi
+          tetap tersedia di{" "}
+          <Link
+            href="/cari"
+            className="font-semibold text-cream underline underline-offset-4 hover:text-sand"
+          >
+            Cari SLB
+          </Link>
+          .
+        </p>
       </section>
 
       {/* Alternatif non-visual untuk pembaca layar: daftar teks sekolah */}
@@ -875,7 +894,7 @@ export default function PetaMapClient({
         <section
           id="daftar-alternatif-peta"
           aria-labelledby="judul-daftar-peta"
-          className="glass p-5 sm:p-8"
+          className="glass p-5 sm:p-6 lg:p-9"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
@@ -897,55 +916,82 @@ export default function PetaMapClient({
             </button>
           </div>
 
-          <ul className="mt-5 grid gap-3.5 md:grid-cols-2">
-            {visibleListItems.map((item) => (
-              <li
-                key={item.id}
-                className="glass-lite flex flex-col justify-between p-4 sm:p-5"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-lg text-cream">
-                      {item.nama}
-                    </h3>
-                    <span className="shrink-0 rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
-                      {item.status === "NEGERI" ? "Negeri" : "Swasta"}
-                    </span>
+          <ul className="mt-5 grid gap-5 md:grid-cols-2 lg:gap-6">
+            {visibleListItems.map((item) => {
+              const refUrl =
+                item.detail_url && item.detail_url.startsWith("/")
+                  ? `${KEMENDIKDASMEN_BASE}${item.detail_url}`
+                  : null;
+              return (
+                <li
+                  key={item.id}
+                  className="glass-lite flex flex-col justify-between p-5"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-serif text-lg text-cream">
+                        {item.nama}
+                      </h3>
+                      <span className="shrink-0 rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
+                        {item.status === "NEGERI" ? "Negeri" : "Swasta"}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-cream-muted">
+                      NPSN {item.id}, jenjang: {item.jenjang.join(", ") || "-"}
+                    </p>
+                    <p className="mt-2 text-sm text-cream-muted">
+                      {[
+                        item.alamat,
+                        item.kecamatan,
+                        item.kabkota,
+                        item.provinsi,
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                    {item.telepon && (
+                      <p className="mt-2 text-xs text-cream-muted">
+                        Telepon sekolah (sesuai data Kemendikdasmen):{" "}
+                        <a
+                          href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
+                          className="font-semibold text-cream underline underline-offset-2"
+                        >
+                          {item.telepon}
+                        </a>
+                      </p>
+                    )}
                   </div>
-                  <p className="mt-1 text-xs text-cream-muted">
-                    NPSN {item.id} &middot; {item.jenjang.join(", ") || "-"}
-                  </p>
-                  <p className="mt-2 text-sm text-cream-muted">
-                    {[
-                      item.alamat,
-                      item.kecamatan,
-                      item.kabkota,
-                      item.provinsi,
-                    ]
-                      .filter(Boolean)
-                      .join(", ")}
-                  </p>
-                </div>
 
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-glass-border pt-3">
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary-pill text-xs"
-                  >
-                    <span>Buka rute di Google Maps</span>
-                    <ArrowCircleIcon />
-                  </a>
-                  <Link
-                    href={`/cari?q=${encodeURIComponent(item.id)}`}
-                    className="btn-glass-pill text-xs"
-                  >
-                    Detail di Cari SLB
-                  </Link>
-                </div>
-              </li>
-            ))}
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-glass-border pt-3">
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary-pill text-xs"
+                    >
+                      <span>Buka rute di Google Maps</span>
+                      <ArrowCircleIcon />
+                    </a>
+                    {refUrl && (
+                      <a
+                        href={refUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-glass-pill text-xs"
+                      >
+                        Referensi Kemendikdasmen
+                      </a>
+                    )}
+                    <Link
+                      href={`/cari?q=${encodeURIComponent(item.id)}`}
+                      className="btn-glass-pill text-xs"
+                    >
+                      Detail di Cari SLB
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
 
           {listTotalPages > 1 && (

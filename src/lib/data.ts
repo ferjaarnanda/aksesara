@@ -16,6 +16,7 @@ export interface SekolahItem {
   lat?: number;
   lon?: number;
   telepon?: string;
+  detail_url?: string;
 }
 
 export interface KabkotaItem {

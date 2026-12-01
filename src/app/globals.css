@@ -383,6 +383,49 @@ h3 {
   outline-offset: 3px;
 }
 
+/* Penyesuaian gaya kontrol bawaan MapLibre GL JS agar serasi dengan kaca hangat */
+.aksesara-map .maplibregl-ctrl-group {
+  background-color: rgba(42, 29, 21, 0.88);
+  border: 1px solid rgba(244, 237, 224, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(14, 9, 6, 0.26);
+  overflow: hidden;
+}
+
+.aksesara-map .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+  background-color: transparent;
+}
+
+.aksesara-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(244, 237, 224, 0.2);
+}
+
+.aksesara-map .maplibregl-ctrl-group button:hover {
+  background-color: rgba(188, 111, 74, 0.35);
+}
+
+.aksesara-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(95%) sepia(14%) saturate(300%) hue-rotate(340deg)
+    brightness(104%);
+}
+
+.aksesara-map .maplibregl-ctrl-attrib {
+  background-color: rgba(42, 29, 21, 0.86);
+  color: rgba(244, 237, 224, 0.9);
+  border-top-left-radius: 12px;
+  font-size: 11px;
+}
+
+.aksesara-map .maplibregl-ctrl-attrib a {
+  color: #f4ede0;
+}
+
+.aksesara-map .maplibregl-ctrl-attrib-button {
+  background-color: rgba(244, 237, 224, 0.92);
+}
+
 html[data-a11y-contrast="high"] a {
   text-decoration: underline;
 }

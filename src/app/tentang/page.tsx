@@ -145,6 +145,12 @@ export default function TentangPage() {
               dengan keterangan &ldquo;Lokasi belum tersedia di data&rdquo;.
             </li>
             <li>
+              <strong className="text-cream">Privasi nomor telepon:</strong>{" "}
+              Hanya nomor telepon tetap sekolah yang ditampilkan. Nomor seluler
+              (diawali 08 atau +628) sengaja tidak ditampilkan demi melindungi
+              privasi kontak pribadi.
+            </li>
+            <li>
               <strong className="text-cream">Tanpa peta choropleth:</strong>{" "}
               Belum tersedia berkas batas poligon wilayah (GeoJSON) resmi pada
               tahap ini, sehingga Aksesara tidak membuat peta choropleth maupun

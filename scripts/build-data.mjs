@@ -34,12 +34,16 @@ function cleanText(value) {
   return s;
 }
 
-function cleanPhone(value) {
-  const s = String(value ?? "").trim();
+function cleanLandlinePhone(value) {
+  const s = String(value ?? "")
+    .replace(/[\u2013\u2014]/g, "-")
+    .trim();
   if (!s || s === "-" || s === "0") return "";
   // Jika hanya berisi angka nol atau simbol pemisah
   const digits = s.replace(/\D/g, "");
   if (!digits || /^0+$/.test(digits)) return "";
+  // Demi privasi, jangan tampilkan nomor seluler (diawali 08, +628, 628, 0628, atau 8xxxxxxxxx)
+  if (/^(08|628|0628)/.test(digits) || /^8\d{8,12}$/.test(digits)) return "";
   return s;
 }
 
@@ -141,7 +145,8 @@ function main() {
     const kecamatan = kecRow?.nama ?? cleanText(detail?.kecamatan);
 
     const coord = parseValidCoord(detail);
-    const telepon = cleanPhone(detail?.telepon);
+    const telepon = cleanLandlinePhone(detail?.telepon);
+    const detailUrl = cleanText(row.detail_url);
 
     const item = {
       id: npsn,
@@ -157,6 +162,9 @@ function main() {
       kode_kabkota: kodeKab,
     };
 
+    if (detailUrl.startsWith("/")) {
+      item.detail_url = detailUrl;
+    }
     if (coord) {
       item.lat = coord.lat;
       item.lon = coord.lon;
@@ -327,6 +335,16 @@ function main() {
   if (hasLuarNegeriInOutput) {
     throw new Error(
       'Validasi gagal: masih ditemukan entri "Luar Negeri" pada keluaran.'
+    );
+  }
+  const hasMobilePhoneInOutput = sekolahList.some((s) => {
+    if (!s.telepon) return false;
+    const d = s.telepon.replace(/\D/g, "");
+    return /^(08|628|0628)/.test(d) || /^8\d{8,12}$/.test(d);
+  });
+  if (hasMobilePhoneInOutput) {
+    throw new Error(
+      "Validasi gagal: masih ditemukan nomor seluler pada keluaran sekolah.json."
     );
   }
 

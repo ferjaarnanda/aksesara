@@ -397,12 +397,17 @@ function CariSekolahInner({
                       )}
 
                       {item.telepon && (
-                        <a
-                          href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
-                          className="btn-glass-pill text-xs"
-                        >
-                          Telp: {item.telepon}
-                        </a>
+                        <div className="w-full pt-1 text-xs text-cream-muted">
+                          <span>
+                            Telepon sekolah (sesuai data Kemendikdasmen):{" "}
+                          </span>
+                          <a
+                            href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
+                            className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                          >
+                            {item.telepon}
+                          </a>
+                        </div>
                       )}
                     </div>
                   </li>
