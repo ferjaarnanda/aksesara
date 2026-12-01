@@ -255,6 +255,7 @@ export default function PetaMapClient({
 
     let map: maplibregl.Map;
     try {
+      maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.js");
       map = new maplibregl.Map({
         container,
         style: STYLE_URL,
@@ -291,7 +292,8 @@ export default function PetaMapClient({
 
     let styleLoaded = false;
 
-    map.on("load", () => {
+    const handleStyleReady = () => {
+      if (styleLoaded) return;
       styleLoaded = true;
       setMapReady(true);
       setMapError(null);
@@ -299,7 +301,10 @@ export default function PetaMapClient({
         padding: 24,
         duration: 0,
       });
-    });
+    };
+
+    map.on("style.load", handleStyleReady);
+    map.on("load", handleStyleReady);
 
     map.on("error", () => {
       if (!styleLoaded) {

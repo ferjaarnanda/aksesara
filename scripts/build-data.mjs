@@ -350,6 +350,23 @@ function main() {
     "utf8"
   );
 
+  // Salin worker MapLibre GL JS ke public/vendor agar tidak gagal resolusi URL di Turbopack
+  const maplibreWorkerSrc = path.join(
+    ROOT,
+    "node_modules",
+    "maplibre-gl",
+    "dist",
+    "maplibre-gl-worker.mjs"
+  );
+  if (fs.existsSync(maplibreWorkerSrc)) {
+    const vendorDir = path.join(ROOT, "public", "vendor");
+    fs.mkdirSync(vendorDir, { recursive: true });
+    fs.copyFileSync(
+      maplibreWorkerSrc,
+      path.join(vendorDir, "maplibre-gl-worker.js")
+    );
+  }
+
   console.log("=== Build Data Aksesara Selesai ===");
   console.log(
     `Sekolah (NPSN unik, tanpa Luar Negeri): ${totalSekolah} (Luar Negeri dikeluarkan: ${luarNegeriSekolahCount})`
