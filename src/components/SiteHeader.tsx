@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
+import { LOGO_VARIAN } from "@/lib/site";
 
 const NAV_ITEMS = [
   { href: "/", label: "Beranda" },
@@ -46,19 +47,31 @@ export function SiteHeader() {
   return (
     <header className="site-container sticky top-4 z-40 mt-4">
       <div className="glass-header flex items-center justify-between gap-3 px-2.5 py-2 sm:px-3.5">
-        {/* Kiri: logo dalam plakat pill krem rapat yang tinggi dan proporsinya serasi dengan tombol Cari SLB */}
+        {/* Kiri: logo mengikuti konstanta LOGO_VARIAN ('plakat' atau 'terang') */}
         <Link
           href="/"
-          className="inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE0] px-3.5 py-1.5 transition-opacity hover:opacity-95"
+          className={
+            LOGO_VARIAN === "terang"
+              ? "inline-flex h-12 shrink-0 items-center justify-center transition-opacity hover:opacity-90"
+              : "inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-[#F4EDE0] px-[14px] py-[6px] transition-opacity hover:opacity-95"
+          }
           aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
         >
           <Image
-            src="/logo/aksesara-lockup-hd.svg"
+            src={
+              LOGO_VARIAN === "terang"
+                ? "/logo/aksesara-lockup-light.svg"
+                : "/logo/aksesara-lockup-hd.svg"
+            }
             alt="Aksesara, pendidikan inklusif untuk semua"
             width={2232}
             height={680}
             unoptimized
-            className="h-8 w-auto object-contain sm:h-9"
+            className={
+              LOGO_VARIAN === "terang"
+                ? "h-10 w-auto object-contain"
+                : "h-full w-auto object-contain"
+            }
           />
         </Link>
 

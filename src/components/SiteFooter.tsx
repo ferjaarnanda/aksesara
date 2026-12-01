@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { REPO_LABEL, REPO_URL } from "@/lib/site";
+import { LOGO_VARIAN, REPO_LABEL, REPO_URL } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -10,16 +10,28 @@ export function SiteFooter() {
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#F4EDE0] px-3.5 py-1 transition-opacity hover:opacity-95"
+              className={
+                LOGO_VARIAN === "terang"
+                  ? "inline-flex h-12 items-center justify-center transition-opacity hover:opacity-90"
+                  : "inline-flex h-12 items-center justify-center rounded-full bg-[#F4EDE0] px-[14px] py-[6px] transition-opacity hover:opacity-95"
+              }
               aria-label="Aksesara, pendidikan inklusif untuk semua: kembali ke beranda"
             >
               <Image
-                src="/logo/aksesara-lockup-hd.svg"
+                src={
+                  LOGO_VARIAN === "terang"
+                    ? "/logo/aksesara-lockup-light.svg"
+                    : "/logo/aksesara-lockup-hd.svg"
+                }
                 alt="Aksesara, pendidikan inklusif untuk semua"
                 width={2232}
                 height={680}
                 unoptimized
-                className="h-8 w-auto object-contain"
+                className={
+                  LOGO_VARIAN === "terang"
+                    ? "h-10 w-auto object-contain"
+                    : "h-full w-auto object-contain"
+                }
               />
             </Link>
             <p className="mt-4 max-w-md text-sm text-cream-muted">
