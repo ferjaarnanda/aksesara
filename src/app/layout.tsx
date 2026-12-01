@@ -64,7 +64,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Langsung ke konten utama
         </a>
         <SiteHeader />
-        <main id="konten-utama" tabIndex={-1} className="flex-1 outline-none">
+        <main
+          id="konten-utama"
+          tabIndex={-1}
+          className="relative z-10 flex-1 outline-none"
+        >
           {children}
         </main>
         <SiteFooter />

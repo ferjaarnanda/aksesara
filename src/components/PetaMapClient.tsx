@@ -690,7 +690,7 @@ export default function PetaMapClient({
       <section aria-label="Peta interaktif dan informasi SLB" className="glass p-4 sm:p-5 lg:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
           {/* Kanvas Peta dengan tinggi pasti agar selalu penuh tanpa celah kosong */}
-          <div className="aksesara-map relative h-[clamp(420px,68svh,720px)] min-w-0 w-full flex-1 overflow-hidden rounded-[20px] border border-glass-border bg-bg-base">
+          <div className="aksesara-map relative h-[clamp(420px,68svh,720px)] w-full min-w-0 shrink-0 overflow-hidden rounded-[20px] border border-glass-border bg-bg-base lg:flex-1">
             <div
               ref={mapContainerRef}
               role="application"
