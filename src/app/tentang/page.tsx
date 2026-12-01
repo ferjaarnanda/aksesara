@@ -28,7 +28,7 @@ export default function TentangPage() {
   const meta = getMeta();
 
   return (
-    <div className="site-container space-y-12 pt-8 pb-4 sm:pt-12 lg:space-y-20">
+    <div className="site-container space-y-12 pt-24 pb-4 sm:pt-28 lg:space-y-20">
       {/* Header halaman dalam panel kaca */}
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">

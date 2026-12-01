@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="site-container flex min-h-[68svh] items-center justify-center py-12">
+    <div className="site-container flex min-h-[75svh] items-center justify-center pt-24 pb-12 sm:pt-28">
       <section
         aria-labelledby="judul-404"
         className="glass w-full max-w-2xl p-6 sm:p-8 lg:p-10"

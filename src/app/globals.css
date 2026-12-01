@@ -225,7 +225,64 @@ html[data-a11y-font="dyslexia"] textarea {
     box-shadow: var(--glass-shadow);
   }
 
-  /* Header kaca dengan blur dan brightness agar konten scroll di belakang tetap terbaca */
+  /* Header kaca berubah bentuk saat scroll: bilah penuh -> kapsul melayang */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    pointer-events: none;
+    padding-inline: 0;
+  }
+
+  .site-header[data-scrolled="true"] {
+    padding-inline: 1rem;
+  }
+
+  .site-header-bar {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 0px;
+    background-color: var(--glass-header-bg);
+    -webkit-backdrop-filter: blur(24px) brightness(0.6) saturate(1.2);
+    backdrop-filter: blur(24px) brightness(0.6) saturate(1.2);
+    border: 1px solid transparent;
+    border-bottom-color: var(--glass-border);
+    box-shadow: 0 4px 20px rgba(14, 9, 6, 0.16);
+  }
+
+  .site-header[data-scrolled="true"] .site-header-bar {
+    margin-top: 16px;
+    max-width: 1200px;
+    border-radius: 40px;
+    background-color: var(--glass-header-scrolled-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .site-header[data-scrolled="false"] .site-header-mobile-menu {
+    margin-inline: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      transition: padding-inline 320ms ease-out;
+    }
+
+    .site-header-bar {
+      transition:
+        margin 320ms ease-out,
+        max-width 320ms ease-out,
+        border-radius 320ms ease-out,
+        background-color 320ms ease-out,
+        border-color 320ms ease-out,
+        box-shadow 320ms ease-out;
+    }
+  }
+
   .glass-header {
     background-color: var(--glass-header-bg);
     -webkit-backdrop-filter: blur(24px) brightness(0.6) saturate(1.2);
@@ -260,6 +317,7 @@ html[data-a11y-font="dyslexia"] textarea {
     .glass,
     .glass-pill,
     .glass-header,
+    .site-header-bar,
     .glass-footer {
       background-color: var(--glass-bg-fallback);
     }
@@ -268,11 +326,17 @@ html[data-a11y-font="dyslexia"] textarea {
   html[data-a11y-contrast="high"] .glass,
   html[data-a11y-contrast="high"] .glass-pill,
   html[data-a11y-contrast="high"] .glass-header,
+  html[data-a11y-contrast="high"] .site-header-bar,
   html[data-a11y-contrast="high"] .glass-footer,
   html[data-a11y-contrast="high"] .glass-lite {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-width: 1.5px;
+  }
+
+  html[data-a11y-contrast="high"] .site-header[data-scrolled="false"] .site-header-bar {
+    border-color: transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.78);
   }
 
   html[data-a11y-contrast="high"] .bg-badge {
@@ -459,6 +523,7 @@ html[data-a11y-contrast="high"] a {
   .glass,
   .glass-pill,
   .glass-header,
+  .site-header-bar,
   .glass-lite,
   .btn-primary-pill,
   .btn-glass-pill {

@@ -31,7 +31,7 @@ export default function CariPage() {
   );
 
   return (
-    <div className="site-container space-y-10 pt-8 pb-4 sm:pt-12 lg:space-y-14">
+    <div className="site-container space-y-10 pt-24 pb-4 sm:pt-28 lg:space-y-14">
       <header className="glass p-5 sm:p-6 lg:p-9">
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-widest text-cream uppercase">
