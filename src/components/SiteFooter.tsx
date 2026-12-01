@@ -26,9 +26,6 @@ export function SiteFooter() {
               (SLB) di seluruh Indonesia, memetakan wilayah yang belum tercatat
               memiliki SLB, dan menyediakan alat bantu aksesibilitas.
             </p>
-            <p className="mt-4 inline-flex items-center rounded-full border border-glass-border-strong bg-bg-base/55 px-3.5 py-1.5 text-xs text-cream-muted">
-              Ilustrasi latar dibuat dengan AI
-            </p>
           </div>
 
           <div className="lg:col-span-3">
@@ -114,7 +111,6 @@ export function SiteFooter() {
             Aksesara &mdash; Mendukung SDG 4 (Pendidikan Berkualitas dan
             Inklusif).
           </p>
-          <p>Ilustrasi dibuat dengan AI.</p>
         </div>
       </div>
     </footer>

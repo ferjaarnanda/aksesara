@@ -206,10 +206,6 @@ export default function TentangPage() {
                   (mode ramah disleksia) melalui Google Fonts.
                 </li>
                 <li>
-                  <strong className="text-cream">Ilustrasi latar:</strong>{" "}
-                  Ilustrasi dibuat dengan AI.
-                </li>
-                <li>
                   <strong className="text-cream">Repositori kode sumber:</strong>{" "}
                   <a
                     href="https://github.com/ferjaarnanda/aksesara"

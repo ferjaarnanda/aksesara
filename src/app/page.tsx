@@ -94,13 +94,6 @@ export default function BerandaPage() {
             &middot; {meta.sumber}, {meta.waktu_pengambilan}.
           </p>
         </div>
-
-        {/* Chip kaca kecil di dasar hero */}
-        <div className="mt-4 sm:mt-10">
-          <span className="glass-pill inline-flex items-center px-4 py-1.5 text-xs text-cream-muted">
-            Ilustrasi dibuat dengan AI
-          </span>
-        </div>
       </section>
 
       {/* Konten bawah hero: bergerak di atas background tetap */}

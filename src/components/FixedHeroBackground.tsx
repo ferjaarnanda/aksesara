@@ -8,7 +8,7 @@ export function FixedHeroBackground() {
     >
       <Image
         src="/images/hero.jpg"
-        alt=""
+        alt="Dua siswi berkebutuhan khusus belajar dan menggambar bersama di meja ruang kelas yang hangat"
         fill
         preload
         sizes="100vw"
