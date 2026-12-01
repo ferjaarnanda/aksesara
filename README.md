@@ -33,13 +33,13 @@ Seluruh fitur berikut sudah tersedia dan berfungsi di kode saat ini:
 - **Daerah Belum Terjangkau (`/daerah`)**: Tabel kabupaten/kota tanpa SLB tercatat di data Kemendikdasmen per provinsi serta penjelajah interaktif untuk melihat daftar kecamatan tanpa SLB tercatat pada setiap kabupaten/kota.
 - **Alat Bantu: Papan Bicara (`/alat`)**: Papan komunikasi berbahasa Indonesia berbasis Web Speech API (`speechSynthesis`, `lang: id-ID`) dengan 5 kategori kalimat siap pakai (*Sapaan*, *Kebutuhan*, *Perasaan*, *Bertanya*, *Belajar & Sekolah*), kotak teks bebas, pengaturan kecepatan (`0,75x`, `1x`, `1,25x`), tombol berhenti, serta deteksi ketersediaan suara bahasa Indonesia di perangkat.
 - **Tentang Data & Metode (`/tentang`)**: Penjelasan sumber data, metode hitung NPSN unik vs total program, batasan cakupan data, kelengkapan koordinat, dasar SDG 4, dan kredit aset.
+- **Lapor Data Sekolah (`/lapor` dan `POST /api/lapor`)**: Formulir bagi warga untuk melaporkan SLB atau sekolah inklusi yang belum tercatat maupun data sekolah yang keliru, disimpan ke Postgres di Neon untuk ditinjau secara manual oleh pembuat situs (tidak dipublikasikan otomatis ke publik).
 - **Panel Mode Aksesibel (tersedia di semua halaman)**: Pengaturan ukuran huruf (3 tingkat), mode kontras tinggi, font ramah disleksia (`Lexend`), jarak baris longgar, serta tombol **"Baca halaman ini"** (dengan jeda/lanjutkan dan berhenti) yang membacakan konten utama (`<main>`) tanpa mengulang menu navigasi. Preferensi disimpan di `localStorage` dan diterapkan sebelum render agar tidak berkedip.
 - **Halaman 404 khusus (`not-found.tsx`)**: Tampilan konsisten dengan tautan langsung ke Cari SLB dan Beranda.
 
 ### Rencana Pengembangan (Tahap 2, Belum Dibuat)
 
 Fitur berikut belum tersedia pada tahap ini dan dicatat sebagai rencana pengembangan berikutnya:
-- Formulir laporan/koreksi lokasi SLB oleh masyarakat (memerlukan backend dan basis data).
 - Panduan praktis untuk orang tua anak berkebutuhan khusus.
 - Toolkit atau sumber belajar untuk guru pendamping inklusi.
 
@@ -50,9 +50,10 @@ Fitur berikut belum tersedia pada tahap ini dan dicatat sebagai rencana pengemba
 - **Framework:** Next.js `16.4.6` (App Router, Cache Components & Partial Prefetching aktif, Turbopack)
 - **UI & Bahasa:** React `19.3.0`, TypeScript `5`, Tailwind CSS `4.3.3`
 - **Peta:** `maplibre-gl` dengan tile vektor OpenStreetMap melalui OpenFreeMap (tanpa API key)
+- **Basis data laporan warga:** PostgreSQL di Neon melalui `@neondatabase/serverless` (tanpa ORM, query berparameter)
 - **Pengolahan data build:** Node.js ESM (`scripts/build-data.mjs`) + `csv-parse` (hanya devDependency saat build)
 - **Pengambilan data awal:** Python 3 (`requests`, `beautifulsoup4`, pustaka standar)
-- **Arsitektur data:** 100% statis (berkas JSON hasil build di `public/data/`), tanpa backend dan tanpa database
+- **Arsitektur data:** Direktori SLB, wilayah, dan peta disajikan dari berkas JSON statis hasil build (`public/data/`); fitur laporan warga menyimpan masukan ke tabel `laporan` di Neon Postgres melalui route handler `POST /api/lapor`
 
 ---
 
@@ -67,11 +68,34 @@ npm install
 # 2. Bangun data JSON dari CSV di folder data/ (otomatis dipanggil juga saat npm run build)
 npm run build:data
 
-# 3. Jalankan server pengembangan lokal
+# 3. (Opsional untuk fitur /lapor) Siapkan variabel lingkungan di .env.local lalu inisialisasi tabel Neon
+npm run db:init
+
+# 4. Jalankan server pengembangan lokal
 npm run dev
 ```
 
 Buka [http://localhost:3000](http://localhost:3000) di peramban.
+
+### Menyiapkan Basis Data Neon (untuk fitur `/lapor`)
+
+1. Buat project baru di [Neon](https://neon.tech) dan salin *connection string* PostgreSQL.
+2. Salin berkas `.env.example` menjadi `.env.local` (jangan pernah meng-commit `.env.local` ke git).
+3. Isi kedua variabel lingkungan berikut di `.env.local`:
+   - `DATABASE_URL`: *connection string* PostgreSQL dari Neon.
+   - `REPORT_SALT`: string acak panjang (disarankan minimal 32 karakter acak) untuk *hashing* anonim pembatas spam.
+4. Jalankan skrip inisialisasi tabel (idempoten, aman dijalankan ulang):
+
+```bash
+npm run db:init
+```
+
+### Privasi dan Keamanan Fitur Laporan
+
+- **Query berparameter:** Semua akses basis data memakai *tagged template* `@neondatabase/serverless` tanpa penggabungan string SQL.
+- **Validasi server:** Semua kolom dibersihkan dari karakter kontrol, di-trim, dan divalidasi panjang/formatnya di server (termasuk NPSN 8 digit bila diisi dan jenis laporan terbatas pada 3 nilai yang diizinkan).
+- **Antispam tanpa layanan pihak ketiga:** Kolom *honeypot* tersembunyi (membalas sukses palsu tanpa menyimpan jika terisi), batas jeda pengiriman minimal 3 detik setelah formulir tampil, pemeriksaan kecocokan header `Origin`, dan pembatasan laju maksimal 5 laporan per jam per penanda anonim.
+- **Privasi pelapor:** Alamat IP mentah tidak pernah disimpan; hanya hash SHA-256 (`IP + REPORT_SALT`) yang dicatat untuk pembatasan laju. Formulir tidak meminta nama, email, atau nomor telepon pelapor, tidak mencatat isi masukan pengguna di log server, dan tidak pernah menampilkan atau merender isi laporan sebagai HTML ke publik.
 
 Perintah pemeriksaan dan produksi:
 
@@ -115,6 +139,7 @@ npm run start
 | `scripts/analisis.py` | Python | Memvalidasi konsistensi total program dan menghasilkan ringkasan per kab/kota (`ringkasan_kabkota.csv`). |
 | `scripts/cek_koordinat.py` | Python | Memeriksa sebaran status kelengkapan koordinat pada `detail.csv`. |
 | `scripts/build-data.mjs` | Node.js | Menggabungkan CSV di `data/`, membersihkan data, mengeluarkan Luar Negeri, memvalidasi angka, dan menulis JSON statis ke `public/data/`. |
+| `scripts/db-init.mjs` | Node.js | Menginisialisasi tabel `laporan` dan indeks `(ip_hash, dibuat_pada)` di Neon Postgres secara idempoten. |
 
 ### Cara pakai singkat skrip Python & etika pengambilan data
 
@@ -138,7 +163,7 @@ Prinsip etika crawling yang diterapkan di skrip:
 
 - **Struktur semantik & navigasi keyboard:** Skip link (*"Langsung ke konten utama"*), landmark `<header>`, `<nav>`, `<main>`, `<footer>`, satu `<h1>` per halaman, urutan heading teratur, dan fokus keyboard terlihat jelas (`outline: 3px solid #DACCB7`, offset `3px`).
 - **Target sentuh & keterbacaan:** Minimal `44×44px` pada kontrol interaktif, penanda non-warna (`✓` dan label teks) pada filter chip dan switch aktif, rasio kontras minimal WCAG AA di atas panel kaca gelap, serta dukungan Windows Forced Colors Mode.
-- **Panel Mode Aksesibel global:** Ukuran huruf 3 tingkat, kontras tinggi (panel hampir solid `#0F1417` + teks putih murni + scrim foto `0,88`), font ramah disleksia (`Lexend`), jarak baris longgar, pembaca suara konten utama (`speechSynthesis`), dan `Escape` menutup panel sambil mengembalikan fokus ke tombol pembuka.
+- **Panel Mode Aksesibel global:** Ukuran huruf 3 tingkat, kontras tinggi (panel hampir solid `#14100D` + teks putih murni + scrim foto `0,88`), font ramah disleksia (`Lexend`), jarak baris longgar, pembaca suara konten utama (`speechSynthesis`), dan `Escape` menutup panel sambil mengembalikan fokus ke tombol pembuka.
 - **Preferensi gerak & performa perangkat:** Animasi kemunculan halus (`IntersectionObserver`) hanya aktif pada `prefers-reduced-motion: no-preference`. Daftar panjang memakai `.glass-lite` (tanpa `backdrop-filter`) agar ringan di ponsel.
 - **Alternatif non-visual peta:** Tersedia tombol *"Tampilkan sebagai daftar"* di `/peta` untuk pembaca layar maupun saat peta gagal dimuat.
 
@@ -146,7 +171,7 @@ Prinsip etika crawling yang diterapkan di skrip:
 
 ## Catatan Penggunaan AI
 
-- **Ilustrasi latar (`public/images/hero.jpg`):** Gambar ilustrasi suasana belajar inklusif dibuat dengan alat AI generatif dan diberi keterangan *"Ilustrasi dibuat dengan AI"* di beranda, footer, dan halaman Tentang Data.
+- **Ilustrasi latar (`public/images/hero.jpg`):** Gambar ilustrasi suasana belajar inklusif dibuat dengan alat AI generatif. Keterangan asal ilustrasi dicatat di dokumentasi ini.
 - **Pengembangan kode:** Penulisan kode antarmuka, skrip pengolahan data, dan dokumentasi dibantu oleh asisten pemrograman berbasis AI, lalu diarahkan, diperiksa, dan divalidasi oleh pembuat proyek.
 - **Data:** Seluruh angka statistik, nama sekolah, alamat, dan status wilayah **tidak dibuat oleh AI**; semuanya dihitung langsung dari CSV hasil pengambilan data resmi Kemendikdasmen.
 
