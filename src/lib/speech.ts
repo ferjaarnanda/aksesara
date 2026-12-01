@@ -1,9 +1,3 @@
-export interface SpeechSupportInfo {
-  supported: boolean;
-  voicesLoaded: boolean;
-  indonesianVoice: SpeechSynthesisVoice | null;
-}
-
 export function isSpeechSupported(): boolean {
   return (
     typeof window !== "undefined" &&

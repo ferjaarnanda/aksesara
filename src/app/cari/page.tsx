@@ -11,7 +11,14 @@ import {
 export const metadata: Metadata = {
   title: "Cari Sekolah (SLB)",
   description:
-    "Cari dan saring Sekolah Luar Biasa (SLB) di seluruh Indonesia berdasarkan nama, NPSN, kabupaten/kota, provinsi, jenjang, dan status.",
+    "Cari dan saring Sekolah Luar Biasa (SLB) di seluruh Indonesia berdasarkan nama, NPSN, kabupaten/kota, provinsi, jenjang (TKLB, SDLB, SMPLB, SMLB), dan status.",
+  openGraph: {
+    title: "Cari Sekolah (SLB) | Aksesara",
+    description:
+      "Direktori pencarian Sekolah Luar Biasa (SLB) seluruh Indonesia dengan filter provinsi, jenjang, status, dan tautan rute Google Maps.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function CariPage() {
@@ -59,6 +66,14 @@ export default function CariPage() {
             totalNasional={ringkasan.total_sekolah}
           />
         </Suspense>
+
+        <noscript>
+          <div className="glass mt-6 p-6 text-sm text-cream">
+            Pencarian dan penyaringan langsung membutuhkan JavaScript di
+            peramban Anda. Data ringkasan wilayah tetap dapat dibaca tanpa
+            JavaScript di halaman Daerah Belum Terjangkau dan Tentang Data.
+          </div>
+        </noscript>
       </div>
     </div>
   );

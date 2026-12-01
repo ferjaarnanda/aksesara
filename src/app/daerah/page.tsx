@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   title: "Daerah Belum Terjangkau",
   description:
     "Daftar kabupaten/kota dan kecamatan di Indonesia di mana tidak ada SLB yang tercatat di data Kemendikdasmen.",
+  openGraph: {
+    title: "Daerah Belum Terjangkau | Aksesara",
+    description:
+      "Data kabupaten/kota dan kecamatan tanpa SLB tercatat di Referensi Data Kemendikdasmen, beserta penjelajah kecamatan per wilayah.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function DaerahPage() {

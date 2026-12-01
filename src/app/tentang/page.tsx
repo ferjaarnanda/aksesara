@@ -13,6 +13,13 @@ export const metadata: Metadata = {
   title: "Tentang Data & Metode",
   description:
     "Sumber data, metode penghitungan NPSN unik, batas data Kemendikdasmen, kelengkapan koordinat, dasar proyek SDG 4, dan kredit aset Aksesara.",
+  openGraph: {
+    title: "Tentang Data & Metode | Aksesara",
+    description:
+      "Penjelasan metode penghitungan NPSN unik vs total program, cakupan koordinat, batasan data Kemendikdasmen, dan kredit aset Aksesara.",
+    type: "website",
+    locale: "id_ID",
+  },
 };
 
 export default function TentangPage() {

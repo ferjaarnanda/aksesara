@@ -35,7 +35,15 @@ export const metadata: Metadata = {
     template: "%s | Aksesara",
   },
   description:
-    "Menemukan Sekolah Luar Biasa (SLB) di seluruh Indonesia, menunjukkan wilayah yang belum tercatat memiliki SLB berdasarkan data Kemendikdasmen, serta menyediakan alat bantu aksesibilitas.",
+    "Direktori dan pemetaan Sekolah Luar Biasa (SLB) seluruh Indonesia berdasarkan data Kemendikdasmen, wilayah belum terjangkau SLB tercatat, dan alat bantu aksesibilitas.",
+  openGraph: {
+    siteName: "Aksesara",
+    type: "website",
+    locale: "id_ID",
+    title: "Aksesara — Pendidikan Inklusif untuk Semua",
+    description:
+      "Temukan Sekolah Luar Biasa (SLB) di seluruh Indonesia, lihat daerah tanpa SLB tercatat di data Kemendikdasmen, dan gunakan alat bantu papan bicara.",
+  },
 };
 
 const A11Y_INIT_SCRIPT = `(function(){try{var raw=localStorage.getItem("aksesara_a11y");if(!raw)return;var p=JSON.parse(raw);var r=document.documentElement;if(p.text==="large"||p.text==="xlarge"||p.text==="normal")r.setAttribute("data-a11y-text",p.text);if(p.contrast==="high"||p.contrast==="default")r.setAttribute("data-a11y-contrast",p.contrast);if(p.font==="dyslexia"||p.font==="default")r.setAttribute("data-a11y-font",p.font);if(p.spacing==="relaxed"||p.spacing==="default")r.setAttribute("data-a11y-spacing",p.spacing);}catch(e){}})();`;

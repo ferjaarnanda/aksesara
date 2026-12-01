@@ -81,10 +81,6 @@ export function getKabkota(): KabkotaItem[] {
   return readJson<KabkotaItem[]>("kabkota.json");
 }
 
-export function getSekolah(): SekolahItem[] {
-  return readJson<SekolahItem[]>("sekolah.json");
-}
-
 const idNumberFormat = new Intl.NumberFormat("id-ID");
 const idDecimalFormat = new Intl.NumberFormat("id-ID", {
   minimumFractionDigits: 1,
