@@ -37,12 +37,12 @@ export default function BerandaPage() {
     <div className="site-container">
       {/* Hero penuh 100svh: blok teks di sepertiga bawah agar wajah di foto terlihat jelas di atasnya */}
       <section className="flex min-h-svh flex-col items-center justify-end pt-24 pb-[12svh] text-center">
-        <div className="hero-text-scrim flex w-full max-w-4xl flex-col items-center rounded-[36px] px-4 py-8 sm:px-8">
-          <h1 className="max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream">
+        <div className="flex w-full max-w-4xl flex-col items-center">
+          <h1 className="hero-text-shadow max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream">
             Temukan Sekolah Luar Biasa
           </h1>
 
-          <p className="mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg">
+          <p className="hero-text-shadow mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg">
             Cari SLB berdasarkan nama atau wilayah, dan lihat daerah yang belum
             tercatat memiliki SLB di data Kemendikdasmen.
           </p>
@@ -77,7 +77,7 @@ export default function BerandaPage() {
           </form>
 
           {/* Satu baris kecil angka dari data + sumber & bulan */}
-          <p className="mt-5 text-sm text-cream-muted">
+          <p className="hero-text-shadow mt-5 text-sm text-cream-muted">
             Mencakup{" "}
             <strong className="font-semibold text-cream">
               {formatAngka(ringkasan.total_sekolah)} SLB

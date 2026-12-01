@@ -26,8 +26,6 @@
   --scrim-top: rgba(30, 20, 14, 0.34);
   --scrim-mid: rgba(30, 20, 14, 0.22);
   --scrim-bottom: rgba(30, 20, 14, 0.3);
-  --hero-radial-center: rgba(30, 20, 14, 0.6);
-  --hero-radial-mid: rgba(30, 20, 14, 0.42);
 
   /* Tipografi & aksesibilitas */
   --leading-body: 1.65;
@@ -59,8 +57,6 @@ html[data-a11y-contrast="high"] {
   --scrim-top: rgba(20, 16, 13, 0.88);
   --scrim-mid: rgba(20, 16, 13, 0.88);
   --scrim-bottom: rgba(20, 16, 13, 0.88);
-  --hero-radial-center: rgba(20, 16, 13, 0.72);
-  --hero-radial-mid: rgba(20, 16, 13, 0.45);
 }
 
 /* Ukuran huruf (3 tingkat) */
@@ -180,24 +176,32 @@ html[data-a11y-font="dyslexia"] textarea {
     filter: saturate(1.08) contrast(1.04);
   }
 
-  /* Scrim vertikal hangat di atas foto fixed (0.34 -> 0.22 -> 0.30) */
+  /* Scrim lembut tanpa tepi di atas foto fixed (radial bawah + gradasi dasar + scrim vertikal) */
   .hero-scrim {
-    background: linear-gradient(
-      to bottom,
-      var(--scrim-top) 0%,
-      var(--scrim-mid) 48%,
-      var(--scrim-bottom) 100%
-    );
+    background:
+      radial-gradient(
+        ellipse 70% 55% at 50% 72%,
+        rgba(30, 20, 14, 0.5) 0%,
+        rgba(30, 20, 14, 0.34) 40%,
+        rgba(30, 20, 14, 0.12) 75%,
+        transparent 100%
+      ),
+      linear-gradient(to top, rgba(30, 20, 14, 0.4) 0%, transparent 55%),
+      linear-gradient(
+        to bottom,
+        var(--scrim-top) 0%,
+        var(--scrim-mid) 48%,
+        var(--scrim-bottom) 100%
+      );
   }
 
-  /* Scrim radial khusus di belakang blok teks hero beranda agar teks tetap >= 4.5:1 */
-  .hero-text-scrim {
-    background: radial-gradient(
-      ellipse 84% 80% at 50% 48%,
-      var(--hero-radial-center) 0%,
-      var(--hero-radial-mid) 48%,
-      rgba(30, 20, 14, 0) 78%
-    );
+  html[data-a11y-contrast="high"] .hero-scrim {
+    background: rgba(20, 16, 13, 0.88);
+  }
+
+  /* Bayangan teks halus untuk keterbacaan teks hero di atas foto */
+  .hero-text-shadow {
+    text-shadow: 0 1px 14px rgba(30, 20, 14, 0.55);
   }
 
   /* Komponen kaca cokelat asap hangat */
