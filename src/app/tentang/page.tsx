@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import { Reveal } from "@/components/Reveal";
 import {
   formatAngka,
@@ -212,7 +211,7 @@ export default function TentangPage() {
                     href={REPO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+                    className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                   >
                     {REPO_LABEL}
                   </a>
@@ -221,12 +220,11 @@ export default function TentangPage() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/cari" className="btn-primary-pill text-sm">
-                <span>Mulai cari SLB</span>
-                <ArrowCircleIcon />
+              <Link href="/cari" className="btn-action text-sm">
+                Buka Cari SLB
               </Link>
               <Link href="/daerah" className="btn-glass-pill text-sm">
-                <span>Lihat daerah belum terjangkau</span>
+                Lihat daerah tanpa SLB tercatat
               </Link>
             </div>
           </section>

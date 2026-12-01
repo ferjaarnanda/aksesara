@@ -81,7 +81,7 @@ export default function DaerahPage() {
             Tahu sekolah yang belum tercatat?{" "}
             <Link
               href="/lapor"
-              className="inline-flex min-h-11 items-center font-semibold text-cream underline underline-offset-4 hover:text-sand"
+              className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
             >
               Laporkan di sini.
             </Link>
@@ -89,7 +89,7 @@ export default function DaerahPage() {
         </div>
 
         <dl className="mt-8 grid gap-5 border-t border-glass-border pt-7 sm:grid-cols-3 lg:gap-6">
-          <div className="border-l-2 border-warm pl-4">
+          <div>
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Kab/Kota Tanpa SLB Tercatat
             </dt>
@@ -103,7 +103,7 @@ export default function DaerahPage() {
             </dd>
           </div>
 
-          <div className="border-l-2 border-warm pl-4">
+          <div>
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Kecamatan Tanpa SLB Tercatat
             </dt>
@@ -116,7 +116,7 @@ export default function DaerahPage() {
             </dd>
           </div>
 
-          <div className="border-l-2 border-warm pl-4">
+          <div>
             <dt className="text-xs font-semibold tracking-wider text-sand uppercase">
               Total SLB Tercatat Nasional
             </dt>

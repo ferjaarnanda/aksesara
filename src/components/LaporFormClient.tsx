@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import {
   ALLOWED_JENIS,
   JENIS_LAPORAN_LIST,
@@ -192,12 +191,12 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
         aria-labelledby="judul-laporan-sukses"
         className="glass p-5 outline-none sm:p-6 lg:p-9"
       >
-        <span className="inline-flex items-center rounded-full bg-badge px-3.5 py-1 text-xs font-semibold tracking-wider text-cream uppercase">
-          Laporan Diterima
-        </span>
+        <p className="text-xs font-semibold tracking-wider text-sand uppercase">
+          Laporan diterima
+        </p>
         <h2
           id="judul-laporan-sukses"
-          className="mt-4 text-2xl text-cream sm:text-3xl"
+          className="mt-3 text-2xl text-cream sm:text-3xl"
         >
           Terima kasih atas laporan Anda
         </h2>
@@ -213,10 +212,9 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
           <button
             type="button"
             onClick={handleResetForNew}
-            className="btn-primary-pill text-sm"
+            className="btn-action text-sm"
           >
-            <span>Kirim laporan lain</span>
-            <ArrowCircleIcon />
+            Kirim laporan lain
           </button>
           <Link href="/cari" className="btn-glass-pill text-sm">
             Kembali ke Cari SLB
@@ -305,10 +303,10 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
                 <label
                   key={option.value}
                   htmlFor={inputId}
-                  className={`flex min-h-14 cursor-pointer flex-col justify-between rounded-[20px] border p-4 transition-colors ${
+                  className={`flex min-h-14 cursor-pointer flex-col justify-between rounded-xl border p-4 transition-colors ${
                     checked
                       ? "border-btn-bg bg-btn-bg text-btn-ink"
-                      : "glass-lite text-cream hover:border-sand"
+                      : "border-glass-border-subtle bg-bg-base/60 text-cream hover:border-glass-border-strong"
                   }`}
                 >
                   <div className="flex items-start gap-2.5">
@@ -460,7 +458,7 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
               errors.alamat ? "help-alamat err-alamat" : "help-alamat"
             }
             placeholder="Contoh: Jl. Pendidikan No. 12, Kelurahan Melati"
-            className="mt-2 w-full rounded-[20px] border border-glass-border-strong bg-bg-base/68 px-4 py-3 text-base text-cream placeholder:text-cream/72"
+            className="mt-2 w-full rounded-xl border border-glass-border-subtle bg-bg-base/68 px-4 py-3 text-base text-cream placeholder:text-cream/72"
           />
           {errors.alamat && (
             <p
@@ -612,7 +610,7 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
                 : "help-keterangan"
             }
             placeholder="Contoh: Sekolah ini melayani jenjang SDLB dan SMPLB, alamat sudah pindah ke jalan baru."
-            className="mt-2 w-full rounded-[20px] border border-glass-border-strong bg-bg-base/68 px-4 py-3 text-base text-cream placeholder:text-cream/72"
+            className="mt-2 w-full rounded-xl border border-glass-border-subtle bg-bg-base/68 px-4 py-3 text-base text-cream placeholder:text-cream/72"
           />
           {errors.keterangan && (
             <p
@@ -639,10 +637,9 @@ export function LaporFormClient({ provinsiList }: LaporFormClientProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="btn-primary-pill text-sm sm:text-base disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-action text-sm sm:text-base disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span>{submitting ? "Mengirim laporan..." : "Kirim laporan"}</span>
-            <ArrowCircleIcon />
+            {submitting ? "Mengirim laporan..." : "Kirim laporan"}
           </button>
           {submitting && (
             <span className="text-sm text-cream-muted" aria-live="polite">

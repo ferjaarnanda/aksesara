@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 
 export const metadata: Metadata = {
   title: "Halaman Tidak Ditemukan",
@@ -30,9 +29,8 @@ export default function NotFound() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href="/cari" className="btn-primary-pill text-sm sm:text-base">
-            <span>Cari SLB</span>
-            <ArrowCircleIcon />
+          <Link href="/cari" className="btn-action text-sm sm:text-base">
+            Buka Cari SLB
           </Link>
           <Link href="/" className="btn-glass-pill text-sm sm:text-base">
             Kembali ke Beranda

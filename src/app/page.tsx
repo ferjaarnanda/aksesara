@@ -133,7 +133,7 @@ export default function BerandaPage() {
               </div>
 
               <dl className="mt-8 grid grid-cols-1 gap-5 border-t border-glass-border pt-6 sm:grid-cols-3">
-                <div className="border-l-2 border-warm pl-4">
+                <div>
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     SLB Tercatat
                   </dt>
@@ -146,7 +146,7 @@ export default function BerandaPage() {
                   </dd>
                 </div>
 
-                <div className="border-l-2 border-warm pl-4">
+                <div>
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kab/Kota Tanpa SLB Tercatat
                   </dt>
@@ -158,7 +158,7 @@ export default function BerandaPage() {
                   </dd>
                 </div>
 
-                <div className="border-l-2 border-warm pl-4">
+                <div>
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kecamatan Tanpa SLB Tercatat
                   </dt>

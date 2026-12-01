@@ -4,7 +4,6 @@ import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { SekolahItem } from "@/lib/data";
 import {
   applyAksesaraMapPalette,
@@ -659,10 +658,10 @@ export default function PetaMapClient({
               aria-expanded={showList}
               aria-controls="daftar-alternatif-peta"
               onClick={() => setShowList((prev) => !prev)}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
                 showList
                   ? "border-btn-bg bg-btn-bg text-btn-ink"
-                  : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                  : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
               }`}
             >
               {showList && <span aria-hidden="true">✓</span>}
@@ -748,10 +747,9 @@ export default function PetaMapClient({
                     <button
                       type="button"
                       onClick={() => setShowList(true)}
-                      className="btn-primary-pill text-sm"
+                      className="btn-action text-sm"
                     >
-                      <span>Tampilkan sebagai daftar</span>
-                      <ArrowCircleIcon />
+                      Tampilkan sebagai daftar
                     </button>
                     <Link href="/cari" className="btn-glass-pill text-sm">
                       Buka halaman Cari SLB
@@ -773,15 +771,19 @@ export default function PetaMapClient({
               <div className="space-y-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-flex rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
-                      {selectedSchool.status === "NEGERI" ? "Negeri" : "Swasta"}
-                    </span>
-                    <h2 className="mt-2 font-serif text-xl text-cream">
+                    <h2 className="font-serif text-xl text-cream">
                       {selectedSchool.nama}
                     </h2>
-                    <p className="mt-1 text-xs text-cream-muted">
-                      NPSN:{" "}
-                      <span className="tabular-nums">{selectedSchool.id}</span>
+                    <p className="mt-1 text-xs text-cream-muted tabular-nums">
+                      {[
+                        selectedSchool.status === "NEGERI"
+                          ? "Negeri"
+                          : "Swasta",
+                        selectedSchool.jenjang.join(", "),
+                        `NPSN ${selectedSchool.id}`,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </p>
                   </div>
                   <button
@@ -793,22 +795,6 @@ export default function PetaMapClient({
                     Tutup ✕
                   </button>
                 </div>
-
-                {selectedSchool.jenjang.length > 0 && (
-                  <div
-                    className="flex flex-wrap gap-1.5"
-                    aria-label="Jenjang layanan"
-                  >
-                    {selectedSchool.jenjang.map((j) => (
-                      <span
-                        key={j}
-                        className="rounded-full border border-glass-border-strong bg-bg-base/60 px-2.5 py-0.5 text-xs font-semibold text-cream"
-                      >
-                        {j}
-                      </span>
-                    ))}
-                  </div>
-                )}
 
                 <div className="space-y-1.5 text-sm text-cream-muted">
                   {selectedSchool.alamat && (
@@ -845,10 +831,10 @@ export default function PetaMapClient({
                         href={`https://www.google.com/maps/search/?api=1&query=${selectedSchool.lat},${selectedSchool.lon}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary-pill w-full justify-between text-xs"
+                        aria-label={`Lihat rute ke ${selectedSchool.nama} di Google Maps`}
+                        className="btn-action w-full text-xs"
                       >
-                        <span>Buka rute di Google Maps</span>
-                        <ArrowCircleIcon />
+                        Lihat rute di Google Maps
                       </a>
                     )}
 
@@ -859,13 +845,13 @@ export default function PetaMapClient({
                       rel="noopener noreferrer"
                       className="btn-glass-pill w-full text-xs"
                     >
-                      Lihat di Referensi Data Kemendikdasmen
+                      Profil resmi Kemendikdasmen
                     </a>
                   )}
 
                   <Link
                     href={`/cari?q=${encodeURIComponent(selectedSchool.id)}`}
-                    className="btn-glass-pill w-full text-xs"
+                    className="inline-flex min-h-11 items-center justify-center text-xs font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                   >
                     Buka di Cari SLB
                   </Link>
@@ -968,30 +954,34 @@ export default function PetaMapClient({
             </button>
           </div>
 
-          <ul className="mt-5 grid gap-5 md:grid-cols-2 lg:gap-6">
+          <ul className="mt-5 divide-y divide-[rgba(244,237,224,0.14)] border-t border-glass-border">
             {visibleListItems.map((item) => {
               const refUrl =
                 item.detail_url && item.detail_url.startsWith("/")
                   ? `${KEMENDIKDASMEN_BASE}${item.detail_url}`
                   : null;
+              const statusLabel =
+                item.status === "NEGERI" ? "Negeri" : "Swasta";
+              const metaLine = [
+                statusLabel,
+                item.jenjang.join(", "),
+                `NPSN ${item.id}`,
+              ]
+                .filter(Boolean)
+                .join(" · ");
               return (
                 <li
                   key={item.id}
-                  className="glass-lite flex flex-col justify-between p-5"
+                  className="flex flex-col gap-3 py-4 md:flex-row md:items-start md:justify-between md:gap-8"
                 >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-serif text-lg text-cream">
-                        {item.nama}
-                      </h3>
-                      <span className="shrink-0 rounded-full bg-badge px-2.5 py-0.5 text-xs font-semibold text-cream">
-                        {item.status === "NEGERI" ? "Negeri" : "Swasta"}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs text-cream-muted">
-                      NPSN {item.id}, jenjang: {item.jenjang.join(", ") || "-"}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-serif text-lg text-cream">
+                      {item.nama}
+                    </h3>
+                    <p className="mt-1 text-xs text-cream-muted tabular-nums">
+                      {metaLine}
                     </p>
-                    <p className="mt-2 text-sm text-cream-muted">
+                    <p className="mt-1.5 text-sm text-cream-muted">
                       {[
                         item.alamat,
                         item.kecamatan,
@@ -1002,11 +992,11 @@ export default function PetaMapClient({
                         .join(", ")}
                     </p>
                     {item.telepon && (
-                      <p className="mt-2 text-xs text-cream-muted">
-                        Telepon sekolah (sesuai data Kemendikdasmen):{" "}
+                      <p className="mt-1 text-xs text-cream-muted">
+                        Telepon:{" "}
                         <a
                           href={`tel:${item.telepon.replace(/[^+\d]/g, "")}`}
-                          className="font-semibold text-cream underline underline-offset-2"
+                          className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                         >
                           {item.telepon}
                         </a>
@@ -1014,32 +1004,27 @@ export default function PetaMapClient({
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap gap-2 border-t border-glass-border pt-3">
+                  <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1 text-sm md:flex-col md:items-end md:text-right">
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${item.lat},${item.lon}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary-pill text-xs"
+                      aria-label={`Lihat rute ke ${item.nama} di Google Maps`}
+                      className="inline-flex min-h-11 items-center font-semibold text-cream underline decoration-glass-border-strong underline-offset-4 hover:decoration-warm"
                     >
-                      <span>Buka rute di Google Maps</span>
-                      <ArrowCircleIcon />
+                      Lihat rute
                     </a>
                     {refUrl && (
                       <a
                         href={refUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-glass-pill text-xs"
+                        aria-label={`Profil resmi ${item.nama} di Referensi Data Kemendikdasmen`}
+                        className="inline-flex min-h-11 items-center text-cream-muted underline decoration-glass-border-strong underline-offset-4 hover:text-cream hover:decoration-warm"
                       >
-                        Referensi Kemendikdasmen
+                        Profil resmi
                       </a>
                     )}
-                    <Link
-                      href={`/cari?q=${encodeURIComponent(item.id)}`}
-                      className="btn-glass-pill text-xs"
-                    >
-                      Detail di Cari SLB
-                    </Link>
                   </div>
                 </li>
               );

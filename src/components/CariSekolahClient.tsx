@@ -355,10 +355,10 @@ export function CariSekolahClient({
                       setJenjang(opt.value);
                       setPage(1);
                     }}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
                       active
                         ? "border-btn-bg bg-btn-bg text-btn-ink"
-                        : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
+                        : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong hover:bg-bg-base/75"
                     }`}
                   >
                     {active && <span aria-hidden="true">✓</span>}
@@ -385,10 +385,10 @@ export function CariSekolahClient({
                       setStatus(opt.value);
                       setPage(1);
                     }}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
                       active
                         ? "border-btn-bg bg-btn-bg text-btn-ink"
-                        : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand hover:bg-bg-base/75"
+                        : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong hover:bg-bg-base/75"
                     }`}
                   >
                     {active && <span aria-hidden="true">✓</span>}

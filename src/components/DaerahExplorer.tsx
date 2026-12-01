@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { KabkotaItem } from "@/lib/data";
 
 interface DaerahExplorerProps {
@@ -114,14 +113,11 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
 
             {activeKab.jumlah_sekolah > 0 && (
               <Link
-                href={`/cari?q=${encodeURIComponent(activeKab.nama)}`}
-                className="btn-primary-pill text-sm"
+                href={`/cari?prov=${encodeURIComponent(activeKab.provinsi)}&kab=${encodeURIComponent(activeKab.nama)}`}
+                className="btn-glass-pill text-sm"
               >
-                <span>
-                  Lihat {idNumber.format(activeKab.jumlah_sekolah)} SLB di
-                  wilayah ini
-                </span>
-                <ArrowCircleIcon />
+                Lihat {idNumber.format(activeKab.jumlah_sekolah)} SLB di wilayah
+                ini
               </Link>
             )}
           </div>
@@ -169,11 +165,11 @@ export function DaerahExplorer({ kabkotaList }: DaerahExplorerProps) {
                   {idNumber.format(activeKab.daftar_kecamatan_tanpa_slb.length)}{" "}
                   kecamatan)
                 </h4>
-                <ul className="mt-3 grid grid-cols-1 gap-2.5 text-sm text-cream sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-3 grid grid-cols-1 gap-2 text-sm text-cream sm:grid-cols-2 lg:grid-cols-3">
                   {activeKab.daftar_kecamatan_tanpa_slb.map((kecNama) => (
                     <li
                       key={kecNama}
-                      className="glass-lite rounded-2xl px-4 py-2.5"
+                      className="rounded-xl border border-glass-border-subtle bg-bg-base/55 px-4 py-2.5"
                     >
                       {kecNama}
                     </li>

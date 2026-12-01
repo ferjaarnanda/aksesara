@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import {
   isSpeechSupported,
   pickIndonesianVoice,
@@ -242,10 +241,10 @@ export function PapanBicaraClient() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setRate(opt.value)}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
                       active
                         ? "border-btn-bg bg-btn-bg text-btn-ink"
-                        : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                        : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
                     }`}
                   >
                     {active && <span aria-hidden="true">✓</span>}
@@ -304,10 +303,10 @@ export function PapanBicaraClient() {
                   aria-selected={active}
                   aria-controls={`panel-${kat.id}`}
                   onClick={() => setActiveCategoryId(kat.id)}
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-5 py-2 text-sm font-semibold transition-colors ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-5 py-2 text-sm font-semibold transition-colors ${
                     active
                       ? "border-btn-bg bg-btn-bg text-btn-ink"
-                      : "border-glass-border-strong bg-bg-base/55 text-cream hover:border-sand"
+                      : "border-glass-border-subtle bg-bg-base/55 text-cream hover:border-glass-border-strong"
                   }`}
                 >
                   {active && <span aria-hidden="true">✓</span>}
@@ -331,10 +330,10 @@ export function PapanBicaraClient() {
                 key={kalimat}
                 type="button"
                 onClick={() => speakText(kalimat)}
-                className={`min-h-20 rounded-[22px] border p-5 text-left transition-colors ${
+                className={`min-h-20 rounded-xl border p-5 text-left transition-colors ${
                   isSpeaking
                     ? "border-btn-bg bg-btn-bg text-btn-ink"
-                    : "glass-lite text-cream hover:border-sand hover:bg-bg-base/80"
+                    : "border-glass-border-subtle bg-bg-base/65 text-cream hover:border-glass-border-strong hover:bg-bg-base/80"
                 }`}
               >
                 <span className="block text-lg leading-snug font-semibold sm:text-xl">
@@ -380,7 +379,7 @@ export function PapanBicaraClient() {
             value={customText}
             onChange={(e) => setCustomText(e.target.value)}
             placeholder="Contoh: Selamat pagi, saya ingin menanyakan jadwal pendaftaran siswa baru."
-            className="w-full rounded-[20px] border border-glass-border-strong bg-bg-base/65 p-4 text-lg text-cream placeholder:text-cream/65"
+            className="w-full rounded-xl border border-glass-border-subtle bg-bg-base/65 p-4 text-lg text-cream placeholder:text-cream/65"
           />
 
           <div className="flex flex-wrap items-center gap-3">
@@ -389,10 +388,9 @@ export function PapanBicaraClient() {
               disabled={
                 !customText.trim() || voiceStatus === "unsupported"
               }
-              className="btn-primary-pill text-sm disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-action text-sm disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <span>Ucapkan teks</span>
-              <ArrowCircleIcon />
+              Ucapkan teks
             </button>
 
             <button

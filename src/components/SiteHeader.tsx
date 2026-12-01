@@ -132,10 +132,10 @@ export function SiteHeader() {
                       <Link
                         href={item.href}
                         aria-current={isActive ? "page" : undefined}
-                        className={`inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                        className={`inline-flex min-h-11 items-center rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                           isActive
-                            ? "bg-cream/18 font-semibold text-cream ring-1 ring-sand/55"
-                            : "text-cream-muted hover:bg-cream/10 hover:text-cream"
+                            ? "font-semibold text-cream underline decoration-warm decoration-2 underline-offset-8"
+                            : "text-cream-muted hover:text-cream hover:underline hover:decoration-warm hover:underline-offset-8"
                         }`}
                       >
                         {item.label}
@@ -193,15 +193,15 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={isActive ? "page" : undefined}
                       onClick={() => closeMenu(false)}
-                      className={`flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base transition-colors ${
+                      className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-base transition-colors ${
                         isActive
-                          ? "bg-cream/18 font-semibold text-cream ring-1 ring-sand/60"
+                          ? "border-l-2 border-warm bg-cream/10 font-semibold text-cream"
                           : "text-cream hover:bg-cream/10"
                       }`}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="text-xs text-sand" aria-hidden="true">
+                        <span className="text-xs text-cream-muted" aria-hidden="true">
                           Aktif
                         </span>
                       )}
