@@ -35,21 +35,16 @@ export default function BerandaPage() {
 
   return (
     <div className="site-container">
-      {/* Hero terpusat hampir satu layar penuh di atas foto background fixed */}
-      <section className="flex min-h-[78svh] flex-col items-center justify-center py-10 text-center sm:min-h-[86svh] sm:py-14">
-        <div className="hero-text-scrim my-auto flex w-full max-w-3xl flex-col items-center rounded-[36px] px-4 py-10 sm:px-10 sm:py-12">
-          <p className="glass-pill inline-flex items-center px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cream uppercase">
-            Direktori &amp; Data Akses SLB Indonesia
-          </p>
-
-          <h1 className="mt-6 text-balance text-4xl text-cream sm:text-5xl lg:text-6xl">
-            Temukan Sekolah Luar Biasa di sekitar Anda.
+      {/* Hero penuh 100svh: blok teks di sepertiga bawah agar wajah di foto terlihat jelas di atasnya */}
+      <section className="flex min-h-svh flex-col items-center justify-end pt-24 pb-[12svh] text-center">
+        <div className="hero-text-scrim flex w-full max-w-4xl flex-col items-center rounded-[36px] px-4 py-8 sm:px-8">
+          <h1 className="max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream">
+            Temukan Sekolah Luar Biasa
           </h1>
 
-          <p className="mt-5 max-w-[56ch] text-base text-cream-muted sm:text-lg">
-            Aksesara membantu orang tua dan guru mencari SLB berdasarkan nama
-            atau wilayah, sekaligus menunjukkan daerah yang belum tercatat
-            memiliki SLB di data resmi Kemendikdasmen.
+          <p className="mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg">
+            Cari SLB berdasarkan nama atau wilayah, dan lihat daerah yang belum
+            tercatat memiliki SLB di data Kemendikdasmen.
           </p>
 
           {/* Kotak cari pill kaca lebar dengan tombol pill krem */}
@@ -58,7 +53,7 @@ export default function BerandaPage() {
             method="get"
             role="search"
             aria-label="Cari sekolah luar biasa"
-            className="mt-8 w-full max-w-2xl"
+            className="mt-7 w-full max-w-2xl"
           >
             <label htmlFor="beranda-cari" className="sr-only">
               Cari nama sekolah, NPSN, atau kabupaten/kota
@@ -69,7 +64,7 @@ export default function BerandaPage() {
                 name="q"
                 type="search"
                 placeholder="Cari nama SLB, NPSN, atau kota..."
-                className="min-h-12 w-full flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-cream placeholder:text-cream/70 focus:outline-none sm:px-5"
+                className="min-h-12 w-full flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-cream placeholder:text-cream/75 focus:outline-none sm:px-5"
               />
               <button
                 type="submit"

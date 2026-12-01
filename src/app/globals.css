@@ -134,13 +134,15 @@ html[data-a11y-font="dyslexia"] textarea {
   word-spacing: 0.08em;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  color: var(--text-primary);
-  line-height: 1.18;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.18;
+  }
 }
 
 @layer components {
