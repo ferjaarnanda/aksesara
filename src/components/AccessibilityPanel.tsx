@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -7,11 +8,18 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import {
+  extractMainContentText,
+  isSpeechSupported,
+  pickIndonesianVoice,
+  splitTextForSpeech,
+} from "@/lib/speech";
 
 type TextSize = "normal" | "large" | "xlarge";
 type ContrastMode = "default" | "high";
 type FontMode = "default" | "dyslexia";
 type SpacingMode = "default" | "relaxed";
+type ReaderState = "idle" | "reading" | "paused";
 
 interface A11yPrefs {
   text: TextSize;
@@ -93,7 +101,10 @@ function saveStoredPrefs(prefs: A11yPrefs) {
 }
 
 export function AccessibilityPanel() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [readerState, setReaderState] = useState<ReaderState>("idle");
+  const [readerNote, setReaderNote] = useState<string | null>(null);
   const prefs = useSyncExternalStore(
     subscribe,
     getClientSnapshot,
@@ -106,6 +117,82 @@ export function AccessibilityPanel() {
     applyPrefsToDocument(prefs);
   }, [prefs]);
 
+  const stopReading = useCallback(() => {
+    if (isSpeechSupported()) {
+      window.speechSynthesis.cancel();
+    }
+    setReaderState("idle");
+  }, []);
+
+  // Hentikan pembaca halaman saat pengguna berpindah rute
+  useEffect(() => {
+    if (isSpeechSupported()) {
+      window.speechSynthesis.cancel();
+    }
+    queueMicrotask(() => setReaderState("idle"));
+  }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      if (isSpeechSupported()) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  const readCurrentPage = useCallback(() => {
+    if (!isSpeechSupported()) {
+      setReaderNote(
+        "Peramban ini tidak mendukung pembaca suara (speechSynthesis)."
+      );
+      return;
+    }
+
+    const text = extractMainContentText();
+    if (!text) {
+      setReaderNote("Tidak ada teks konten utama untuk dibaca.");
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    synth.cancel();
+
+    const chunks = splitTextForSpeech(text);
+    const idVoice = pickIndonesianVoice(synth.getVoices());
+
+    setReaderNote(
+      idVoice
+        ? null
+        : "Suara bahasa Indonesia belum terdeteksi; memakai suara bawaan perangkat."
+    );
+    setReaderState("reading");
+
+    chunks.forEach((chunk, index) => {
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      utterance.lang = "id-ID";
+      if (idVoice) {
+        utterance.voice = idVoice;
+      }
+      if (index === chunks.length - 1) {
+        utterance.onend = () => setReaderState("idle");
+        utterance.onerror = () => setReaderState("idle");
+      }
+      synth.speak(utterance);
+    });
+  }, []);
+
+  const togglePauseResume = useCallback(() => {
+    if (!isSpeechSupported()) return;
+    const synth = window.speechSynthesis;
+    if (readerState === "reading") {
+      synth.pause();
+      setReaderState("paused");
+    } else if (readerState === "paused") {
+      synth.resume();
+      setReaderState("reading");
+    }
+  }, [readerState]);
+
   const updatePref = useCallback(
     <K extends keyof A11yPrefs>(key: K, value: A11yPrefs[K]) => {
       const current = getClientSnapshot();
@@ -116,7 +203,9 @@ export function AccessibilityPanel() {
 
   const resetPrefs = useCallback(() => {
     saveStoredPrefs(DEFAULT_PREFS);
-  }, []);
+    stopReading();
+    setReaderNote(null);
+  }, [stopReading]);
 
   const closePanel = useCallback(() => {
     setOpen(false);
@@ -154,7 +243,7 @@ export function AccessibilityPanel() {
           id="panel-mode-aksesibel"
           role="region"
           aria-label="Pengaturan mode aksesibel"
-          className="glass mb-3 w-[min(22.5rem,calc(100vw-2rem))] p-5 text-cream"
+          className="glass mb-3 max-h-[82svh] w-[min(22.5rem,calc(100vw-2rem))] overflow-y-auto p-5 text-cream"
         >
           <div className="flex items-center justify-between gap-2 border-b border-glass-border pb-3">
             <h2 className="font-sans text-base font-bold text-cream">
@@ -306,12 +395,57 @@ export function AccessibilityPanel() {
               </button>
             </div>
 
+            {/* Pembaca halaman (Web Speech API) */}
+            <div className="border-t border-glass-border pt-4">
+              <p className="text-sm font-semibold text-cream">
+                Pembaca suara halaman
+              </p>
+              <p className="mt-0.5 text-xs text-cream-muted">
+                Membacakan isi utama halaman ini tanpa mengulang menu navigasi.
+              </p>
+
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {readerState === "idle" ? (
+                  <button
+                    type="button"
+                    onClick={readCurrentPage}
+                    className="min-h-11 flex-1 rounded-full border border-btn-bg bg-btn-bg px-4 py-2 text-xs font-semibold text-btn-ink hover:bg-btn-hover"
+                  >
+                    Baca halaman ini
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={togglePauseResume}
+                      className="min-h-11 flex-1 rounded-full border border-btn-bg bg-btn-bg px-3.5 py-2 text-xs font-semibold text-btn-ink hover:bg-btn-hover"
+                    >
+                      {readerState === "reading" ? "Jeda" : "Lanjutkan"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={stopReading}
+                      className="btn-glass-pill flex-1 text-xs"
+                    >
+                      Berhenti
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {readerNote && (
+                <p className="mt-2 text-xs text-cream-muted" role="status">
+                  {readerNote}
+                </p>
+              )}
+            </div>
+
             {/* Reset */}
             <div className="border-t border-glass-border pt-3">
               <button
                 type="button"
                 onClick={resetPrefs}
-                disabled={!isModified}
+                disabled={!isModified && readerState === "idle"}
                 className="btn-glass-pill w-full text-sm disabled:cursor-not-allowed disabled:opacity-45"
               >
                 Atur ulang ke bawaan
@@ -336,7 +470,7 @@ export function AccessibilityPanel() {
           Aa
         </span>
         <span>Mode Aksesibel</span>
-        {isModified && (
+        {(isModified || readerState !== "idle") && (
           <span className="rounded-full bg-btn-bg px-2 py-0.5 text-xs font-bold text-btn-ink">
             Aktif
           </span>
