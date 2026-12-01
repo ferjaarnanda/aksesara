@@ -44,7 +44,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-4 z-40 mx-auto mt-4 w-full max-w-[1200px] px-3 sm:px-6">
-      <div className="glass-pill flex items-center justify-between gap-3 px-2.5 py-2 sm:px-3.5">
+      <div className="glass-header flex items-center justify-between gap-3 px-2.5 py-2 sm:px-3.5">
         {/* Kiri: logo dalam plakat pill krem agar teks gelap logo terbaca jelas tanpa diubah */}
         <Link
           href="/"

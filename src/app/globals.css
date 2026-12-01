@@ -2,26 +2,32 @@
 
 :root {
   color-scheme: dark;
-  --bg-base: #1b2024;
+  --bg-base: #1e140e;
   --text-primary: #f4ede0;
-  --text-secondary: rgba(244, 237, 224, 0.82);
+  --text-secondary: rgba(244, 237, 224, 0.88);
   --btn-bg: #f4ede0;
   --btn-bg-hover: #fff9ee;
-  --btn-ink: #2b3238;
+  --btn-ink: #1e140e;
   --accent-sand: #c7b29d;
-  --accent-badge: #4a5d70;
+  /* Dua warna aksen dari logo Aksesara (hangat terakota & hijau zaitun) */
+  --accent-warm: #bc6f4a;
+  --accent-badge: #6b6a36;
   --focus-ring: #daccb7;
 
-  /* Glass & scrim tokens */
-  --glass-bg: rgba(43, 50, 56, 0.58);
-  --glass-bg-fallback: rgba(27, 32, 36, 0.88);
-  --glass-lite-bg: rgba(43, 50, 56, 0.72);
-  --glass-border: rgba(244, 237, 224, 0.18);
-  --glass-border-strong: rgba(199, 178, 157, 0.38);
-  --glass-hover-bg: rgba(56, 65, 73, 0.7);
-  --glass-shadow: 0 12px 32px rgba(10, 14, 18, 0.24);
-  --scrim-edge: rgba(27, 32, 36, 0.55);
-  --scrim-mid: rgba(27, 32, 36, 0.72);
+  /* Kaca cokelat asap hangat & scrim ringan */
+  --glass-bg: rgba(42, 29, 21, 0.62);
+  --glass-header-bg: rgba(42, 29, 21, 0.78);
+  --glass-bg-fallback: rgba(30, 20, 14, 0.92);
+  --glass-lite-bg: rgba(42, 29, 21, 0.74);
+  --glass-border: rgba(244, 237, 224, 0.2);
+  --glass-border-strong: rgba(199, 178, 157, 0.42);
+  --glass-hover-bg: rgba(58, 40, 29, 0.82);
+  --glass-shadow: 0 12px 32px rgba(14, 9, 6, 0.26);
+  --scrim-top: rgba(30, 20, 14, 0.34);
+  --scrim-mid: rgba(30, 20, 14, 0.22);
+  --scrim-bottom: rgba(30, 20, 14, 0.3);
+  --hero-radial-center: rgba(30, 20, 14, 0.6);
+  --hero-radial-mid: rgba(30, 20, 14, 0.42);
 
   /* Tipografi & aksesibilitas */
   --leading-body: 1.65;
@@ -29,27 +35,32 @@
   --word-spacing-body: 0em;
 }
 
-/* Mode kontras tinggi: kaca hampir solid, scrim 0.88, teks putih murni */
+/* Mode kontras tinggi: dasar #14100D hampir solid, teks putih murni */
 html[data-a11y-contrast="high"] {
-  --bg-base: #0f1417;
+  --bg-base: #14100d;
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.94);
+  --text-secondary: rgba(255, 255, 255, 0.95);
   --btn-bg: #ffffff;
   --btn-bg-hover: #f4ede0;
-  --btn-ink: #0f1417;
+  --btn-ink: #14100d;
   --accent-sand: #ffffff;
-  --accent-badge: #1d354d;
+  --accent-warm: #ffffff;
+  --accent-badge: #14100d;
   --focus-ring: #ffffff;
 
-  --glass-bg: rgba(15, 20, 23, 0.96);
-  --glass-bg-fallback: #0f1417;
-  --glass-lite-bg: #0f1417;
-  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-bg: rgba(20, 16, 13, 0.96);
+  --glass-header-bg: #14100d;
+  --glass-bg-fallback: #14100d;
+  --glass-lite-bg: #14100d;
+  --glass-border: rgba(255, 255, 255, 0.78);
   --glass-border-strong: #ffffff;
-  --glass-hover-bg: #1a2329;
+  --glass-hover-bg: #261f1a;
   --glass-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
-  --scrim-edge: rgba(15, 20, 23, 0.88);
-  --scrim-mid: rgba(15, 20, 23, 0.92);
+  --scrim-top: rgba(20, 16, 13, 0.88);
+  --scrim-mid: rgba(20, 16, 13, 0.88);
+  --scrim-bottom: rgba(20, 16, 13, 0.88);
+  --hero-radial-center: rgba(20, 16, 13, 0.72);
+  --hero-radial-mid: rgba(20, 16, 13, 0.45);
 }
 
 /* Ukuran huruf (3 tingkat) */
@@ -75,6 +86,7 @@ html[data-a11y-spacing="relaxed"] {
   --color-cream: var(--text-primary);
   --color-cream-muted: var(--text-secondary);
   --color-sand: var(--accent-sand);
+  --color-warm: var(--accent-warm);
   --color-badge: var(--accent-badge);
   --color-btn-bg: var(--btn-bg);
   --color-btn-hover: var(--btn-bg-hover);
@@ -131,22 +143,36 @@ h3 {
 }
 
 @layer components {
-  /* Scrim vertikal di atas foto background fixed */
+  /* Colour grading ringan pada foto hero agar tetap cerah dan hangat */
+  .hero-photo-grade {
+    filter: saturate(1.08) contrast(1.04);
+  }
+
+  /* Scrim vertikal hangat di atas foto fixed (0.34 -> 0.22 -> 0.30) */
   .hero-scrim {
     background: linear-gradient(
       to bottom,
-      var(--scrim-edge) 0%,
-      var(--scrim-mid) 45%,
-      var(--scrim-mid) 62%,
-      var(--scrim-edge) 100%
+      var(--scrim-top) 0%,
+      var(--scrim-mid) 48%,
+      var(--scrim-bottom) 100%
     );
   }
 
-  /* Komponen kaca buram (glass) konsisten */
+  /* Scrim radial khusus di belakang blok teks hero beranda agar teks tetap >= 4.5:1 */
+  .hero-text-scrim {
+    background: radial-gradient(
+      ellipse 84% 80% at 50% 48%,
+      var(--hero-radial-center) 0%,
+      var(--hero-radial-mid) 48%,
+      rgba(30, 20, 14, 0) 78%
+    );
+  }
+
+  /* Komponen kaca cokelat asap hangat */
   .glass {
     background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
     border: 1px solid var(--glass-border);
     border-radius: 24px;
     box-shadow: var(--glass-shadow);
@@ -154,9 +180,19 @@ h3 {
 
   .glass-pill {
     background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
     border: 1px solid var(--glass-border);
+    border-radius: 9999px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Header pill lebih pekat dan blur lebih kuat agar konten scroll di belakang tidak tembus */
+  .glass-header {
+    background-color: var(--glass-header-bg);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    backdrop-filter: blur(24px) saturate(130%);
+    border: 1px solid rgba(244, 237, 224, 0.22);
     border-radius: 9999px;
     box-shadow: var(--glass-shadow);
   }
@@ -165,7 +201,7 @@ h3 {
     background-color: var(--glass-lite-bg);
     border: 1px solid var(--glass-border);
     border-radius: 22px;
-    box-shadow: 0 6px 20px rgba(10, 14, 18, 0.16);
+    box-shadow: 0 6px 20px rgba(14, 9, 6, 0.18);
   }
 
   /* Fallback bila backdrop-filter tidak didukung browser */
@@ -173,17 +209,23 @@ h3 {
     (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
   ) {
     .glass,
-    .glass-pill {
+    .glass-pill,
+    .glass-header {
       background-color: var(--glass-bg-fallback);
     }
   }
 
   html[data-a11y-contrast="high"] .glass,
   html[data-a11y-contrast="high"] .glass-pill,
+  html[data-a11y-contrast="high"] .glass-header,
   html[data-a11y-contrast="high"] .glass-lite {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-width: 1.5px;
+  }
+
+  html[data-a11y-contrast="high"] .bg-badge {
+    border: 1px solid #ffffff;
   }
 
   /* Tombol utama pill krem dengan ikon panah bulat gelap di kanan */
@@ -227,7 +269,7 @@ h3 {
     min-height: 44px;
     padding: 0.5rem 1.125rem;
     border-radius: 9999px;
-    background-color: rgba(43, 50, 56, 0.64);
+    background-color: rgba(42, 29, 21, 0.72);
     color: var(--text-primary);
     border: 1px solid var(--glass-border-strong);
     font-weight: 600;
@@ -236,35 +278,35 @@ h3 {
 
   .btn-glass-pill:hover {
     background-color: var(--glass-hover-bg);
-    border-color: var(--accent-sand);
+    border-color: var(--accent-warm);
   }
 
   html[data-a11y-contrast="high"] .btn-glass-pill {
-    background-color: #0f1417;
+    background-color: #14100d;
     border-color: #ffffff;
     color: #ffffff;
   }
 
-  /* Input & select dalam tema kaca */
+  /* Input & select dalam tema kaca hangat */
   .glass-input {
     min-height: 44px;
-    background-color: rgba(27, 32, 36, 0.65);
+    background-color: rgba(30, 20, 14, 0.68);
     color: var(--text-primary);
     border: 1px solid var(--glass-border-strong);
     border-radius: 9999px;
   }
 
   .glass-input::placeholder {
-    color: rgba(244, 237, 224, 0.72);
+    color: rgba(244, 237, 224, 0.76);
   }
 
   .glass-input option {
-    background-color: #1b2024;
+    background-color: #1e140e;
     color: #f4ede0;
   }
 
   html[data-a11y-contrast="high"] .glass-input {
-    background-color: #0f1417;
+    background-color: #14100d;
     color: #ffffff;
     border-color: #ffffff;
   }
@@ -302,7 +344,7 @@ html[data-a11y-contrast="high"] a {
   text-decoration: underline;
 }
 
-/* Animasi muncul halus saat masuk layar — opt-in hanya saat no-preference */
+/* Animasi muncul halus saat masuk layar: opt-in hanya saat no-preference */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-item[data-reveal="hidden"] {
     opacity: 0;
@@ -322,6 +364,7 @@ html[data-a11y-contrast="high"] a {
 @media (forced-colors: active) {
   .glass,
   .glass-pill,
+  .glass-header,
   .glass-lite,
   .btn-primary-pill,
   .btn-glass-pill {

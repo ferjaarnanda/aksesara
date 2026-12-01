@@ -13,7 +13,7 @@ export function FixedHeroBackground() {
         preload
         sizes="100vw"
         quality={82}
-        className="object-cover object-[52%_22%] md:object-[50%_28%]"
+        className="hero-photo-grade object-cover object-[52%_22%] md:object-[50%_28%]"
       />
       <div className="hero-scrim absolute inset-0" />
     </div>

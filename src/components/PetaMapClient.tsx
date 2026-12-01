@@ -414,7 +414,7 @@ export default function PetaMapClient({
         "circle-color": "#F4EDE0",
         "circle-radius": 7,
         "circle-stroke-width": 2.5,
-        "circle-stroke-color": "#4A5D70",
+        "circle-stroke-color": "#BC6F4A",
       },
     });
 

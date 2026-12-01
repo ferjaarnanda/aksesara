@@ -36,8 +36,8 @@ export default function BerandaPage() {
   return (
     <div className="mx-auto w-full max-w-[1200px] px-3 sm:px-6">
       {/* Hero terpusat hampir satu layar penuh di atas foto background fixed */}
-      <section className="flex min-h-[72svh] flex-col items-center justify-between pt-4 pb-28 text-center sm:min-h-[88svh] sm:pt-16 sm:pb-10">
-        <div className="my-auto flex w-full max-w-3xl flex-col items-center">
+      <section className="flex min-h-[78svh] flex-col items-center justify-center py-10 text-center sm:min-h-[86svh] sm:py-14">
+        <div className="hero-text-scrim my-auto flex w-full max-w-3xl flex-col items-center rounded-[36px] px-4 py-10 sm:px-10 sm:py-12">
           <p className="glass-pill inline-flex items-center px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-cream uppercase">
             Direktori &amp; Data Akses SLB Indonesia
           </p>
@@ -136,7 +136,7 @@ export default function BerandaPage() {
               </div>
 
               <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-glass-border pt-6 sm:grid-cols-3">
-                <div className="border-l-2 border-sand pl-4">
+                <div className="border-l-2 border-warm pl-4">
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     SLB Tercatat
                   </dt>
@@ -149,7 +149,7 @@ export default function BerandaPage() {
                   </dd>
                 </div>
 
-                <div className="border-l-2 border-sand pl-4">
+                <div className="border-l-2 border-warm pl-4">
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kab/Kota Tanpa SLB Tercatat
                   </dt>
@@ -161,7 +161,7 @@ export default function BerandaPage() {
                   </dd>
                 </div>
 
-                <div className="border-l-2 border-sand pl-4">
+                <div className="border-l-2 border-warm pl-4">
                   <dt className="text-xs font-semibold tracking-wide text-cream-muted uppercase">
                     Kecamatan Tanpa SLB Tercatat
                   </dt>
