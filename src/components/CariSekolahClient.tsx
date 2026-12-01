@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { SekolahItem } from "@/lib/data";
 
@@ -331,7 +331,7 @@ function CariSekolahInner({
         ) : (
           <>
             <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
-              {pageItems.map((item) => {
+              {pageItems.map((item, idx) => {
                 const hasCoord =
                   typeof item.lat === "number" && typeof item.lon === "number";
                 const wilayahParts = [
@@ -340,11 +340,13 @@ function CariSekolahInner({
                   item.kabkota,
                   item.provinsi,
                 ].filter(Boolean);
+                const cardDelay = idx < 8 ? `${idx * 40}ms` : "0ms";
 
                 return (
                   <li
                     key={item.id}
-                    className="glass-lite flex flex-col justify-between p-5 sm:p-6"
+                    style={{ "--card-delay": cardDelay } as CSSProperties}
+                    className="cari-card-enter glass-lite flex flex-col justify-between p-5 sm:p-6"
                   >
                     <div>
                       <div className="flex flex-wrap items-start justify-between gap-2">

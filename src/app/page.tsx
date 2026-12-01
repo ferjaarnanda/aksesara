@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import { Reveal } from "@/components/Reveal";
 import {
@@ -38,11 +39,17 @@ export default function BerandaPage() {
       {/* Hero penuh 100svh: blok teks di sepertiga bawah agar wajah di foto terlihat jelas di atasnya */}
       <section className="flex min-h-svh flex-col items-center justify-end pt-24 pb-[12svh] text-center">
         <div className="flex w-full max-w-4xl flex-col items-center">
-          <h1 className="hero-text-shadow max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream">
+          <h1
+            style={{ "--enter-delay": "0ms" } as CSSProperties}
+            className="hero-enter hero-text-shadow max-w-4xl text-balance text-[clamp(2.75rem,7.5vw,6rem)] leading-[1.05] text-cream"
+          >
             Temukan Sekolah Luar Biasa
           </h1>
 
-          <p className="hero-text-shadow mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg">
+          <p
+            style={{ "--enter-delay": "70ms" } as CSSProperties}
+            className="hero-enter hero-text-shadow mt-5 max-w-[54ch] text-base text-cream-muted sm:text-lg"
+          >
             Cari SLB berdasarkan nama atau wilayah, dan lihat daerah yang belum
             tercatat memiliki SLB di data Kemendikdasmen.
           </p>
@@ -53,7 +60,8 @@ export default function BerandaPage() {
             method="get"
             role="search"
             aria-label="Cari sekolah luar biasa"
-            className="mt-7 w-full max-w-2xl"
+            style={{ "--enter-delay": "140ms" } as CSSProperties}
+            className="hero-enter mt-7 w-full max-w-2xl"
           >
             <label htmlFor="beranda-cari" className="sr-only">
               Cari nama sekolah, NPSN, atau kabupaten/kota
@@ -77,7 +85,10 @@ export default function BerandaPage() {
           </form>
 
           {/* Satu baris kecil angka dari data + sumber & bulan */}
-          <p className="hero-text-shadow mt-5 text-sm text-cream-muted">
+          <p
+            style={{ "--enter-delay": "210ms" } as CSSProperties}
+            className="hero-enter hero-text-shadow mt-5 text-sm text-cream-muted"
+          >
             Mencakup{" "}
             <strong className="font-semibold text-cream">
               {formatAngka(ringkasan.total_sekolah)} SLB
