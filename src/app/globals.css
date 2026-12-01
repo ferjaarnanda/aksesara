@@ -543,12 +543,24 @@ html[data-a11y-font="dyslexia"] textarea {
     brightness(104%);
 }
 
+.aksesara-map .maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 12px);
+}
+
 .aksesara-map .maplibregl-ctrl-attrib {
   background-color: rgba(244, 237, 224, 0.92);
   color: #2b3238;
   border-top-left-radius: 10px;
   font-size: 11px;
   line-height: 1.35;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  padding: 3px 8px;
+}
+
+.aksesara-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner {
+  white-space: normal;
 }
 
 .aksesara-map .maplibregl-ctrl-attrib a {

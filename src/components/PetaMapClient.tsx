@@ -6,6 +6,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowCircleIcon } from "@/components/ArrowCircleIcon";
 import type { SekolahItem } from "@/lib/data";
+import {
+  applyAksesaraMapPalette,
+  OPENFREEMAP_LIBERTY_URL,
+} from "@/lib/map-style";
 
 interface PetaMapClientProps {
   totalSekolah: number;
@@ -23,8 +27,6 @@ interface RegionOption {
   bounds: [number, number, number, number];
 }
 
-// Style resmi OpenFreeMap ("liberty": peta berwarna terang kaya label, mendukung Noto Sans Bold)
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const KEMENDIKDASMEN_BASE = "https://referensi.data.kemendikdasmen.go.id";
 const INDONESIA_BOUNDS: [[number, number], [number, number]] = [
   [95.0, -11.0],
@@ -242,84 +244,115 @@ export default function PetaMapClient({
     }
   }, []);
 
-  // Inisialisasi MapLibre GL JS
+  // Inisialisasi MapLibre GL JS dengan style OpenFreeMap "liberty" yang disesuaikan ke palet Aksesara
   useEffect(() => {
     const container = mapContainerRef.current;
     if (!container || mapRef.current) return;
 
-    let map: maplibregl.Map;
-    try {
-      maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.js");
-      map = new maplibregl.Map({
-        container,
-        style: STYLE_URL,
-        center: [118.0, -2.5],
-        zoom: 4,
-        minZoom: 3,
-        maxZoom: 18,
-        attributionControl: false,
-      });
-    } catch {
-      queueMicrotask(() => {
+    let cancelled = false;
+    const controller = new AbortController();
+    let map: maplibregl.Map | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+
+    async function initMap() {
+      let themedStyle: maplibregl.StyleSpecification;
+      try {
+        const res = await fetch(OPENFREEMAP_LIBERTY_URL, {
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          throw new Error(`Status ${res.status}`);
+        }
+        const rawStyle = (await res.json()) as maplibregl.StyleSpecification;
+        themedStyle = applyAksesaraMapPalette(rawStyle);
+      } catch {
+        if (!cancelled) {
+          setMapError(
+            "Gagal memuat style peta dari OpenFreeMap. Periksa koneksi internet Anda atau gunakan tampilan daftar teks di bawah."
+          );
+        }
+        return;
+      }
+
+      if (cancelled || !container) return;
+
+      try {
+        maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.js");
+        map = new maplibregl.Map({
+          container,
+          style: themedStyle,
+          center: [118.0, -2.5],
+          zoom: 4,
+          minZoom: 3,
+          maxZoom: 18,
+          attributionControl: false,
+        });
+      } catch {
         setMapError(
           "Peramban tidak mendukung WebGL untuk menampilkan peta interaktif."
         );
-      });
-      return;
-    }
-
-    mapRef.current = map;
-
-    // Kontrol atribusi bawaan MapLibre (tanpa customAttribution agar tidak ganda dengan sumber OpenFreeMap)
-    map.addControl(
-      new maplibregl.AttributionControl({
-        compact: false,
-      }),
-      "bottom-right"
-    );
-
-    map.addControl(
-      new maplibregl.NavigationControl({ showCompass: false }),
-      "top-right"
-    );
-
-    let styleLoaded = false;
-
-    const handleStyleReady = () => {
-      if (styleLoaded) return;
-      styleLoaded = true;
-      setMapReady(true);
-      setMapError(null);
-      map.resize();
-      map.fitBounds(INDONESIA_BOUNDS, {
-        padding: 32,
-        duration: 0,
-      });
-    };
-
-    map.on("style.load", handleStyleReady);
-    map.on("load", handleStyleReady);
-
-    map.on("error", () => {
-      if (!styleLoaded) {
-        setMapError(
-          "Gagal memuat tile peta dari OpenFreeMap. Periksa koneksi internet Anda atau gunakan tampilan daftar teks di bawah."
-        );
+        return;
       }
-    });
 
-    // Pastikan kanvas peta selalu mengisi penuh kontainernya tanpa celah kosong
-    let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(() => {
-        map.resize();
+      mapRef.current = map;
+
+      // Kontrol atribusi bawaan MapLibre (tidak diubah sumber/atribusinya, membungkus rapi di tepi kanan)
+      map.addControl(
+        new maplibregl.AttributionControl({
+          compact: false,
+        }),
+        "bottom-right"
+      );
+
+      map.addControl(
+        new maplibregl.NavigationControl({ showCompass: false }),
+        "top-right"
+      );
+
+      let styleLoaded = false;
+      const activeMap = map;
+
+      const handleStyleReady = () => {
+        if (styleLoaded || cancelled) return;
+        styleLoaded = true;
+        setMapReady(true);
+        setMapError(null);
+        activeMap.resize();
+        activeMap.fitBounds(INDONESIA_BOUNDS, {
+          padding: 32,
+          duration: 0,
+        });
+      };
+
+      activeMap.on("style.load", handleStyleReady);
+      activeMap.on("load", handleStyleReady);
+
+      activeMap.on("error", () => {
+        if (!styleLoaded && !cancelled) {
+          setMapError(
+            "Gagal memuat tile peta dari OpenFreeMap. Periksa koneksi internet Anda atau gunakan tampilan daftar teks di bawah."
+          );
+        }
       });
-      resizeObserver.observe(container);
+
+      // Pastikan kanvas peta selalu mengisi penuh kontainernya tanpa celah kosong
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(() => {
+          activeMap.resize();
+        });
+        resizeObserver.observe(container);
+      }
     }
+
+    void initMap();
 
     return () => {
+      cancelled = true;
+      controller.abort();
       resizeObserver?.disconnect();
-      map.remove();
+      if (map) {
+        map.remove();
+      }
       mapRef.current = null;
       setMapReady(false);
     };
@@ -688,9 +721,9 @@ export default function PetaMapClient({
 
       {/* Panel kaca utama: peta di kiri, panel informasi & keterangan di kanan (di bawah peta pada HP) */}
       <section aria-label="Peta interaktif dan informasi SLB" className="glass p-4 sm:p-5 lg:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-stretch lg:gap-6">
           {/* Kanvas Peta dengan tinggi pasti agar selalu penuh tanpa celah kosong */}
-          <div className="aksesara-map relative h-[clamp(420px,68svh,720px)] w-full min-w-0 shrink-0 overflow-hidden rounded-[20px] border border-glass-border bg-bg-base lg:flex-1">
+          <div className="aksesara-map relative h-[clamp(420px,68svh,720px)] w-full min-w-0 shrink-0 overflow-hidden rounded-[20px] border border-glass-border bg-[#EFE6D8] lg:flex-1">
             <div
               ref={mapContainerRef}
               role="application"
@@ -729,12 +762,12 @@ export default function PetaMapClient({
             )}
           </div>
 
-          {/* Panel informasi kanan (lebar 340px di desktop, bottom sheet sederhana di bawah peta pada HP) */}
+          {/* Panel informasi kanan (lebar 340px dan tinggi sama dengan peta di desktop) */}
           <aside
             ref={infoPanelRef}
             tabIndex={-1}
             aria-label="Informasi sekolah dan keterangan peta"
-            className="glass-lite flex w-full flex-col justify-between gap-6 p-5 outline-none sm:p-6 lg:min-h-[clamp(420px,68svh,720px)] lg:w-[340px] lg:shrink-0"
+            className="glass-lite flex w-full flex-col justify-between gap-6 p-5 outline-none sm:p-6 lg:h-[clamp(420px,68svh,720px)] lg:w-[340px] lg:shrink-0 lg:overflow-y-auto"
           >
             {selectedSchool ? (
               <div className="space-y-4">
